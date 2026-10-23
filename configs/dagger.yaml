@@ -1,0 +1,7 @@
+dagger:
+  rounds: 2
+  rollouts_per_task: 100
+  expert: scripted
+  max_episode_steps: 50
+  add_corrections_to_demos: true
+  seed: 0

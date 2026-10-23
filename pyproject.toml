@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langact-local"
+version = "0.1.0"
+description = "Local-first language-conditioned manipulation policies with post-training"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "gymnasium==1.4.0",
+  "mujoco==3.16.0",
+  "gymnasium-robotics==1.4.2",
+  "numpy==2.5.3",
+  "pyyaml==6.0.3",
+  "torch==2.14.1",
+  "tensorboard==2.21.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1"]
+deploy = ["onnx==1.23.2", "onnxruntime==1.31.0"]
+docs = ["markdown==3.11", "pymupdf==1.28.2", "pillow==12.3.0", "imageio==2.38.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

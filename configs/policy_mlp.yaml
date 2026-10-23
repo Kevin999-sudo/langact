@@ -1,0 +1,14 @@
+policy:
+  hidden_sizes: [256, 256]
+  activation: relu
+  gaussian_head: true
+  min_std: 0.05
+  initial_std: 0.10
+  text_encoder: sentence-transformers/all-MiniLM-L6-v2
+  freeze_text_encoder: true
+  film: true
+training:
+  batch_size: 256
+  learning_rate: 0.0003
+  epochs: 100
+  seed: 0

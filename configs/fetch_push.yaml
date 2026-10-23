@@ -1,0 +1,7 @@
+task: push
+env_id: FetchPush-v4
+mask_goal: true
+seed: 0
+demos: 100
+max_episode_steps: 50
+rollouts: 100

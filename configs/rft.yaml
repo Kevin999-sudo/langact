@@ -1,0 +1,8 @@
+rft:
+  rounds: 2
+  samples_per_instruction: 12
+  success_only: true
+  min_std: 0.05
+  sample_temperature: 1.0
+  max_episode_steps: 50
+  seed: 0
