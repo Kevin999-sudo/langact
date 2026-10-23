@@ -96,6 +96,44 @@ PyTorch vs ONNX max absolute difference is below `1e-7` for all three tasks. Rep
 
 Results: [results/deploy/benchmark.json](results/deploy/benchmark.json). This is a CPU/ONNX benchmark, not a real edge-device or ROS2 measurement.
 
+### INT8 quantization
+
+Dynamic INT8 quantization reduces model size by ~3.5×, but the latency and success effects are task-dependent:
+
+| Task | FP32 size | INT8 size | FP32 success | INT8 success | INT8 p50 |
+|---|---:|---:|---:|---:|---:|
+| Reach | 0.343 MB | 0.099 MB | 100.0% | 95.0% (`left` 60%) | 0.0241 ms |
+| Push (DAgger) | 1.209 MB | 0.319 MB | 88.8% | 90.0% | 0.0303 ms |
+| PickAndPlace | 0.358 MB | 0.103 MB | 92.0% | 91.0% | 0.0289 ms |
+
+INT8 is not a free win for tiny MLPs: it is a size win, a mixed latency result, and it can hurt a specific direction (Reach `left`). Reproduce:
+
+```bash
+.venv/Scripts/python.exe scripts/quantize_onnx.py --runs 500
+.venv/Scripts/python.exe scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_bc.pt --onnx-model checkpoints/onnx/pick_place_policy_int8.onnx --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --out results_onnx_int8
+```
+
+INT8 success results: [results_onnx_int8](results_onnx_int8), [results_onnx_int8_push](results_onnx_int8_push), [results_onnx_int8_reach](results_onnx_int8_reach); latency data: [results/deploy/quant_benchmark.json](results/deploy/quant_benchmark.json).
+
+### OpenVINO CPU / iGPU / NPU
+
+OpenVINO sees all three devices on this laptop (`CPU`, `Intel Graphics`, `Intel AI Boost`). For these tiny MLPs, extra accelerators do not help because dispatch overhead dominates:
+
+| Device | Reach p50 | Push p50 | PickPlace p50 |
+|---|---:|---:|---:|
+| ONNX Runtime CPU (FP32) | **0.0217 ms** | **0.0340 ms** | **0.0220 ms** |
+| OpenVINO CPU | 0.0524 ms | 0.0876 ms | 0.0539 ms |
+| OpenVINO iGPU | 0.2475 ms | 0.2619 ms | 0.2626 ms |
+| OpenVINO NPU | 0.2505 ms | 0.2803 ms | 0.2998 ms |
+
+OpenVINO IR is smaller (0.211/0.644/0.218 MB vs ONNX 0.343/1.209/0.358 MB) and output difference is below `2e-4`, but latency is worse for this model scale. Reproduce:
+
+```bash
+.venv/Scripts/python.exe scripts/benchmark_openvino.py --runs 500
+```
+
+Results: [results/deploy/openvino_benchmark.json](results/deploy/openvino_benchmark.json). This is the main deployment lesson: **measure before assuming NPU/iGPU is faster; for tiny policies, ONNX Runtime CPU is the best choice.**
+
 Reproduce:
 
 ```bash
@@ -119,7 +157,7 @@ Reproduce:
 - Push DAgger is now adapted and improves held-out `back-right` from 60.0% to 76.7%; overall 87.5% → 88.8%. The remaining Push failures are contact-rich cases.
 - Next: run the same DAgger adaptation for PickAndPlace, or focus on a polished demo/report.
 - 2-minute demo video and 4-6 page report (report already drafted at `report/REPORT.md`).
-- ONNX CPU benchmark is done; Stage 1.5 ACT-style/diffusion-style/ROS2 remain optional.
+- ONNX FP32/INT8 and OpenVINO CPU/iGPU/NPU benchmarks are done. For tiny MLPs, ONNX Runtime CPU wins; INT8 is a size win but not uniformly faster. ROS2 and ACT-style/diffusion-style remain optional.
 
 ## Boundaries
 

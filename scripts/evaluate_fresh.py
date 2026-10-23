@@ -15,21 +15,18 @@ import numpy as np
 import torch
 
 from langact.envs.fetch_tasks import make_env
+from langact.deploy.onnx_policy import OnnxPolicy
 from langact.envs.language_templates import ALL_RELATIONS, SPECS
 from langact.eval.policy_eval import load_policy
 from langact.policies.relation_parser import RelationGoalGrid, RelationParser, compose_relation
 from langact.policies.text_encoder import TextVocabulary
 
 
-def object_pos(env) -> np.ndarray:
-    raw = env.unwrapped
-    return raw.generate_mujoco_observations()[1].copy()
-
-
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--task", default="pick_place")
     parser.add_argument("--policy-checkpoint", type=Path, default=Path("checkpoints/pick_place_bc.pt"))
+    parser.add_argument("--onnx-model", type=Path, default=None, help="evaluate an ONNX policy instead of PyTorch")
     parser.add_argument("--parser-checkpoint", type=Path, default=Path("checkpoints/pick_place_relation_parser.pt"))
     parser.add_argument("--episodes-per-relation", type=int, default=50)
     parser.add_argument("--seed", type=int, default=100_000)
@@ -40,7 +37,14 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=Path("results"))
     args = parser.parse_args()
 
-    policy, policy_vocab, obs_mean, obs_std, _ = load_policy(args.policy_checkpoint)
+    if args.onnx_model is not None:
+        policy_ckpt = torch.load(args.policy_checkpoint, map_location="cpu", weights_only=False)
+        policy_vocab = TextVocabulary.from_dict(policy_ckpt["vocab"])
+        obs_mean = np.asarray(policy_ckpt["obs_mean"], dtype=np.float32)
+        obs_std = np.asarray(policy_ckpt["obs_std"], dtype=np.float32)
+        policy = OnnxPolicy(args.onnx_model, policy_ckpt["config"])
+    else:
+        policy, policy_vocab, obs_mean, obs_std, _ = load_policy(args.policy_checkpoint)
     parser_ckpt = torch.load(args.parser_checkpoint, map_location="cpu", weights_only=False)
     parser_vocab = TextVocabulary.from_dict(parser_ckpt["vocab"])
     relation_parser = RelationParser(vocab_size=parser_vocab.size, hidden_dim=parser_ckpt["config"]["hidden_dim"])

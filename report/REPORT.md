@@ -126,6 +126,27 @@ All three policies were exported to ONNX and benchmarked with ONNX Runtime CPU (
 
 The maximum PyTorch-vs-ONNX absolute difference is below `1e-7` for all three policies. This is not an edge-device or ROS2 measurement; it is a reproducible CPU baseline.
 
+Dynamic INT8 quantization reduces model size by about 3.5×, but the effect is task-dependent:
+
+| Task | FP32 size | INT8 size | FP32 success | INT8 success | INT8 p50 |
+|---|---:|---:|---:|---:|---:|
+| Reach | 0.343 MB | 0.099 MB | 100.0% | 95.0% (`left` 60%) | 0.0241 ms |
+| Push (DAgger) | 1.209 MB | 0.319 MB | 88.8% | 90.0% | 0.0303 ms |
+| PickAndPlace | 0.358 MB | 0.103 MB | 92.0% | 91.0% | 0.0289 ms |
+
+INT8 is a size win for these tiny MLPs, not a uniform latency or success win. In particular, Reach `left` drops from 100% to 60%, so per-task/per-direction validation is required before deployment.
+
+OpenVINO sees CPU, Intel iGPU, and Intel NPU on the test laptop. For these tiny MLPs, extra accelerators do not help; dispatch overhead dominates:
+
+| Device | Reach p50 | Push p50 | PickPlace p50 |
+|---|---:|---:|---:|
+| ONNX Runtime CPU (FP32) | 0.0217 ms | 0.0340 ms | 0.0220 ms |
+| OpenVINO CPU | 0.0524 ms | 0.0876 ms | 0.0539 ms |
+| OpenVINO iGPU | 0.2475 ms | 0.2619 ms | 0.2626 ms |
+| OpenVINO NPU | 0.2505 ms | 0.2803 ms | 0.2998 ms |
+
+OpenVINO IR is smaller (0.211/0.644/0.218 MB), and output difference vs ONNX Runtime is below `2e-4`, but ONNX Runtime CPU is the best deployment choice at this model scale. The practical lesson: measure before assuming an NPU/iGPU is faster.
+
 ### 4.4 Failure analysis
 
 - **Push is contact-rich.** BC reaches 87.5% overall but only 60% on held-out `back-right`. DAgger with a reactive Push expert improves the held-out relation to 76.7% and overall to 88.8%. The remaining failures are contact loss and push-height errors.
@@ -141,14 +162,14 @@ The maximum PyTorch-vs-ONNX absolute difference is below `1e-7` for all three po
 - **One held-out relation.** `back-right` is a useful composition test, but not a comprehensive language split.
 - **DAgger only on Push.** PickAndPlace remains BC-only; DAgger and RFT are not yet part of its numbers.
 - **No VLA.** Stage 2 (image ACT/DP, SmolVLA teacher, distillation) is future work and requires a cloud GPU.
-- **No edge/ROS2 deployment.** ONNX Runtime on CPU is measured; INT8 quantization, an edge board, and ROS2 are not.
+- **No edge/ROS2 deployment.** ONNX Runtime CPU, dynamic INT8, and OpenVINO CPU/iGPU/NPU are measured on a laptop; a dedicated edge board and ROS2 are not.
 
 ## 6. Next Steps
 
 1. Extend DAgger to PickAndPlace and reduce the remaining Push contact failures.
 2. Add more held-out relations and instruction paraphrases to test composition more broadly.
 3. Add image observations and compare with ACT/Diffusion Policy.
-4. ONNX CPU export/benchmark is done; next add INT8/OpenVINO and ROS2 deployment if targeting robot-software roles.
+4. ONNX FP32/INT8 and OpenVINO CPU/iGPU/NPU benchmarks are done; next add ROS2 deployment if targeting robot-software roles.
 5. Only then consider a cloud VLA teacher and reliability-gated distillation.
 
 ## 7. Reproducibility
@@ -178,6 +199,13 @@ Environment: Python 3.12, `gymnasium==1.4.0`, `mujoco==3.16.0`, `gymnasium-robot
 
 # ONNX CPU benchmark
 .venv/Scripts/python.exe scripts/export_onnx.py --runs 500
+
+# INT8 quantization and success check
+.venv/Scripts/python.exe scripts/quantize_onnx.py --runs 500
+.venv/Scripts/python.exe scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_bc.pt --onnx-model checkpoints/onnx/pick_place_policy_int8.onnx --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --out results_onnx_int8
+
+# OpenVINO CPU/iGPU/NPU benchmark
+.venv/Scripts/python.exe scripts/benchmark_openvino.py --runs 500
 ```
 
 Demo: [demo.gif](demo.gif).

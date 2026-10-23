@@ -43,6 +43,8 @@ ONNX Runtime CPU, batch 1, one thread, 500 runs:
 | Push (DAgger) | 317.9k | 1.209 MB | 0.0340 ms | 0.0415 ms |
 | PickAndPlace | 93.8k | 0.358 MB | 0.0220 ms | 0.0347 ms |
 
+INT8 quantization: ~3.5× smaller, but latency is mixed and Reach `left` drops from 100% to 60%; per-direction validation is required.
+
 **Boundaries:** simulation only, scripted demos, task-specific policies, one held-out relation, no real robot / sim2real / VLA. Push `back-right` remains the weakest case.
 
 **Links:** [README](../README.md) · [Full report](REPORT.md) · [Demo](demo.gif) · [Fresh results](../results/pick_place_fresh_eval.json) · [ONNX benchmark](../results/deploy/benchmark.json)

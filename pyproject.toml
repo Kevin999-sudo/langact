@@ -19,7 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest==9.1.1"]
-deploy = ["onnx==1.23.2", "onnxruntime==1.31.0"]
+deploy = ["onnx==1.23.2", "onnxruntime==1.31.0", "openvino==2026.4.1"]
 docs = ["markdown==3.11", "pymupdf==1.28.2", "pillow==12.3.0", "imageio==2.38.1"]
 
 [tool.setuptools.packages.find]
