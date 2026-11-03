@@ -128,7 +128,22 @@ def main() -> int:
 
     policy.eval()
     checkpoint["model_state"] = policy.state_dict()
-    checkpoint["posttrain"] = {"method": "dagger", "stats": stats, "epochs": args.epochs}
+    checkpoint["posttrain"] = {
+        "method": "dagger",
+        "stats": stats,
+        "run_config": {
+            "epochs": args.epochs,
+            "lr": args.lr,
+            "batch_size": args.batch_size,
+            "expert": args.expert,
+            "rollouts_per_relation": args.rollouts_per_relation,
+            "max_steps": args.max_steps,
+            "distance_threshold": args.distance_threshold,
+            "seed": args.seed,
+            "data": str(args.data),
+            "base_checkpoint": str(args.checkpoint),
+        },
+    }
     out_path = args.out / f"{args.task}_dagger.pt"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     torch.save(checkpoint, out_path)

@@ -269,6 +269,9 @@ All commands were run from the repository root with the virtualenv interpreter. 
 
 # Rebuild the evidence index and the confidence intervals used in this report
 .venv/Scripts/python.exe scripts/build_manifest.py
+
+# Regenerate configs/*.yaml from the checkpoints (records, not inputs)
+.venv/Scripts/python.exe scripts/dump_configs.py
 ```
 
 Environment actually used (recorded in `results/manifest.json`): Python 3.12.10, `numpy==2.5.3`, `torch==2.14.1+cpu`, `gymnasium==1.4.0`, `gymnasium-robotics==1.4.2`, `mujoco==3.16.0`, `onnxruntime==1.31.0`, `openvino==2026.4.1`. Fetch **v4** is used; the legacy v1 environments require `mujoco_py` and are not used.

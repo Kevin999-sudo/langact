@@ -152,6 +152,10 @@ def main() -> int:
         "mix_demos": demo_ds is not None,
         "epochs_per_round": args.epochs,
         "lr": args.lr,
+        "batch_size": args.batch_size,
+        "max_instructions": args.max_instructions,
+        "tag": args.tag,
+        "seed": args.seed,
         "rounds": round_stats,
         "base_checkpoint": str(args.checkpoint),
     }

@@ -41,7 +41,7 @@ cd D:/projects/langact-local
 ## Repository layout
 
 ```text
-configs/                 reference configs (documentation only: no script reads them)
+configs/                 generated records of what produced each checkpoint (not inputs)
 src/langact/envs/        Fetch env wrappers, language templates, perturbations
 src/langact/data/        demonstration collection and datasets
 src/langact/policies/    language-conditioned policies
@@ -52,7 +52,7 @@ scripts/                 smoke test and training entry points
 tests/                   unit tests
 ```
 
-Each run persists its resolved hyper-parameters inside the checkpoint (`config`, `posttrain`) and next to it as a metrics JSON, and `evaluate_fresh.py` now writes its full invocation into every result file under `protocol`. `results/manifest.json` indexes all of it, so published numbers are traceable without the config templates.
+Each run persists its resolved settings inside the checkpoint (`config`, `run_config`, `posttrain`) and `evaluate_fresh.py` writes its full invocation into every result file under `protocol`. `scripts/dump_configs.py` turns those records into `configs/*.yaml`, and `results/manifest.json` indexes every published number with its bootstrap and paired intervals — `dump_configs.py --check` fails if the config files drift from the checkpoints. Older checkpoints that predate `run_config` say so explicitly and carry the documented command instead of invented values.
 
 ## Status (updated 2026-11-03)
 
@@ -191,6 +191,7 @@ Reproduce:
 .venv/Scripts/python.exe scripts/evaluate_fresh.py --task pick_place --relations back-right --episodes-per-relation 50 --no-goal --out results/pick_place_no_goal
 .venv/Scripts/python.exe scripts/render_demo.py --relations left front back-right --out report/demo.gif
 .venv/Scripts/python.exe scripts/build_manifest.py
+.venv/Scripts/python.exe scripts/dump_configs.py
 ```
 
 The trained policies (`checkpoints/*.pt`, `checkpoints/onnx/*.onnx`), the parser checkpoint and every evidence JSON are committed, so evaluation and benchmarking run without retraining; retraining commands above regenerate them.

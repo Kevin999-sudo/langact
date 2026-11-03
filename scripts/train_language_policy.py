@@ -159,6 +159,15 @@ def main() -> int:
         "test_episodes": len(test_entries),
         "best_val_loss": best_val,
         "history": history,
+        "run_config": {
+            "epochs": args.epochs,
+            "lr": args.lr,
+            "batch_size": args.batch_size,
+            "val_fraction": args.val_fraction,
+            "seed": args.seed,
+            "data": str(args.data),
+            "recorded_from": "argparse at run time",
+        },
     }
     checkpoint_path = args.out / f"{args.task}_bc.pt"
     torch.save(checkpoint, checkpoint_path)
