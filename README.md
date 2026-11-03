@@ -60,7 +60,7 @@ The first end-to-end local pipeline is working across all three Fetch v4 tasks:
 
 - Reach/PickAndPlace: 200 scripted demonstrations per task (25 per relation); Push: 400 (50 per relation after refinement).
 - Discrete global goal grid; the policy is trained with a language-derived goal vector and the previous action.
-- BC policies: Gaussian head, goal mask; Reach/PickAndPlace 100 epochs, Push 200 epochs with hidden 512.
+- BC policies: Gaussian head, goal mask; Reach/PickAndPlace 100 epochs, Push 200 epochs with hidden 512 (these come from the reproduce commands below — the seed-0 checkpoints did not persist `run_config`, and `configs/*.yaml` says so rather than inventing values).
 - Shared compositional parser: instruction → depth (front/center/back) + horizontal (left/center/right) → relation → task-specific goal. It is trained across all three tasks.
 - Held-out relation: `back-right` (both component words are seen, the combination is not).
 - Every number below is recomputable from the committed JSON in [results/](results), indexed by [results/manifest.json](results/manifest.json) (`scripts/build_manifest.py` regenerates it, including the bootstrap intervals).
@@ -83,7 +83,7 @@ Held-out `back-right` only (30 episodes for Push, 50 for PickAndPlace):
 | PickAndPlace BC | 50 | 49/50 = 98.0% | [0.940, 1.000] |
 | PickAndPlace, language goal zeroed | 50 | 7/50 = 14.0% | [0.060, 0.240] |
 
-**The Push DAgger numbers do not support an improvement claim.** At 30 held-out episodes the marginal intervals overlap, and the paired test over all 240 shared episodes gives +1.3 pp [−3.3, +5.8]; see the post-training section below.
+**The Push DAgger row is not an improvement claim**; the paired test that establishes this is in the post-training section below.
 
 The no-goal ablation is the key control and it *is* decisive: removing the language-derived goal collapses PickAndPlace success from 98% to 14% (disjoint intervals), while the instruction is still parsed correctly on all 50 episodes. The policy is using the instruction-derived goal rather than memorizing a trajectory.
 
@@ -102,9 +102,7 @@ Same protocol and same evaluation seeds per cell, so differences are reported as
 Two results, both negative for the naive story and both honest:
 
 - **RFT does nothing on nominal dynamics and clearly helps under perturbation.** Rejection sampling only reinforces what the policy already does, so it cannot raise a 92% ceiling; but it trains on *noisy* self-generated successes, and that buys +10 points of robustness with the interval excluding zero. RFT is reported here as a robustness mechanism, not an accuracy mechanism.
-- **DAgger as currently configured destroys the PickAndPlace policy** (−49 points, 207 episodes won by BC vs 11 by DAgger, including the held-out `back-right` which drops from 98% to 0%). The teacher is *not* the cause: the reactive expert scores 400/400 on this protocol. A control run with 5 fine-tune epochs instead of 50 recovers to 79%, so the damage scales with fine-tuning intensity — the current recipe over-fits 1,225 correction samples drawn from 35 demo-seed rollouts and erases the compositional generalisation BC had. **No DAgger benefit is claimed for PickAndPlace until the fine-tuning protocol is re-tuned on training-relation validation only.**
-
-**The −49 pp is a protocol artefact, and it has been fixed on validation only.** The fine-tuning strength was swept over epochs {5,10,20,50} × lr {1e-4, 3e-5} using **only the seven training relations** on a third, disjoint seed range (700,000+), where BC scores 90.0%: 5×3e-5 → 92.1%, 10×3e-5 → 92.1%, 10×1e-4 → 59.3%, 20×3e-5 → 65.7%, 20×1e-4 → 47.9%, 50×3e-5 → 55.0%, 50×1e-4 → 45.0%. Damage is monotone in optimizer exposure with a cliff between 10 and 20 epochs, so the grid runs DAgger at 5 epochs × 3e-5. Note the honest part: **no recipe beats BC by more than noise**, so the claim is "DAgger does not help on this task", not "DAgger works if you tune it". Full sweep: `results/tuning/`, and it is indexed in the manifest.
+- **DAgger destroyed the PickAndPlace policy, and the cause was our fine-tuning recipe rather than the teacher.** The damaging configuration (50 epochs, lr 1e-4) costs 49 points (BC wins 207 episodes, DAgger 11) and takes the held-out `back-right` from 98% to 0%. The reactive expert that supplies the labels scores 400/400 on the same protocol, so label quality is not the bottleneck. Sweeping the fine-tuning strength on **the seven training relations only** (validation seeds 700,000+, where BC scores 90.0%) gives: 5×3e-5 → 92.1%, 10×3e-5 → 92.1%, 5×1e-4 → 80.0%, 10×1e-4 → 59.3%, 20×3e-5 → 65.7%, 20×1e-4 → 47.9%, 50×3e-5 → 55.0%, 50×1e-4 → 45.0%. Damage is monotone in optimizer exposure with a cliff between 10 and 20 epochs, so the grid carries 5 epochs × 3e-5. The honest half of that sentence: **no configuration beats BC by more than noise** (92.1% vs 90.0% on 140 episodes), so the claim is "we could not find a DAgger recipe that helps this task", not "DAgger works once tuned". A separate diagnostic on the evaluation protocol (5 epochs at lr 1e-4, i.e. 79.0% nominal) is what first revealed the dose dependence; it was a post-hoc diagnosis, not the selection criterion. Full sweep: `results/tuning/`, indexed in the manifest.
 
 For Push, the paired test replaces the earlier directional claim: BC + DAgger vs BC is **+1.3 pp [−3.3, +5.8]** over 240 shared episodes (17 vs 14 discordant), i.e. **no detectable effect**, not an improvement.
 
