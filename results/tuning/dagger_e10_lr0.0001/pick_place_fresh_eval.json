@@ -1,0 +1,1193 @@
+{
+  "summary": {
+    "episodes": 140,
+    "successes": 83,
+    "success_rate": 0.5928571428571429,
+    "parser_accuracy": 1.0,
+    "no_goal_ablation": false,
+    "perturbation": "nominal",
+    "by_relation": {
+      "left": {
+        "episodes": 20,
+        "successes": 15
+      },
+      "right": {
+        "episodes": 20,
+        "successes": 2
+      },
+      "front": {
+        "episodes": 20,
+        "successes": 16
+      },
+      "back": {
+        "episodes": 20,
+        "successes": 5
+      },
+      "front-left": {
+        "episodes": 20,
+        "successes": 13
+      },
+      "front-right": {
+        "episodes": 20,
+        "successes": 13
+      },
+      "back-left": {
+        "episodes": 20,
+        "successes": 19
+      },
+      "back-right": {
+        "episodes": 0,
+        "successes": 0
+      }
+    }
+  },
+  "protocol": {
+    "policy_checkpoint": "checkpoints\\experimental\\dagger_tune\\e10_lr0.0001\\pick_place_dagger.pt",
+    "onnx_model": null,
+    "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+    "episodes_per_relation": 20,
+    "seed_base": 700000,
+    "max_steps": 120,
+    "trivial_threshold": 0.08,
+    "relations": [
+      "left",
+      "right",
+      "front",
+      "back",
+      "front-left",
+      "front-right",
+      "back-left"
+    ],
+    "no_goal": false,
+    "perturbation": {
+      "name": "nominal",
+      "object_position_noise": 0.0,
+      "object_mass_scale": 1.0,
+      "object_frictionloss": 0.0,
+      "action_noise": 0.0,
+      "action_delay": 0
+    }
+  },
+  "results": [
+    {
+      "relation": "left",
+      "seed": 700001,
+      "instruction": "put the block on the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 38
+    },
+    {
+      "relation": "left",
+      "seed": 700002,
+      "instruction": "put the block on the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 116
+    },
+    {
+      "relation": "left",
+      "seed": 700003,
+      "instruction": "pick up the block and place it at the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 37
+    },
+    {
+      "relation": "left",
+      "seed": 700004,
+      "instruction": "pick up the block and place it at the left target",
+      "predicted_relation": "left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "left",
+      "seed": 700005,
+      "instruction": "pick up the block and place it at the left target",
+      "predicted_relation": "left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "left",
+      "seed": 700006,
+      "instruction": "pick up the block and place it at the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 73
+    },
+    {
+      "relation": "left",
+      "seed": 700008,
+      "instruction": "put the block on the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 32
+    },
+    {
+      "relation": "left",
+      "seed": 700009,
+      "instruction": "pick up the block and place it at the left target",
+      "predicted_relation": "left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "left",
+      "seed": 700010,
+      "instruction": "pick up the block and place it at the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 73
+    },
+    {
+      "relation": "left",
+      "seed": 700011,
+      "instruction": "pick up the block and place it at the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 38
+    },
+    {
+      "relation": "left",
+      "seed": 700012,
+      "instruction": "pick up the block and place it at the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 36
+    },
+    {
+      "relation": "left",
+      "seed": 700013,
+      "instruction": "pick up the block and place it at the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 32
+    },
+    {
+      "relation": "left",
+      "seed": 700015,
+      "instruction": "put the block on the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 69
+    },
+    {
+      "relation": "left",
+      "seed": 700016,
+      "instruction": "put the block on the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 34
+    },
+    {
+      "relation": "left",
+      "seed": 700017,
+      "instruction": "carry the block to the left goal",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 37
+    },
+    {
+      "relation": "left",
+      "seed": 700018,
+      "instruction": "pick up the block and place it at the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 32
+    },
+    {
+      "relation": "left",
+      "seed": 700019,
+      "instruction": "pick up the block and place it at the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "relation": "left",
+      "seed": 700020,
+      "instruction": "carry the block to the left goal",
+      "predicted_relation": "left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "left",
+      "seed": 700021,
+      "instruction": "carry the block to the left goal",
+      "predicted_relation": "left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "left",
+      "seed": 700022,
+      "instruction": "carry the block to the left goal",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 36
+    },
+    {
+      "relation": "right",
+      "seed": 710001,
+      "instruction": "pick up the block and place it at the right target",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710002,
+      "instruction": "carry the block to the right goal",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710003,
+      "instruction": "carry the block to the right goal",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710004,
+      "instruction": "put the block on the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 36
+    },
+    {
+      "relation": "right",
+      "seed": 710005,
+      "instruction": "carry the block to the right goal",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710006,
+      "instruction": "put the block on the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 37
+    },
+    {
+      "relation": "right",
+      "seed": 710008,
+      "instruction": "carry the block to the right goal",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710009,
+      "instruction": "put the block on the right target",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710010,
+      "instruction": "carry the block to the right goal",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710012,
+      "instruction": "pick up the block and place it at the right target",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710013,
+      "instruction": "carry the block to the right goal",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710014,
+      "instruction": "put the block on the right target",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710015,
+      "instruction": "put the block on the right target",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710017,
+      "instruction": "pick up the block and place it at the right target",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710019,
+      "instruction": "pick up the block and place it at the right target",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710020,
+      "instruction": "carry the block to the right goal",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710022,
+      "instruction": "put the block on the right target",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710023,
+      "instruction": "carry the block to the right goal",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710024,
+      "instruction": "put the block on the right target",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 710025,
+      "instruction": "carry the block to the right goal",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front",
+      "seed": 720000,
+      "instruction": "carry the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "relation": "front",
+      "seed": 720001,
+      "instruction": "carry the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 40
+    },
+    {
+      "relation": "front",
+      "seed": 720002,
+      "instruction": "pick up the block and place it at the front target",
+      "predicted_relation": "front",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front",
+      "seed": 720003,
+      "instruction": "put the block on the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 33
+    },
+    {
+      "relation": "front",
+      "seed": 720004,
+      "instruction": "put the block on the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 29
+    },
+    {
+      "relation": "front",
+      "seed": 720005,
+      "instruction": "carry the block to the front goal",
+      "predicted_relation": "front",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front",
+      "seed": 720006,
+      "instruction": "pick up the block and place it at the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "relation": "front",
+      "seed": 720007,
+      "instruction": "pick up the block and place it at the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 41
+    },
+    {
+      "relation": "front",
+      "seed": 720008,
+      "instruction": "carry the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 51
+    },
+    {
+      "relation": "front",
+      "seed": 720010,
+      "instruction": "carry the block to the front goal",
+      "predicted_relation": "front",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front",
+      "seed": 720011,
+      "instruction": "put the block on the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 37
+    },
+    {
+      "relation": "front",
+      "seed": 720012,
+      "instruction": "carry the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 97
+    },
+    {
+      "relation": "front",
+      "seed": 720014,
+      "instruction": "pick up the block and place it at the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 30
+    },
+    {
+      "relation": "front",
+      "seed": 720015,
+      "instruction": "put the block on the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 32
+    },
+    {
+      "relation": "front",
+      "seed": 720016,
+      "instruction": "put the block on the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "relation": "front",
+      "seed": 720017,
+      "instruction": "put the block on the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 31
+    },
+    {
+      "relation": "front",
+      "seed": 720018,
+      "instruction": "carry the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 37
+    },
+    {
+      "relation": "front",
+      "seed": 720019,
+      "instruction": "pick up the block and place it at the front target",
+      "predicted_relation": "front",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front",
+      "seed": 720020,
+      "instruction": "carry the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 40
+    },
+    {
+      "relation": "front",
+      "seed": 720021,
+      "instruction": "carry the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 31
+    },
+    {
+      "relation": "back",
+      "seed": 730000,
+      "instruction": "pick up the block and place it at the back target",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 730002,
+      "instruction": "carry the block to the back goal",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 730003,
+      "instruction": "pick up the block and place it at the back target",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 730004,
+      "instruction": "carry the block to the back goal",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 730005,
+      "instruction": "pick up the block and place it at the back target",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 730006,
+      "instruction": "pick up the block and place it at the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 38
+    },
+    {
+      "relation": "back",
+      "seed": 730007,
+      "instruction": "pick up the block and place it at the back target",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 730008,
+      "instruction": "carry the block to the back goal",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 730009,
+      "instruction": "carry the block to the back goal",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 730010,
+      "instruction": "put the block on the back target",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 730011,
+      "instruction": "carry the block to the back goal",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 730012,
+      "instruction": "carry the block to the back goal",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 730013,
+      "instruction": "pick up the block and place it at the back target",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 730015,
+      "instruction": "put the block on the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 31
+    },
+    {
+      "relation": "back",
+      "seed": 730017,
+      "instruction": "carry the block to the back goal",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 34
+    },
+    {
+      "relation": "back",
+      "seed": 730018,
+      "instruction": "carry the block to the back goal",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 33
+    },
+    {
+      "relation": "back",
+      "seed": 730019,
+      "instruction": "carry the block to the back goal",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 37
+    },
+    {
+      "relation": "back",
+      "seed": 730020,
+      "instruction": "put the block on the back target",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 730021,
+      "instruction": "put the block on the back target",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 730022,
+      "instruction": "carry the block to the back goal",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-left",
+      "seed": 740000,
+      "instruction": "put the block on the front-left target",
+      "predicted_relation": "front-left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-left",
+      "seed": 740001,
+      "instruction": "put the block on the front-left target",
+      "predicted_relation": "front-left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-left",
+      "seed": 740003,
+      "instruction": "put the block on the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 65
+    },
+    {
+      "relation": "front-left",
+      "seed": 740004,
+      "instruction": "pick up the block and place it at the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 30
+    },
+    {
+      "relation": "front-left",
+      "seed": 740005,
+      "instruction": "pick up the block and place it at the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 99
+    },
+    {
+      "relation": "front-left",
+      "seed": 740006,
+      "instruction": "pick up the block and place it at the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 28
+    },
+    {
+      "relation": "front-left",
+      "seed": 740007,
+      "instruction": "put the block on the front-left target",
+      "predicted_relation": "front-left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-left",
+      "seed": 740008,
+      "instruction": "pick up the block and place it at the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 41
+    },
+    {
+      "relation": "front-left",
+      "seed": 740009,
+      "instruction": "put the block on the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 32
+    },
+    {
+      "relation": "front-left",
+      "seed": 740010,
+      "instruction": "pick up the block and place it at the front-left target",
+      "predicted_relation": "front-left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-left",
+      "seed": 740012,
+      "instruction": "carry the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 33
+    },
+    {
+      "relation": "front-left",
+      "seed": 740014,
+      "instruction": "carry the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 34
+    },
+    {
+      "relation": "front-left",
+      "seed": 740015,
+      "instruction": "pick up the block and place it at the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 34
+    },
+    {
+      "relation": "front-left",
+      "seed": 740017,
+      "instruction": "put the block on the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 32
+    },
+    {
+      "relation": "front-left",
+      "seed": 740018,
+      "instruction": "put the block on the front-left target",
+      "predicted_relation": "front-left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-left",
+      "seed": 740019,
+      "instruction": "put the block on the front-left target",
+      "predicted_relation": "front-left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-left",
+      "seed": 740020,
+      "instruction": "pick up the block and place it at the front-left target",
+      "predicted_relation": "front-left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-left",
+      "seed": 740021,
+      "instruction": "carry the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 31
+    },
+    {
+      "relation": "front-left",
+      "seed": 740022,
+      "instruction": "put the block on the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 28
+    },
+    {
+      "relation": "front-left",
+      "seed": 740023,
+      "instruction": "carry the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 34
+    },
+    {
+      "relation": "front-right",
+      "seed": 750000,
+      "instruction": "put the block on the front-right target",
+      "predicted_relation": "front-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-right",
+      "seed": 750001,
+      "instruction": "put the block on the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 29
+    },
+    {
+      "relation": "front-right",
+      "seed": 750002,
+      "instruction": "pick up the block and place it at the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 37
+    },
+    {
+      "relation": "front-right",
+      "seed": 750003,
+      "instruction": "put the block on the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 36
+    },
+    {
+      "relation": "front-right",
+      "seed": 750004,
+      "instruction": "carry the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-right",
+      "seed": 750005,
+      "instruction": "carry the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 37
+    },
+    {
+      "relation": "front-right",
+      "seed": 750006,
+      "instruction": "put the block on the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 36
+    },
+    {
+      "relation": "front-right",
+      "seed": 750008,
+      "instruction": "put the block on the front-right target",
+      "predicted_relation": "front-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-right",
+      "seed": 750009,
+      "instruction": "put the block on the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 38
+    },
+    {
+      "relation": "front-right",
+      "seed": 750011,
+      "instruction": "carry the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-right",
+      "seed": 750012,
+      "instruction": "put the block on the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 36
+    },
+    {
+      "relation": "front-right",
+      "seed": 750013,
+      "instruction": "put the block on the front-right target",
+      "predicted_relation": "front-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-right",
+      "seed": 750014,
+      "instruction": "carry the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 34
+    },
+    {
+      "relation": "front-right",
+      "seed": 750016,
+      "instruction": "put the block on the front-right target",
+      "predicted_relation": "front-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-right",
+      "seed": 750017,
+      "instruction": "put the block on the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 36
+    },
+    {
+      "relation": "front-right",
+      "seed": 750019,
+      "instruction": "pick up the block and place it at the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "relation": "front-right",
+      "seed": 750020,
+      "instruction": "pick up the block and place it at the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 39
+    },
+    {
+      "relation": "front-right",
+      "seed": 750021,
+      "instruction": "carry the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 33
+    },
+    {
+      "relation": "front-right",
+      "seed": 750023,
+      "instruction": "carry the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-right",
+      "seed": 750024,
+      "instruction": "carry the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 38
+    },
+    {
+      "relation": "back-left",
+      "seed": 760001,
+      "instruction": "carry the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 34
+    },
+    {
+      "relation": "back-left",
+      "seed": 760002,
+      "instruction": "put the block on the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 34
+    },
+    {
+      "relation": "back-left",
+      "seed": 760003,
+      "instruction": "put the block on the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "relation": "back-left",
+      "seed": 760004,
+      "instruction": "pick up the block and place it at the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 34
+    },
+    {
+      "relation": "back-left",
+      "seed": 760006,
+      "instruction": "put the block on the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "relation": "back-left",
+      "seed": 760007,
+      "instruction": "carry the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 34
+    },
+    {
+      "relation": "back-left",
+      "seed": 760008,
+      "instruction": "put the block on the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "relation": "back-left",
+      "seed": 760011,
+      "instruction": "put the block on the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "relation": "back-left",
+      "seed": 760012,
+      "instruction": "pick up the block and place it at the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "relation": "back-left",
+      "seed": 760014,
+      "instruction": "carry the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "relation": "back-left",
+      "seed": 760015,
+      "instruction": "pick up the block and place it at the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "relation": "back-left",
+      "seed": 760016,
+      "instruction": "pick up the block and place it at the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "relation": "back-left",
+      "seed": 760017,
+      "instruction": "pick up the block and place it at the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "relation": "back-left",
+      "seed": 760020,
+      "instruction": "carry the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 34
+    },
+    {
+      "relation": "back-left",
+      "seed": 760022,
+      "instruction": "carry the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "relation": "back-left",
+      "seed": 760023,
+      "instruction": "carry the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 31
+    },
+    {
+      "relation": "back-left",
+      "seed": 760024,
+      "instruction": "pick up the block and place it at the back-left target",
+      "predicted_relation": "back-left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back-left",
+      "seed": 760025,
+      "instruction": "pick up the block and place it at the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 34
+    },
+    {
+      "relation": "back-left",
+      "seed": 760026,
+      "instruction": "carry the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 34
+    },
+    {
+      "relation": "back-left",
+      "seed": 760027,
+      "instruction": "carry the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 34
+    }
+  ]
+}

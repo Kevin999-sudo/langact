@@ -17,6 +17,7 @@ import torch
 from langact.envs.fetch_tasks import make_env
 from langact.deploy.onnx_policy import OnnxPolicy
 from langact.envs.language_templates import ALL_RELATIONS, SPECS
+from langact.envs.state_perturbations import get_spec
 from langact.eval.policy_eval import load_policy
 from langact.policies.relation_parser import RelationGoalGrid, RelationParser, compose_relation
 from langact.policies.text_encoder import TextVocabulary
@@ -34,8 +35,15 @@ def main() -> int:
     parser.add_argument("--trivial-threshold", type=float, default=0.08)
     parser.add_argument("--relations", nargs="+", default=list(ALL_RELATIONS))
     parser.add_argument("--no-goal", action="store_true", help="zero the language-derived goal vector")
+    parser.add_argument(
+        "--perturbation",
+        default="nominal",
+        help="evaluation-time perturbation level: nominal | moderate | severe",
+    )
     parser.add_argument("--out", type=Path, default=Path("results"))
     args = parser.parse_args()
+
+    perturbation_spec = get_spec(args.perturbation)
 
     if args.onnx_model is not None:
         policy_ckpt = torch.load(args.policy_checkpoint, map_location="cpu", weights_only=False)
@@ -66,7 +74,13 @@ def main() -> int:
         while successes + failures < args.episodes_per_relation:
             seed = args.seed + relation_index * 10_000 + attempts
             attempts += 1
-            env = make_env(args.task, mask_goal=True, seed=seed, max_episode_steps=args.max_steps)
+            env = make_env(
+                args.task,
+                mask_goal=True,
+                seed=seed,
+                max_episode_steps=args.max_steps,
+                perturbation=args.perturbation,
+            )
             try:
                 obs, _ = env.reset(seed=seed)
                 intended_goal = relation_goals[relation]
@@ -146,6 +160,7 @@ def main() -> int:
         )
         / len(all_results),
         "no_goal_ablation": bool(args.no_goal),
+        "perturbation": args.perturbation,
         "by_relation": {
             relation: {
                 "episodes": sum(1 for r in all_results if r["relation"] == relation),
@@ -160,7 +175,26 @@ def main() -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     out_path = args.out / f"{args.task}_fresh_eval.json"
     out_path.write_text(
-        json.dumps({"summary": summary, "results": all_results}, ensure_ascii=False, indent=2),
+        json.dumps(
+            {
+                "summary": summary,
+                "protocol": {
+                    "policy_checkpoint": str(args.policy_checkpoint),
+                    "onnx_model": str(args.onnx_model) if args.onnx_model else None,
+                    "parser_checkpoint": str(args.parser_checkpoint),
+                    "episodes_per_relation": args.episodes_per_relation,
+                    "seed_base": args.seed,
+                    "max_steps": args.max_steps,
+                    "trivial_threshold": args.trivial_threshold,
+                    "relations": list(args.relations),
+                    "no_goal": bool(args.no_goal),
+                    "perturbation": perturbation_spec.to_dict(),
+                },
+                "results": all_results,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
         encoding="utf-8",
     )
     print(f"saved {out_path}")

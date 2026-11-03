@@ -99,9 +99,13 @@ class LanguagePolicy(nn.Module):
         prev_action: torch.Tensor | None = None,
         *,
         deterministic: bool = False,
+        temperature: float = 1.0,
     ) -> torch.Tensor:
         mean, std = self.forward(obs, text, goal, prev_action)
-        action = mean if deterministic else mean + std * torch.randn_like(std)
+        if deterministic:
+            action = mean
+        else:
+            action = mean + temperature * std * torch.randn_like(std)
         return action.clamp(-1.0, 1.0).reshape(
             action.shape[0], self.chunk_size, self.action_dim
         )

@@ -22,11 +22,7 @@ from langact.data.dataset import (
 )
 from langact.envs.language_templates import COMPOSITION_SPLIT
 from langact.eval.policy_eval import evaluate_entries, load_policy, summarize
-from langact.posttrain.dagger import (
-    collect_corrections,
-    collect_corrections_push,
-    collect_corrections_reactive,
-)
+from langact.posttrain.dagger import collect_corrections, collect_corrections_reactive
 
 
 def main() -> int:
@@ -38,7 +34,7 @@ def main() -> int:
     parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--batch-size", type=int, default=256)
     parser.add_argument("--lr", type=float, default=1e-4)
-    parser.add_argument("--expert", choices=("retrieval", "reactive", "push"), default="reactive")
+    parser.add_argument("--expert", choices=("retrieval", "reactive"), default="reactive")
     parser.add_argument("--rollouts-per-relation", type=int, default=5)
     parser.add_argument("--max-steps", type=int, default=150)
     parser.add_argument("--distance-threshold", type=float, default=10.0)
@@ -58,9 +54,7 @@ def main() -> int:
         index, test_relations=set(COMPOSITION_SPLIT["test_unseen"])
     )
     policy.eval()
-    correction_goals = None
-    correction_prev_actions = None
-    if args.expert == "push":
+    if args.expert == "reactive":
         (
             corrections_obs,
             corrections_actions,
@@ -68,7 +62,7 @@ def main() -> int:
             correction_goals,
             correction_prev_actions,
             stats,
-        ) = collect_corrections_push(
+        ) = collect_corrections_reactive(
             args.task,
             train_entries,
             policy,
@@ -77,19 +71,6 @@ def main() -> int:
             obs_std,
             rollouts_per_relation=args.rollouts_per_relation,
             max_steps=args.max_steps,
-        )
-    elif args.expert == "reactive":
-        corrections_obs, corrections_actions, corrections_texts, stats = (
-            collect_corrections_reactive(
-                args.task,
-                train_entries,
-                policy,
-                vocab,
-                obs_mean,
-                obs_std,
-                rollouts_per_relation=args.rollouts_per_relation,
-                max_steps=args.max_steps,
-            )
         )
     else:
         corrections_obs, corrections_actions, corrections_texts, stats = collect_corrections(
@@ -149,6 +130,7 @@ def main() -> int:
     checkpoint["model_state"] = policy.state_dict()
     checkpoint["posttrain"] = {"method": "dagger", "stats": stats, "epochs": args.epochs}
     out_path = args.out / f"{args.task}_dagger.pt"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     torch.save(checkpoint, out_path)
     print(f"saved {out_path}")
 

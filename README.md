@@ -4,14 +4,16 @@ Local-first language-conditioned manipulation policies with post-training.
 
 ## What this is
 
-Train a lightweight language-conditioned policy on three MuJoCo Fetch tasks, then improve it with DAgger and rejection-sampling fine-tuning (RFT). The policy never sees `desired_goal`; the goal is provided only through the instruction text.
+Train a lightweight language-conditioned policy on three MuJoCo Fetch tasks, then improve it with post-training. The policy never sees `desired_goal`; the goal is provided only through the instruction text.
+
+Post-training status: **DAgger and rejection-sampling fine-tuning (RFT) are both implemented and measured on FetchPickAndPlace** (seed 0, results below). Current findings are mixed and reported as they are: RFT is neutral on nominal dynamics but significantly improves robustness; the DAgger recipe as configured *degrades* PickAndPlace and is being retuned.
 
 Stage 1 (local, 3-4 weeks):
 
 - FetchReach (sanity), FetchPush (sanity), FetchPickAndPlace (main task)
 - 100+ scripted demonstrations per task
 - Language-conditioned BC with a Gaussian policy head
-- DAgger / RFT post-training
+- DAgger and RFT post-training (both implemented; PickAndPlace results below)
 - Seen / unseen paraphrase / unseen composition instruction splits
 - ONNX export + CPU latency benchmark
 
@@ -39,18 +41,20 @@ cd D:/projects/langact-local
 ## Repository layout
 
 ```text
-configs/                 task and training configs
+configs/                 reference configs (documentation only: no script reads them)
 src/langact/envs/        Fetch env wrappers, language templates, perturbations
 src/langact/data/        demonstration collection and datasets
 src/langact/policies/    language-conditioned policies
 src/langact/posttrain/   DAgger and RFT
 src/langact/eval/        rollout, instruction splits, metrics
-src/langact/deploy/      ONNX export and policy server
+src/langact/deploy/      ONNX export and ONNX Runtime inference wrapper
 scripts/                 smoke test and training entry points
 tests/                   unit tests
 ```
 
-## Current milestone (2026-10-22)
+Each run persists its resolved hyper-parameters inside the checkpoint (`config`, `posttrain`) and next to it as a metrics JSON, and `evaluate_fresh.py` now writes its full invocation into every result file under `protocol`. `results/manifest.json` indexes all of it, so published numbers are traceable without the config templates.
+
+## Status (updated 2026-11-03)
 
 The first end-to-end local pipeline is working across all three Fetch v4 tasks:
 
@@ -59,20 +63,56 @@ The first end-to-end local pipeline is working across all three Fetch v4 tasks:
 - BC policies: Gaussian head, goal mask; Reach/PickAndPlace 100 epochs, Push 200 epochs with hidden 512.
 - Shared compositional parser: instruction → depth (front/center/back) + horizontal (left/center/right) → relation → task-specific goal. It is trained across all three tasks.
 - Held-out relation: `back-right` (both component words are seen, the combination is not).
+- Every number below is recomputable from the committed JSON in [results/](results), indexed by [results/manifest.json](results/manifest.json) (`scripts/build_manifest.py` regenerates it, including the bootstrap intervals).
 
-Fresh-seed evaluation (new seeds, trivial starts skipped):
+Fresh-seed evaluation (new seeds, trivial starts skipped). Intervals are episode-level bootstrap 95% CI (20,000 resamples, seed 0):
 
-| Task | Episodes | Success | Parser |
+| Task | Episodes | Success | 95% CI | Parser |
+|---|---:|---:|---:|---:|
+| FetchReach | 240 | **240/240 = 100%** | [1.000, 1.000] | 100% |
+| FetchPush (BC) | 240 | **210/240 = 87.5%** | [0.833, 0.917] | 100% |
+| FetchPush (BC + DAgger) | 240 | **213/240 = 88.8%** | [0.846, 0.925] | 100% |
+| FetchPickAndPlace | 400 | **368/400 = 92.0%** | [0.893, 0.945] | 100% |
+
+Held-out `back-right` only (30 episodes for Push, 50 for PickAndPlace):
+
+| Config | Episodes | Success | 95% CI |
 |---|---:|---:|---:|
-| FetchReach | 240 | **240/240 = 100%** | 100% |
-| FetchPush (BC) | 240 | **210/240 = 87.5%** | 100% |
-| FetchPush (BC + DAgger) | 240 | **213/240 = 88.8%** | 100% |
-| FetchPush held-out `back-right` (BC → DAgger) | 30 | **18/30 → 23/30 = 76.7%** | 100% |
-| FetchPickAndPlace | 400 | **368/400 = 92.0%** | 100% |
-| PickAndPlace held-out `back-right` | 50 | **49/50 = 98.0%** | 100% |
-| PickAndPlace `back-right`, language goal zeroed | 50 | **7/50 = 14.0%** | 100% |
+| Push BC | 30 | 18/30 = 60.0% | [0.433, 0.767] |
+| Push BC + DAgger | 30 | 23/30 = 76.7% | [0.600, 0.900] |
+| PickAndPlace BC | 50 | 49/50 = 98.0% | [0.940, 1.000] |
+| PickAndPlace, language goal zeroed | 50 | 7/50 = 14.0% | [0.060, 0.240] |
 
-The shared parser was correct on all 75 held-out (`back-right`) episodes across the three tasks. The no-goal ablation is the key control: removing the language-derived goal collapses PickAndPlace success from 98% to 14%, while the instruction is still parsed correctly. This supports the claim that the policy is using the instruction-derived goal rather than memorizing a trajectory.
+**The Push DAgger numbers do not support an improvement claim.** At 30 held-out episodes the marginal intervals overlap, and the paired test over all 240 shared episodes gives +1.3 pp [−3.3, +5.8]; see the post-training section below.
+
+The no-goal ablation is the key control and it *is* decisive: removing the language-derived goal collapses PickAndPlace success from 98% to 14% (disjoint intervals), while the instruction is still parsed correctly on all 50 episodes. The policy is using the instruction-derived goal rather than memorizing a trajectory.
+
+### Post-training and robustness (seed 0, in progress)
+
+Same protocol and same evaluation seeds per cell, so differences are reported as **paired** comparisons (each policy is scored on identical initial states, which is more powerful than comparing marginal intervals). 400 episodes per cell (50 per relation); `results/manifest.json` stores every delta and interval.
+
+| PickAndPlace policy | Nominal success | Paired Δ vs BC | Moderate success | Paired Δ vs BC (moderate) |
+|---|---:|---:|---:|---:|
+| BC | 92.0% | — | 54.0% | — |
+| BC + RFT | 91.0% | −1.0 pp [−5.0, +3.0] | **64.0%** | **+10.0 pp [+4.0, +16.3]** |
+| BC + DAgger | 43.0% | **−49.0 pp [−54.3, −43.5]** | 12.8% | **−41.3 pp [−47.0, −35.5]** |
+| BC + DAgger + RFT | **98.5%** | **+6.5 pp [+3.8, +9.5]** | 24.0% | **−30.0 pp [−36.0, −23.8]** |
+| Scripted reactive expert | 100.0% (400/400) | — | 93.8% (375/400) | +39.8 pp [+34.3, +45.3] |
+
+Two results, both negative for the naive story and both honest:
+
+- **RFT does nothing on nominal dynamics and clearly helps under perturbation.** Rejection sampling only reinforces what the policy already does, so it cannot raise a 92% ceiling; but it trains on *noisy* self-generated successes, and that buys +10 points of robustness with the interval excluding zero. RFT is reported here as a robustness mechanism, not an accuracy mechanism.
+- **DAgger as currently configured destroys the PickAndPlace policy** (−49 points, 207 episodes won by BC vs 11 by DAgger, including the held-out `back-right` which drops from 98% to 0%). The teacher is *not* the cause: the reactive expert scores 400/400 on this protocol. A control run with 5 fine-tune epochs instead of 50 recovers to 79%, so the damage scales with fine-tuning intensity — the current recipe over-fits 1,225 correction samples drawn from 35 demo-seed rollouts and erases the compositional generalisation BC had. **No DAgger benefit is claimed for PickAndPlace until the fine-tuning protocol is re-tuned on training-relation validation only.**
+
+**The −49 pp is a protocol artefact, and it has been fixed on validation only.** The fine-tuning strength was swept over epochs {5,10,20,50} × lr {1e-4, 3e-5} using **only the seven training relations** on a third, disjoint seed range (700,000+), where BC scores 90.0%: 5×3e-5 → 92.1%, 10×3e-5 → 92.1%, 10×1e-4 → 59.3%, 20×3e-5 → 65.7%, 20×1e-4 → 47.9%, 50×3e-5 → 55.0%, 50×1e-4 → 45.0%. Damage is monotone in optimizer exposure with a cliff between 10 and 20 epochs, so the grid runs DAgger at 5 epochs × 3e-5. Note the honest part: **no recipe beats BC by more than noise**, so the claim is "DAgger does not help on this task", not "DAgger works if you tune it". Full sweep: `results/tuning/`, and it is indexed in the manifest.
+
+For Push, the paired test replaces the earlier directional claim: BC + DAgger vs BC is **+1.3 pp [−3.3, +5.8]** over 240 shared episodes (17 vs 14 discordant), i.e. **no detectable effect**, not an improvement.
+
+The four PickAndPlace rows also show an **accuracy–robustness trade-off**: nominal accuracy is highest exactly where perturbation success is lowest (DAgger+RFT: 98.5% nominal but 24.0% moderate; RFT alone: 91.0% nominal, 64.0% moderate). The dose explanation is ruled out by a round-matched control: **BC + RFT for 4 rounds without DAgger reaches only 92.75% (paired +0.75 pp [−2.5, +4.0], indistinguishable from BC)**, so the +6.5 pp belongs to the DAgger→RFT ordering rather than to extra fine-tuning. The reading is that DAgger sharpens the policy onto the expert's precise nominal trajectory and RFT then re-anchors it on its own successes — accurate on nominal dynamics, brittle off them. Robustness ranking is training-length-independent anyway: RFT-alone and DAgger+RFT got the same number of RFT rounds and differ by 40 points under perturbation. All of this is **seed 0**; the 3-seed grid is what turns it from an interesting single run into a claim.
+
+The robustness gap also has a reference point: the closed-loop reactive expert keeps 93.8% of its nominal success under the same perturbation, while the learned BC policy loses 38 points (paired −38.4 pp [−44.2, −32.7]). The fragility belongs to the learned open-loop-ish policy, not to the task, which is what a properly tuned closed-loop post-training recipe should target.
+
+Perturbation decomposition on BC (13 episodes per cell, pilot): position noise 92%, mass ×1.5 100%, friction 92%, action noise 85%, **one control step of delay 38%**, all combined 62%. Actuation delay dominates; the full grid will re-measure this at 100 episodes per relation.
 
 Demo: [report/demo.gif](report/demo.gif) shows `left`, `front`, and held-out `back-right` instructions in the same PickAndPlace scene.
 
@@ -100,20 +140,20 @@ Results: [results/deploy/benchmark.json](results/deploy/benchmark.json). This is
 
 Dynamic INT8 quantization reduces model size by ~3.5×, but the latency and success effects are task-dependent:
 
-| Task | FP32 size | INT8 size | FP32 success | INT8 success | INT8 p50 |
-|---|---:|---:|---:|---:|---:|
-| Reach | 0.343 MB | 0.099 MB | 100.0% | 95.0% (`left` 60%) | 0.0241 ms |
-| Push (DAgger) | 1.209 MB | 0.319 MB | 88.8% | 90.0% | 0.0303 ms |
-| PickAndPlace | 0.358 MB | 0.103 MB | 92.0% | 91.0% | 0.0289 ms |
+| Task | FP32 size | INT8 size | FP32 success | INT8 success | INT8 95% CI | INT8 p50 |
+|---|---:|---:|---:|---:|---:|---:|
+| Reach | 0.343 MB | 0.099 MB | 100.0% | 95.0% (`left` 18/30 = 60%) | [0.921, 0.975] | 0.0241 ms |
+| Push (DAgger) | 1.209 MB | 0.319 MB | 88.8% | 90.0% | [0.863, 0.938] | 0.0303 ms |
+| PickAndPlace | 0.358 MB | 0.103 MB | 92.0% | 91.0% | [0.880, 0.938] | 0.0289 ms |
 
-INT8 is not a free win for tiny MLPs: it is a size win, a mixed latency result, and it can hurt a specific direction (Reach `left`). Reproduce:
+INT8 is not a free win for tiny MLPs: it is a size win, a mixed latency result, and a **real** accuracy loss on one direction of Reach — the INT8 Reach interval [0.921, 0.975] excludes the FP32 240/240 result, so that regression is not sampling noise. The Push and PickAndPlace FP32→INT8 differences stay inside overlapping intervals and are reported as no detectable change. Reproduce:
 
 ```bash
 .venv/Scripts/python.exe scripts/quantize_onnx.py --runs 500
-.venv/Scripts/python.exe scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_bc.pt --onnx-model checkpoints/onnx/pick_place_policy_int8.onnx --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --out results_onnx_int8
+.venv/Scripts/python.exe scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_bc.pt --onnx-model checkpoints/onnx/pick_place_policy_int8.onnx --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --out results/int8_pick_place
 ```
 
-INT8 success results: [results_onnx_int8](results_onnx_int8), [results_onnx_int8_push](results_onnx_int8_push), [results_onnx_int8_reach](results_onnx_int8_reach); latency data: [results/deploy/quant_benchmark.json](results/deploy/quant_benchmark.json).
+INT8 success results: [results/int8_pick_place](results/int8_pick_place/pick_place_fresh_eval.json), [results/int8_push](results/int8_push/push_fresh_eval.json), [results/int8_reach](results/int8_reach/reach_fresh_eval.json); latency data: [results/deploy/quant_benchmark.json](results/deploy/quant_benchmark.json).
 
 ### OpenVINO CPU / iGPU / NPU
 
@@ -143,21 +183,27 @@ Reproduce:
 .venv/Scripts/python.exe scripts/train_language_policy.py --task push --epochs 200 --chunk-size 1 --hidden-dim 512 --eval-test
 .venv/Scripts/python.exe scripts/train_language_policy.py --task pick_place --epochs 100 --chunk-size 1 --eval-test
 .venv/Scripts/python.exe scripts/train_shared_relation_parser.py --epochs 300 --hidden-dim 128
-.venv/Scripts/python.exe scripts/evaluate_fresh.py --task reach --policy-checkpoint checkpoints/reach_bc.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 30 --out results_reach
-.venv/Scripts/python.exe scripts/evaluate_fresh.py --task push --policy-checkpoint checkpoints/push_bc.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 30 --out results_push
-.venv/Scripts/python.exe scripts/train_dagger.py --task push --expert push --checkpoint checkpoints/push_bc.pt --epochs 50 --rollouts-per-relation 5 --max-steps 120 --eval-test
-.venv/Scripts/python.exe scripts/evaluate_fresh.py --task push --policy-checkpoint checkpoints/push_dagger.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 30 --out results_push_dagger
-.venv/Scripts/python.exe scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_bc.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --out results
-.venv/Scripts/python.exe scripts/evaluate_fresh.py --task pick_place --relations back-right --episodes-per-relation 50 --no-goal --out results_no_goal
+.venv/Scripts/python.exe scripts/evaluate_fresh.py --task reach --policy-checkpoint checkpoints/reach_bc.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 30 --out results/reach
+.venv/Scripts/python.exe scripts/evaluate_fresh.py --task push --policy-checkpoint checkpoints/push_bc.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 30 --out results/push_bc
+.venv/Scripts/python.exe scripts/train_dagger.py --task push --expert reactive --checkpoint checkpoints/push_bc.pt --epochs 50 --rollouts-per-relation 5 --max-steps 120 --eval-test
+.venv/Scripts/python.exe scripts/evaluate_fresh.py --task push --policy-checkpoint checkpoints/push_dagger.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 30 --out results/push_dagger
+.venv/Scripts/python.exe scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_bc.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --out results/pick_place
+.venv/Scripts/python.exe scripts/evaluate_fresh.py --task pick_place --relations back-right --episodes-per-relation 50 --no-goal --out results/pick_place_no_goal
 .venv/Scripts/python.exe scripts/render_demo.py --relations left front back-right --out report/demo.gif
+.venv/Scripts/python.exe scripts/build_manifest.py
 ```
+
+The trained policies (`checkpoints/*.pt`, `checkpoints/onnx/*.onnx`), the parser checkpoint and every evidence JSON are committed, so evaluation and benchmarking run without retraining; retraining commands above regenerate them.
 
 ## Next
 
-- Push DAgger is now adapted and improves held-out `back-right` from 60.0% to 76.7%; overall 87.5% → 88.8%. The remaining Push failures are contact-rich cases.
-- Next: run the same DAgger adaptation for PickAndPlace, or focus on a polished demo/report.
-- 2-minute demo video and 4-6 page report (report already drafted at `report/REPORT.md`).
-- ONNX FP32/INT8 and OpenVINO CPU/iGPU/NPU benchmarks are done. For tiny MLPs, ONNX Runtime CPU wins; INT8 is a size win but not uniformly faster. ROS2 and ACT-style/diffusion-style remain optional.
+1. **Fix the DAgger fine-tuning protocol** — corrections come from 35 demo-seed rollouts, and 50 epochs at lr 1e-4 erases composition generalisation. Retune epochs/learning rate on **training-relation validation only**, then re-measure `back-right` once. A single control run (5 epochs) already recovers 92% → 79%.
+2. **Main grid** — BC / DAgger / RFT / DAgger+RFT × 3 training seeds × nominal/moderate, 100 episodes per relation, paired intervals for every cell.
+3. **Robustness** — re-run the perturbation decomposition at full sample size and add actuation delay as an explicit axis, since it dominates.
+4. **ACT-style action chunking** ablation and **learned goal grounding** (instruction → continuous goal regression).
+5. **ROS2 + ONNX closed loop** in WSL2 for the robot-software story.
+
+ONNX FP32/INT8 and OpenVINO CPU/iGPU/NPU benchmarks are done. For tiny MLPs, ONNX Runtime CPU wins; INT8 is a size win but not uniformly faster, and on Reach it measurably costs 5 points (paired −5.0 pp [−7.9, −2.5]).
 
 ## Boundaries
 

@@ -149,78 +149,19 @@ def collect_corrections_reactive(
     rollouts_per_relation: int = 5,
     max_steps: int = 150,
     deterministic: bool = True,
-) -> tuple[np.ndarray, np.ndarray, list[str], dict]:
-    """Collect DAgger states labeled by the reactive scripted expert."""
-    if task != "pick_place":
-        raise ValueError("The reactive expert is currently implemented for pick_place only")
-
-    grouped: dict[str, list[dict]] = {}
-    for entry in train_entries:
-        grouped.setdefault(entry["relation"], []).append(entry)
-
-    observations: list[np.ndarray] = []
-    actions: list[np.ndarray] = []
-    texts: list[str] = []
-    rollouts = 0
-    student_successes = 0
-
-    for relation, entries in sorted(grouped.items()):
-        for entry in entries[:rollouts_per_relation]:
-            rollouts += 1
-            seed = int(entry["seed"])
-            instruction = entry["instruction"]
-            env = make_env(task, mask_goal=True, seed=seed, max_episode_steps=max_steps)
-            expert = ReactivePickPlaceExpert()
-            try:
-                obs, _ = env.reset(seed=seed)
-                env.set_goal(np.asarray(entry["goal"], dtype=np.float64))
-                text = torch.from_numpy(vocab.encode(instruction)).unsqueeze(0)
-                for _ in range(max_steps):
-                    expert_action = expert.act(env)
-                    observations.append(np.asarray(obs, dtype=np.float32).copy())
-                    actions.append(expert_action)
-                    texts.append(instruction)
-
-                    normalized = ((obs - obs_mean) / obs_std).astype(np.float32)
-                    obs_tensor = torch.from_numpy(normalized).unsqueeze(0)
-                    action = policy.act(obs_tensor, text, deterministic=deterministic)[0, 0].numpy()
-                    obs, _, terminated, truncated, info = env.step(action)
-                    if bool(info.get("is_success", env.is_success)):
-                        student_successes += 1
-                        break
-                    if terminated or truncated:
-                        break
-            finally:
-                env.close()
-
-    stats = {
-        "expert": "reactive",
-        "rollouts": rollouts,
-        "student_successes": student_successes,
-        "student_success_rate": student_successes / rollouts if rollouts else 0.0,
-        "corrections": len(observations),
-    }
-    if not observations:
-        raise RuntimeError(f"No reactive corrections collected: {stats}")
-    return np.stack(observations), np.stack(actions), texts, stats
-
-
-@torch.no_grad()
-def collect_corrections_push(
-    task: str,
-    train_entries: list[dict],
-    policy: LanguagePolicy,
-    vocab: TextVocabulary,
-    obs_mean: np.ndarray,
-    obs_std: np.ndarray,
-    *,
-    rollouts_per_relation: int = 5,
-    max_steps: int = 120,
-    deterministic: bool = True,
 ) -> tuple[np.ndarray, np.ndarray, list[str], np.ndarray, np.ndarray, dict]:
-    """Collect DAgger states for Push, labeled by the reactive push expert."""
-    if task != "push":
-        raise ValueError("collect_corrections_push expects task='push'")
+    """Collect DAgger states labeled by the reactive scripted expert.
+
+    The student is rolled out with exactly the inputs it was trained on:
+    instruction text, language-derived goal vector and previous action.  Feeding
+    zeros for the goal instead makes the corrections teach a goal-blind policy.
+    """
+    if task == "push":
+        expert_cls = ReactivePushExpert
+    elif task == "pick_place":
+        expert_cls = ReactivePickPlaceExpert
+    else:
+        raise ValueError(f"No reactive expert for task {task!r}; supported: push, pick_place")
 
     grouped: dict[str, list[dict]] = {}
     for entry in train_entries:
@@ -233,6 +174,7 @@ def collect_corrections_push(
     prev_actions: list[np.ndarray] = []
     rollouts = 0
     student_successes = 0
+    distances: list[float] = []
 
     for relation, entries in sorted(grouped.items()):
         for entry in entries[:rollouts_per_relation]:
@@ -240,7 +182,7 @@ def collect_corrections_push(
             seed = int(entry["seed"])
             instruction = entry["instruction"]
             env = make_env(task, mask_goal=True, seed=seed, max_episode_steps=max_steps)
-            expert = ReactivePushExpert()
+            expert = expert_cls()
             try:
                 obs, _ = env.reset(seed=seed)
                 env.set_goal(np.asarray(entry["goal"], dtype=np.float64))
@@ -254,6 +196,7 @@ def collect_corrections_push(
                     texts.append(instruction)
                     goals.append(goal)
                     prev_actions.append(prev_action[0].numpy().copy())
+                    distances.append(float(np.linalg.norm(goal - env.last_achieved_goal)))
 
                     normalized = ((obs - obs_mean) / obs_std).astype(np.float32)
                     goal_vector = (goal - obs_mean[:3]) / obs_std[:3]
@@ -275,14 +218,16 @@ def collect_corrections_push(
                 env.close()
 
     stats = {
-        "expert": "reactive_push",
+        "expert": "reactive",
+        "task": task,
         "rollouts": rollouts,
         "student_successes": student_successes,
         "student_success_rate": student_successes / rollouts if rollouts else 0.0,
         "corrections": len(observations),
+        "mean_goal_distance_m": float(np.mean(distances)) if distances else 0.0,
     }
     if not observations:
-        raise RuntimeError(f"No push corrections collected: {stats}")
+        raise RuntimeError(f"No reactive corrections collected: {stats}")
     return (
         np.stack(observations),
         np.stack(actions),

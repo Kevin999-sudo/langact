@@ -6,8 +6,17 @@ __pycache__/
 *.egg-info/
 .cache/
 data/
-checkpoints/
-results*/
+# checkpoints: publish trained policies, hide the attic and generated OpenVINO IR
+checkpoints/*
+!checkpoints/*/
+checkpoints/experimental/
+checkpoints/openvino/
+!checkpoints/*.pt
+!checkpoints/*_metrics.json
+!checkpoints/*/*_metrics.json
+!checkpoints/*/*.pt
+# legacy scratch output dirs; published evidence lives in results/
+results_*/
 rosbags/
 report/*.mp4
 report/*.png

@@ -1,0 +1,1757 @@
+{
+  "bootstrap": {
+    "interval": "percentile 2.5/97.5",
+    "rounds": 20000,
+    "seed": 0
+  },
+  "command_note": "command is the documented reproduction command; the eval JSON payload does not embed its own invocation, so re-run the command to confirm the numbers.",
+  "demonstrations": {
+    "pick_place": {
+      "created_at": "2026-10-22T06:39:26.100308+00:00",
+      "episodes": 200,
+      "episodes_per_relation": 25,
+      "seed": 0
+    },
+    "push": {
+      "created_at": "2026-10-23T03:42:28.155263+00:00",
+      "episodes": 400,
+      "episodes_per_relation": 50,
+      "seed": 0
+    },
+    "reach": {
+      "created_at": "2026-10-22T06:39:02.303437+00:00",
+      "episodes": 200,
+      "episodes_per_relation": 25,
+      "seed": 0
+    }
+  },
+  "entries": [
+    {
+      "cited_by": [
+        "README.md",
+        "report/REPORT.md",
+        "report/ONE_PAGER.md"
+      ],
+      "claim": "FetchReach BC, fresh-seed success",
+      "command": "scripts/evaluate_fresh.py --task reach --policy-checkpoint checkpoints/reach_bc.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 30 --out results/reach",
+      "file": "results/reach/reach_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 240,
+        "held_out_episodes": 30,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          1.0,
+          1.0
+        ],
+        "held_out_success_rate": 1.0,
+        "held_out_successes": 30,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          1.0,
+          1.0
+        ],
+        "success_rate": 1.0,
+        "successes": 240,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": null
+    },
+    {
+      "cited_by": [
+        "README.md",
+        "report/REPORT.md",
+        "report/ONE_PAGER.md"
+      ],
+      "claim": "FetchPush BC, fresh-seed success",
+      "command": "scripts/evaluate_fresh.py --task push --policy-checkpoint checkpoints/push_bc.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 30 --out results/push_bc",
+      "file": "results/push_bc/push_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 240,
+        "held_out_episodes": 30,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.4333,
+          0.7667
+        ],
+        "held_out_success_rate": 0.6,
+        "held_out_successes": 18,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.8333,
+          0.9167
+        ],
+        "success_rate": 0.875,
+        "successes": 210,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": null
+    },
+    {
+      "cited_by": [
+        "README.md",
+        "report/REPORT.md",
+        "report/ONE_PAGER.md"
+      ],
+      "claim": "FetchPush BC + DAgger, fresh-seed success",
+      "command": "scripts/evaluate_fresh.py --task push --policy-checkpoint checkpoints/push_dagger.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 30 --out results/push_dagger",
+      "file": "results/push_dagger/push_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 240,
+        "held_out_episodes": 30,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.6,
+          0.9
+        ],
+        "held_out_success_rate": 0.7667,
+        "held_out_successes": 23,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.8458,
+          0.925
+        ],
+        "success_rate": 0.8875,
+        "successes": 213,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.0333,
+          0.0583
+        ],
+        "delta_success_rate": 0.0125,
+        "interval_excludes_zero": false,
+        "paired_episodes": 240,
+        "reference_file": "results/push_bc/push_fresh_eval.json",
+        "reference_only_wins": 14,
+        "target_only_wins": 17
+      },
+      "recorded_invocation": null
+    },
+    {
+      "cited_by": [
+        "README.md",
+        "report/REPORT.md",
+        "report/ONE_PAGER.md"
+      ],
+      "claim": "FetchPickAndPlace BC, fresh-seed success",
+      "command": "scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_bc.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --out results/pick_place",
+      "file": "results/pick_place/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 400,
+        "held_out_episodes": 50,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.94,
+          1.0
+        ],
+        "held_out_success_rate": 0.98,
+        "held_out_successes": 49,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.8925,
+          0.945
+        ],
+        "success_rate": 0.92,
+        "successes": 368,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": null
+    },
+    {
+      "cited_by": [
+        "README.md",
+        "report/REPORT.md",
+        "report/ONE_PAGER.md"
+      ],
+      "claim": "Goal ablation: language-derived goal vector zeroed",
+      "command": "scripts/evaluate_fresh.py --task pick_place --relations back-right --episodes-per-relation 50 --no-goal --out results/pick_place_no_goal",
+      "file": "results/pick_place_no_goal/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 50,
+        "held_out_episodes": 50,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.06,
+          0.24
+        ],
+        "held_out_success_rate": 0.14,
+        "held_out_successes": 7,
+        "no_goal_ablation": true,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.06,
+          0.24
+        ],
+        "success_rate": 0.14,
+        "successes": 7,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "note": "no shared (relation, seed) episodes",
+        "paired_episodes": 0,
+        "reference_file": "results/pick_place/pick_place_fresh_eval.json"
+      },
+      "recorded_invocation": null
+    },
+    {
+      "cited_by": [],
+      "claim": "FetchPickAndPlace BC + DAgger under nominal dynamics",
+      "command": "scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_dagger.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --out results/pick_place_dagger",
+      "file": "results/pick_place_dagger/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 400,
+        "held_out_episodes": 50,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.0,
+          0.0
+        ],
+        "held_out_success_rate": 0.0,
+        "held_out_successes": 0,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.3825,
+          0.4775
+        ],
+        "success_rate": 0.43,
+        "successes": 172,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.5425,
+          -0.435
+        ],
+        "delta_success_rate": -0.49,
+        "interval_excludes_zero": true,
+        "paired_episodes": 400,
+        "reference_file": "results/pick_place/pick_place_fresh_eval.json",
+        "reference_only_wins": 207,
+        "target_only_wins": 11
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 50,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "FetchPickAndPlace BC + RFT under nominal dynamics",
+      "command": "scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_rft.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --out results/pick_place_rft",
+      "file": "results/pick_place_rft/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 400,
+        "held_out_episodes": 50,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.78,
+          0.96
+        ],
+        "held_out_success_rate": 0.88,
+        "held_out_successes": 44,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.88,
+          0.9375
+        ],
+        "success_rate": 0.91,
+        "successes": 364,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.05,
+          0.03
+        ],
+        "delta_success_rate": -0.01,
+        "interval_excludes_zero": false,
+        "paired_episodes": 400,
+        "reference_file": "results/pick_place/pick_place_fresh_eval.json",
+        "reference_only_wins": 34,
+        "target_only_wins": 30
+      },
+      "recorded_invocation": null
+    },
+    {
+      "cited_by": [],
+      "claim": "FetchPickAndPlace BC under moderate perturbation",
+      "command": "scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_bc.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --perturbation moderate --out results/pick_place_bc_moderate",
+      "file": "results/pick_place_bc_moderate/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 400,
+        "held_out_episodes": 50,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.42,
+          0.7
+        ],
+        "held_out_success_rate": 0.56,
+        "held_out_successes": 28,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.49,
+          0.5875
+        ],
+        "success_rate": 0.54,
+        "successes": 216,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.4416,
+          -0.3273
+        ],
+        "delta_success_rate": -0.3844,
+        "interval_excludes_zero": true,
+        "paired_episodes": 385,
+        "reference_file": "results/pick_place/pick_place_fresh_eval.json",
+        "reference_only_wins": 164,
+        "target_only_wins": 16
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 50,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\pick_place_bc.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "FetchPickAndPlace BC + RFT under moderate perturbation",
+      "command": "scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_rft.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --perturbation moderate --out results/pick_place_rft_moderate",
+      "file": "results/pick_place_rft_moderate/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 400,
+        "held_out_episodes": 50,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.5,
+          0.78
+        ],
+        "held_out_success_rate": 0.64,
+        "held_out_successes": 32,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.5925,
+          0.6875
+        ],
+        "success_rate": 0.64,
+        "successes": 256,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.04,
+          0.1625
+        ],
+        "delta_success_rate": 0.1,
+        "interval_excludes_zero": true,
+        "paired_episodes": 400,
+        "reference_file": "results/pick_place_bc_moderate/pick_place_fresh_eval.json",
+        "reference_only_wins": 59,
+        "target_only_wins": 99
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 50,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\pick_place_rft.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "FetchPickAndPlace BC + DAgger under moderate perturbation",
+      "command": "scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_dagger.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --perturbation moderate --out results/pick_place_dagger_moderate",
+      "file": "results/pick_place_dagger_moderate/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 400,
+        "held_out_episodes": 50,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.02,
+          0.16
+        ],
+        "held_out_success_rate": 0.08,
+        "held_out_successes": 4,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.095,
+          0.16
+        ],
+        "success_rate": 0.1275,
+        "successes": 51,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.47,
+          -0.355
+        ],
+        "delta_success_rate": -0.4125,
+        "interval_excludes_zero": true,
+        "paired_episodes": 400,
+        "reference_file": "results/pick_place_bc_moderate/pick_place_fresh_eval.json",
+        "reference_only_wins": 185,
+        "target_only_wins": 20
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 50,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "Round-matched control: BC + RFT for 4 rounds, no DAgger (reproduction command uses the current --tag CLI)",
+      "command": "scripts/train_rft.py --task pick_place --checkpoint checkpoints/pick_place_bc.pt --rounds 4 --samples-per-instruction 12 --epochs 20 --max-steps 150 --out checkpoints --tag pick_place_rft4; scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_rft4.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --out results/pick_place_rft4_control",
+      "file": "results/pick_place_rft4_control/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 400,
+        "held_out_episodes": 50,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.9,
+          1.0
+        ],
+        "held_out_success_rate": 0.96,
+        "held_out_successes": 48,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.9,
+          0.9525
+        ],
+        "success_rate": 0.9275,
+        "successes": 371,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.025,
+          0.04
+        ],
+        "delta_success_rate": 0.0075,
+        "interval_excludes_zero": false,
+        "paired_episodes": 400,
+        "reference_file": "results/pick_place/pick_place_fresh_eval.json",
+        "reference_only_wins": 22,
+        "target_only_wins": 25
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 50,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\experimental\\control_rft4\\pick_place_rft4.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "FetchPickAndPlace BC + DAgger + RFT under nominal dynamics",
+      "command": "scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/dagger_rft/pick_place_rft.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --out results/pick_place_dagger_rft",
+      "file": "results/pick_place_dagger_rft/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 400,
+        "held_out_episodes": 50,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.86,
+          1.0
+        ],
+        "held_out_success_rate": 0.94,
+        "held_out_successes": 47,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.9725,
+          0.995
+        ],
+        "success_rate": 0.985,
+        "successes": 394,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.0375,
+          0.095
+        ],
+        "delta_success_rate": 0.065,
+        "interval_excludes_zero": true,
+        "paired_episodes": 400,
+        "reference_file": "results/pick_place/pick_place_fresh_eval.json",
+        "reference_only_wins": 6,
+        "target_only_wins": 32
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 50,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\dagger_rft\\pick_place_rft.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "FetchPickAndPlace BC + DAgger + RFT under moderate perturbation",
+      "command": "scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/dagger_rft/pick_place_rft.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --perturbation moderate --out results/pick_place_dagger_rft_moderate",
+      "file": "results/pick_place_dagger_rft_moderate/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 400,
+        "held_out_episodes": 50,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.12,
+          0.36
+        ],
+        "held_out_success_rate": 0.24,
+        "held_out_successes": 12,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.1975,
+          0.2825
+        ],
+        "success_rate": 0.24,
+        "successes": 96,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.36,
+          -0.2375
+        ],
+        "delta_success_rate": -0.3,
+        "interval_excludes_zero": true,
+        "paired_episodes": 400,
+        "reference_file": "results/pick_place_bc_moderate/pick_place_fresh_eval.json",
+        "reference_only_wins": 157,
+        "target_only_wins": 37
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 50,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\dagger_rft\\pick_place_rft.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "Reactive scripted expert ceiling on the fresh-seed protocol (DAgger teacher)",
+      "command": "scripts/eval_reactive_expert.py --expert phase --episodes-per-relation 50 --out results/expert_pick_place_phase",
+      "file": "results/expert_pick_place_phase/pick_place_expert_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 400,
+        "held_out_episodes": 50,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          1.0,
+          1.0
+        ],
+        "held_out_success_rate": 1.0,
+        "held_out_successes": 50,
+        "no_goal_ablation": false,
+        "parser_accuracy": null,
+        "parser_accuracy_ci95": null,
+        "parser_accuracy_reported": null,
+        "perturbation": "nominal",
+        "success_ci95": [
+          1.0,
+          1.0
+        ],
+        "success_rate": 1.0,
+        "successes": 400,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 50,
+        "expert": "phase",
+        "max_attempts_factor": 4,
+        "max_steps": 150,
+        "out": "results\\expert_pick_place_phase",
+        "perturbation": "nominal",
+        "seed": 100000,
+        "task": "pick_place",
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "Reactive scripted expert under moderate perturbation",
+      "command": "scripts/eval_reactive_expert.py --expert phase --episodes-per-relation 50 --perturbation moderate --out results/expert_pick_place_phase_moderate",
+      "file": "results/expert_pick_place_phase_moderate/pick_place_expert_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 400,
+        "held_out_episodes": 50,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.84,
+          0.98
+        ],
+        "held_out_success_rate": 0.92,
+        "held_out_successes": 46,
+        "no_goal_ablation": false,
+        "parser_accuracy": null,
+        "parser_accuracy_ci95": null,
+        "parser_accuracy_reported": null,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.9125,
+          0.96
+        ],
+        "success_rate": 0.9375,
+        "successes": 375,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.3425,
+          0.4525
+        ],
+        "delta_success_rate": 0.3975,
+        "interval_excludes_zero": true,
+        "paired_episodes": 400,
+        "reference_file": "results/pick_place_bc_moderate/pick_place_fresh_eval.json",
+        "reference_only_wins": 15,
+        "target_only_wins": 174
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 50,
+        "expert": "phase",
+        "max_attempts_factor": 4,
+        "max_steps": 150,
+        "out": "results\\expert_pick_place_phase_moderate",
+        "perturbation": "moderate",
+        "seed": 100000,
+        "task": "pick_place",
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [
+        "README.md"
+      ],
+      "claim": "FetchReach INT8 ONNX success",
+      "command": "scripts/evaluate_fresh.py --task reach --policy-checkpoint checkpoints/reach_bc.pt --onnx-model checkpoints/onnx/reach_policy_int8.onnx --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 30 --out results/int8_reach",
+      "file": "results/int8_reach/reach_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 240,
+        "held_out_episodes": 30,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          1.0,
+          1.0
+        ],
+        "held_out_success_rate": 1.0,
+        "held_out_successes": 30,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.9208,
+          0.975
+        ],
+        "success_rate": 0.95,
+        "successes": 228,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.0792,
+          -0.025
+        ],
+        "delta_success_rate": -0.05,
+        "interval_excludes_zero": true,
+        "paired_episodes": 240,
+        "reference_file": "results/reach/reach_fresh_eval.json",
+        "reference_only_wins": 12,
+        "target_only_wins": 0
+      },
+      "recorded_invocation": null
+    },
+    {
+      "cited_by": [
+        "README.md"
+      ],
+      "claim": "FetchPush INT8 ONNX success",
+      "command": "scripts/evaluate_fresh.py --task push --policy-checkpoint checkpoints/push_dagger.pt --onnx-model checkpoints/onnx/push_policy_int8.onnx --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 30 --out results/int8_push",
+      "file": "results/int8_push/push_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 240,
+        "held_out_episodes": 30,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.7,
+          0.9667
+        ],
+        "held_out_success_rate": 0.8333,
+        "held_out_successes": 25,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.8625,
+          0.9375
+        ],
+        "success_rate": 0.9,
+        "successes": 216,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.0292,
+          0.0542
+        ],
+        "delta_success_rate": 0.0125,
+        "interval_excludes_zero": false,
+        "paired_episodes": 240,
+        "reference_file": "results/push_dagger/push_fresh_eval.json",
+        "reference_only_wins": 11,
+        "target_only_wins": 14
+      },
+      "recorded_invocation": null
+    },
+    {
+      "cited_by": [
+        "README.md"
+      ],
+      "claim": "FetchPickAndPlace INT8 ONNX success",
+      "command": "scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_bc.pt --onnx-model checkpoints/onnx/pick_place_policy_int8.onnx --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 50 --out results/int8_pick_place",
+      "file": "results/int8_pick_place/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 400,
+        "held_out_episodes": 50,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.94,
+          1.0
+        ],
+        "held_out_success_rate": 0.98,
+        "held_out_successes": 49,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.88,
+          0.9375
+        ],
+        "success_rate": 0.91,
+        "successes": 364,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.045,
+          0.025
+        ],
+        "delta_success_rate": -0.01,
+        "interval_excludes_zero": false,
+        "paired_episodes": 400,
+        "reference_file": "results/pick_place/pick_place_fresh_eval.json",
+        "reference_only_wins": 29,
+        "target_only_wins": 25
+      },
+      "recorded_invocation": null
+    },
+    {
+      "cited_by": [
+        "README.md",
+        "report/REPORT.md",
+        "report/ONE_PAGER.md"
+      ],
+      "claim": "ONNX Runtime CPU FP32 latency and numerical parity",
+      "command": "scripts/export_onnx.py --runs 500",
+      "file": "results/deploy/benchmark.json",
+      "kind": "deploy",
+      "metrics": {
+        "pick_place": {
+          "max_abs_diff": 5.960464477539063e-08,
+          "model_size_mb": 0.358,
+          "ort_p50_ms": 0.022,
+          "ort_p95_ms": 0.0347,
+          "params": 93800,
+          "runs": 500,
+          "torch_p50_ms": 0.0738
+        },
+        "push": {
+          "max_abs_diff": 6.705522537231445e-08,
+          "model_size_mb": 1.209,
+          "ort_p50_ms": 0.034,
+          "ort_p95_ms": 0.0415,
+          "params": 317896,
+          "runs": 500,
+          "torch_p50_ms": 0.0827
+        },
+        "reach": {
+          "max_abs_diff": 2.87545844912529e-08,
+          "model_size_mb": 0.343,
+          "ort_p50_ms": 0.0217,
+          "ort_p95_ms": 0.0345,
+          "params": 89800,
+          "runs": 500,
+          "torch_p50_ms": 0.0735
+        }
+      },
+      "recorded_invocation": null
+    },
+    {
+      "cited_by": [
+        "README.md"
+      ],
+      "claim": "Dynamic INT8 size and latency benchmark",
+      "command": "scripts/quantize_onnx.py --runs 500",
+      "file": "results/deploy/quant_benchmark.json",
+      "kind": "deploy",
+      "metrics": {
+        "pick_place": {
+          "fp32_p50_ms": 0.0259,
+          "int8_p50_ms": 0.0289,
+          "int8_p95_ms": 0.076,
+          "int8_size_mb": 0.103,
+          "max_abs_diff": 0.007279641926288605,
+          "runs": 500
+        },
+        "push": {
+          "fp32_p50_ms": 0.0389,
+          "int8_p50_ms": 0.0303,
+          "int8_p95_ms": 0.0948,
+          "int8_size_mb": 0.319,
+          "max_abs_diff": 0.006852075457572937,
+          "runs": 500
+        },
+        "reach": {
+          "fp32_p50_ms": 0.0236,
+          "int8_p50_ms": 0.0241,
+          "int8_p95_ms": 0.0434,
+          "int8_size_mb": 0.099,
+          "max_abs_diff": 0.0033826977014541626,
+          "runs": 500
+        }
+      },
+      "recorded_invocation": null
+    },
+    {
+      "cited_by": [
+        "README.md"
+      ],
+      "claim": "OpenVINO CPU / iGPU / NPU latency benchmark",
+      "command": "scripts/benchmark_openvino.py --runs 500",
+      "file": "results/deploy/openvino_benchmark.json",
+      "kind": "deploy",
+      "metrics": {
+        "pick_place": {
+          "devices": {
+            "CPU": {
+              "p50_ms": 0.0539,
+              "p95_ms": 0.1313
+            },
+            "GPU": {
+              "p50_ms": 0.2626,
+              "p95_ms": 0.5164
+            },
+            "NPU": {
+              "p50_ms": 0.2998,
+              "p95_ms": 0.4301
+            }
+          }
+        },
+        "push": {
+          "devices": {
+            "CPU": {
+              "p50_ms": 0.0876,
+              "p95_ms": 0.2213
+            },
+            "GPU": {
+              "p50_ms": 0.2619,
+              "p95_ms": 0.4332
+            },
+            "NPU": {
+              "p50_ms": 0.2803,
+              "p95_ms": 0.4074
+            }
+          }
+        },
+        "reach": {
+          "devices": {
+            "CPU": {
+              "p50_ms": 0.0524,
+              "p95_ms": 0.0744
+            },
+            "GPU": {
+              "p50_ms": 0.2475,
+              "p95_ms": 0.4644
+            },
+            "NPU": {
+              "p50_ms": 0.2505,
+              "p95_ms": 0.3726
+            }
+          }
+        }
+      },
+      "recorded_invocation": null
+    },
+    {
+      "cited_by": [],
+      "claim": "Earlier in-training evaluation (superseded by fresh-seed protocol)",
+      "command": "scripts/evaluate_policy.py",
+      "file": "results/pick_place/pick_place_train_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 20,
+        "held_out_episodes": 0,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": null,
+        "held_out_success_rate": null,
+        "held_out_successes": 0,
+        "no_goal_ablation": false,
+        "parser_accuracy": null,
+        "parser_accuracy_ci95": null,
+        "parser_accuracy_reported": null,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.75,
+          1.0
+        ],
+        "success_rate": 0.9,
+        "successes": 18,
+        "trivial_starts": 2
+      },
+      "recorded_invocation": null
+    },
+    {
+      "cited_by": [],
+      "claim": "Earlier demo-seed pipeline evaluation (superseded by fresh-seed protocol)",
+      "command": "scripts/evaluate_language_pipeline.py",
+      "file": "results/pick_place/pick_place_language_pipeline_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 25,
+        "held_out_episodes": 25,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          1.0,
+          1.0
+        ],
+        "held_out_success_rate": 1.0,
+        "held_out_successes": 25,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": null,
+        "perturbation": "nominal",
+        "success_ci95": [
+          1.0,
+          1.0
+        ],
+        "success_rate": 1.0,
+        "successes": 25,
+        "trivial_starts": 4
+      },
+      "recorded_invocation": null
+    },
+    {
+      "cited_by": [],
+      "claim": "hyper-parameter selection run bc_reference, train-relation validation only",
+      "command": "see recorded_invocation",
+      "file": "results/tuning/bc_reference/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 140,
+        "held_out_episodes": 0,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": null,
+        "held_out_success_rate": null,
+        "held_out_successes": 0,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.85,
+          0.95
+        ],
+        "success_rate": 0.9,
+        "successes": 126,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 20,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\pick_place_bc.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left"
+        ],
+        "seed_base": 700000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "hyper-parameter selection run dagger_e10_lr0.00003, train-relation validation only",
+      "command": "see recorded_invocation",
+      "file": "results/tuning/dagger_e10_lr0.00003/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 140,
+        "held_out_episodes": 0,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": null,
+        "held_out_success_rate": null,
+        "held_out_successes": 0,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.8714,
+          0.9643
+        ],
+        "success_rate": 0.9214,
+        "successes": 129,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 20,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\experimental\\dagger_tune\\e10_lr0.00003\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left"
+        ],
+        "seed_base": 700000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "hyper-parameter selection run dagger_e10_lr0.0001, train-relation validation only",
+      "command": "see recorded_invocation",
+      "file": "results/tuning/dagger_e10_lr0.0001/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 140,
+        "held_out_episodes": 0,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": null,
+        "held_out_success_rate": null,
+        "held_out_successes": 0,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.5071,
+          0.6714
+        ],
+        "success_rate": 0.5929,
+        "successes": 83,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 20,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\experimental\\dagger_tune\\e10_lr0.0001\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left"
+        ],
+        "seed_base": 700000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "hyper-parameter selection run dagger_e20_lr0.00003, train-relation validation only",
+      "command": "see recorded_invocation",
+      "file": "results/tuning/dagger_e20_lr0.00003/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 140,
+        "held_out_episodes": 0,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": null,
+        "held_out_success_rate": null,
+        "held_out_successes": 0,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.5786,
+          0.7357
+        ],
+        "success_rate": 0.6571,
+        "successes": 92,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 20,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\experimental\\dagger_tune\\e20_lr0.00003\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left"
+        ],
+        "seed_base": 700000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "hyper-parameter selection run dagger_e20_lr0.0001, train-relation validation only",
+      "command": "see recorded_invocation",
+      "file": "results/tuning/dagger_e20_lr0.0001/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 140,
+        "held_out_episodes": 0,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": null,
+        "held_out_success_rate": null,
+        "held_out_successes": 0,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.3929,
+          0.5643
+        ],
+        "success_rate": 0.4786,
+        "successes": 67,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 20,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\experimental\\dagger_tune\\e20_lr0.0001\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left"
+        ],
+        "seed_base": 700000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "hyper-parameter selection run dagger_e50_lr0.00003, train-relation validation only",
+      "command": "see recorded_invocation",
+      "file": "results/tuning/dagger_e50_lr0.00003/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 140,
+        "held_out_episodes": 0,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": null,
+        "held_out_success_rate": null,
+        "held_out_successes": 0,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.4714,
+          0.6286
+        ],
+        "success_rate": 0.55,
+        "successes": 77,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 20,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\experimental\\dagger_tune\\e50_lr0.00003\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left"
+        ],
+        "seed_base": 700000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "hyper-parameter selection run dagger_e50_lr0.0001, train-relation validation only",
+      "command": "see recorded_invocation",
+      "file": "results/tuning/dagger_e50_lr0.0001/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 140,
+        "held_out_episodes": 0,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": null,
+        "held_out_success_rate": null,
+        "held_out_successes": 0,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.3643,
+          0.5286
+        ],
+        "success_rate": 0.45,
+        "successes": 63,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 20,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\experimental\\dagger_tune\\e50_lr0.0001\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left"
+        ],
+        "seed_base": 700000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "hyper-parameter selection run dagger_e5_lr0.00003, train-relation validation only",
+      "command": "see recorded_invocation",
+      "file": "results/tuning/dagger_e5_lr0.00003/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 140,
+        "held_out_episodes": 0,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": null,
+        "held_out_success_rate": null,
+        "held_out_successes": 0,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.8714,
+          0.9643
+        ],
+        "success_rate": 0.9214,
+        "successes": 129,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 20,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\experimental\\dagger_tune\\e5_lr0.00003\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left"
+        ],
+        "seed_base": 700000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "hyper-parameter selection run dagger_e5_lr0.0001, train-relation validation only",
+      "command": "see recorded_invocation",
+      "file": "results/tuning/dagger_e5_lr0.0001/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 140,
+        "held_out_episodes": 0,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": null,
+        "held_out_success_rate": null,
+        "held_out_successes": 0,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.7286,
+          0.8643
+        ],
+        "success_rate": 0.8,
+        "successes": 112,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 20,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\experimental\\dagger_tune\\e5_lr0.0001\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left"
+        ],
+        "seed_base": 700000,
+        "trivial_threshold": 0.08
+      }
+    }
+  ],
+  "environment": {
+    "gymnasium": "1.4.0",
+    "gymnasium_robotics": "1.4.2",
+    "mujoco": "3.16.0",
+    "numpy": "2.5.3",
+    "onnxruntime": "1.31.0",
+    "openvino": "2026.4.1-22982-e213a147257-releases/2026/4",
+    "python": "3.12.10",
+    "torch": "2.14.1+cpu"
+  },
+  "generated_at": "2026-11-03T11:41:14.471675+00:00",
+  "git_commit": "dfa763859fe2d186a7a26e527efe8450c6e3f5d0",
+  "held_out_relation": "back-right"
+}

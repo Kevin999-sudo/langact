@@ -1,0 +1,388 @@
+{
+  "summary": {
+    "episodes": 25,
+    "successes": 25,
+    "success_rate": 1.0,
+    "mean_steps": 28.08,
+    "relation_accuracy": 1.0
+  },
+  "results": [
+    {
+      "seed": 70000,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 30,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70001,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 31,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70002,
+      "instruction": "put the block on the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 36,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70003,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 38,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70004,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 29,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70005,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 1,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70006,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 29,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70007,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 33,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70008,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 32,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70009,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 33,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70010,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 29,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70011,
+      "instruction": "put the block on the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 29,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70012,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 33,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70013,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 32,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70014,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 1,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70015,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 1,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70016,
+      "instruction": "put the block on the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 35,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70017,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 49,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70018,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 28,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70019,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 30,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70020,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 1,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70021,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 28,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70022,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 31,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70023,
+      "instruction": "put the block on the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 42,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    },
+    {
+      "seed": 70024,
+      "instruction": "put the block on the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4419132471084595,
+        0.6491009593009949,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 41,
+      "predicted_relation": "back-right",
+      "predicted_depth": "back",
+      "predicted_horizontal": "right"
+    }
+  ],
+  "policy_checkpoint": "checkpoints\\pick_place_bc.pt",
+  "parser_checkpoint": "checkpoints\\pick_place_relation_parser.pt"
+}

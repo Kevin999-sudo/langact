@@ -1,0 +1,1965 @@
+{
+  "summary": {
+    "episodes": 240,
+    "successes": 216,
+    "success_rate": 0.9,
+    "parser_accuracy": 1.0,
+    "no_goal_ablation": false,
+    "by_relation": {
+      "left": {
+        "episodes": 30,
+        "successes": 30
+      },
+      "right": {
+        "episodes": 30,
+        "successes": 26
+      },
+      "front": {
+        "episodes": 30,
+        "successes": 28
+      },
+      "back": {
+        "episodes": 30,
+        "successes": 26
+      },
+      "front-left": {
+        "episodes": 30,
+        "successes": 29
+      },
+      "front-right": {
+        "episodes": 30,
+        "successes": 26
+      },
+      "back-left": {
+        "episodes": 30,
+        "successes": 26
+      },
+      "back-right": {
+        "episodes": 30,
+        "successes": 25
+      }
+    }
+  },
+  "results": [
+    {
+      "relation": "left",
+      "seed": 100001,
+      "instruction": "move the block left",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "left",
+      "seed": 100002,
+      "instruction": "move the block left",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "left",
+      "seed": 100007,
+      "instruction": "push the block to the left goal",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "left",
+      "seed": 100008,
+      "instruction": "slide the block toward the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 22
+    },
+    {
+      "relation": "left",
+      "seed": 100009,
+      "instruction": "slide the block toward the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "left",
+      "seed": 100010,
+      "instruction": "slide the block toward the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 21
+    },
+    {
+      "relation": "left",
+      "seed": 100012,
+      "instruction": "push the block to the left goal",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "left",
+      "seed": 100013,
+      "instruction": "push the block to the left goal",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 21
+    },
+    {
+      "relation": "left",
+      "seed": 100014,
+      "instruction": "push the block to the left goal",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "left",
+      "seed": 100015,
+      "instruction": "move the block left",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "left",
+      "seed": 100017,
+      "instruction": "push the block to the left goal",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "left",
+      "seed": 100019,
+      "instruction": "push the block to the left goal",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "left",
+      "seed": 100020,
+      "instruction": "push the block to the left goal",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "left",
+      "seed": 100021,
+      "instruction": "push the block to the left goal",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "left",
+      "seed": 100022,
+      "instruction": "slide the block toward the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "left",
+      "seed": 100024,
+      "instruction": "slide the block toward the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "left",
+      "seed": 100025,
+      "instruction": "move the block left",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "left",
+      "seed": 100026,
+      "instruction": "slide the block toward the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "left",
+      "seed": 100028,
+      "instruction": "move the block left",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "left",
+      "seed": 100031,
+      "instruction": "move the block left",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "left",
+      "seed": 100034,
+      "instruction": "move the block left",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "left",
+      "seed": 100036,
+      "instruction": "move the block left",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "left",
+      "seed": 100037,
+      "instruction": "move the block left",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "left",
+      "seed": 100038,
+      "instruction": "move the block left",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "left",
+      "seed": 100040,
+      "instruction": "slide the block toward the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "left",
+      "seed": 100041,
+      "instruction": "push the block to the left goal",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "left",
+      "seed": 100042,
+      "instruction": "push the block to the left goal",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 21
+    },
+    {
+      "relation": "left",
+      "seed": 100043,
+      "instruction": "slide the block toward the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 21
+    },
+    {
+      "relation": "left",
+      "seed": 100044,
+      "instruction": "slide the block toward the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "left",
+      "seed": 100045,
+      "instruction": "move the block left",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "right",
+      "seed": 110000,
+      "instruction": "slide the block toward the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "right",
+      "seed": 110001,
+      "instruction": "move the block right",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "right",
+      "seed": 110002,
+      "instruction": "slide the block toward the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "right",
+      "seed": 110003,
+      "instruction": "push the block to the right goal",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "right",
+      "seed": 110005,
+      "instruction": "slide the block toward the right target",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 110006,
+      "instruction": "move the block right",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "right",
+      "seed": 110007,
+      "instruction": "slide the block toward the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "right",
+      "seed": 110008,
+      "instruction": "slide the block toward the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "right",
+      "seed": 110009,
+      "instruction": "push the block to the right goal",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "right",
+      "seed": 110010,
+      "instruction": "move the block right",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "right",
+      "seed": 110011,
+      "instruction": "push the block to the right goal",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "right",
+      "seed": 110012,
+      "instruction": "slide the block toward the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "right",
+      "seed": 110013,
+      "instruction": "slide the block toward the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "right",
+      "seed": 110014,
+      "instruction": "move the block right",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "right",
+      "seed": 110015,
+      "instruction": "move the block right",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "right",
+      "seed": 110016,
+      "instruction": "push the block to the right goal",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "right",
+      "seed": 110017,
+      "instruction": "slide the block toward the right target",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 110019,
+      "instruction": "move the block right",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "right",
+      "seed": 110020,
+      "instruction": "move the block right",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "right",
+      "seed": 110021,
+      "instruction": "push the block to the right goal",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "right",
+      "seed": 110022,
+      "instruction": "push the block to the right goal",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "right",
+      "seed": 110023,
+      "instruction": "slide the block toward the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "right",
+      "seed": 110025,
+      "instruction": "move the block right",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 21
+    },
+    {
+      "relation": "right",
+      "seed": 110026,
+      "instruction": "move the block right",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 110027,
+      "instruction": "push the block to the right goal",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "right",
+      "seed": 110028,
+      "instruction": "push the block to the right goal",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "right",
+      "seed": 110029,
+      "instruction": "push the block to the right goal",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "right",
+      "seed": 110030,
+      "instruction": "move the block right",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "right",
+      "seed": 110031,
+      "instruction": "slide the block toward the right target",
+      "predicted_relation": "right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "right",
+      "seed": 110032,
+      "instruction": "slide the block toward the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "front",
+      "seed": 120001,
+      "instruction": "push the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "front",
+      "seed": 120002,
+      "instruction": "push the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "front",
+      "seed": 120003,
+      "instruction": "move the block front",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "front",
+      "seed": 120005,
+      "instruction": "push the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "front",
+      "seed": 120006,
+      "instruction": "slide the block toward the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "front",
+      "seed": 120007,
+      "instruction": "slide the block toward the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front",
+      "seed": 120008,
+      "instruction": "slide the block toward the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "front",
+      "seed": 120009,
+      "instruction": "push the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "front",
+      "seed": 120010,
+      "instruction": "slide the block toward the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "front",
+      "seed": 120012,
+      "instruction": "slide the block toward the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "front",
+      "seed": 120013,
+      "instruction": "push the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "front",
+      "seed": 120014,
+      "instruction": "push the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front",
+      "seed": 120015,
+      "instruction": "slide the block toward the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "front",
+      "seed": 120016,
+      "instruction": "slide the block toward the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 21
+    },
+    {
+      "relation": "front",
+      "seed": 120018,
+      "instruction": "push the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "front",
+      "seed": 120019,
+      "instruction": "move the block front",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "front",
+      "seed": 120021,
+      "instruction": "slide the block toward the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front",
+      "seed": 120022,
+      "instruction": "push the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 13
+    },
+    {
+      "relation": "front",
+      "seed": 120023,
+      "instruction": "move the block front",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "front",
+      "seed": 120024,
+      "instruction": "push the block to the front goal",
+      "predicted_relation": "front",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front",
+      "seed": 120026,
+      "instruction": "slide the block toward the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 21
+    },
+    {
+      "relation": "front",
+      "seed": 120028,
+      "instruction": "move the block front",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "front",
+      "seed": 120029,
+      "instruction": "move the block front",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "front",
+      "seed": 120030,
+      "instruction": "slide the block toward the front target",
+      "predicted_relation": "front",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front",
+      "seed": 120031,
+      "instruction": "push the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "front",
+      "seed": 120032,
+      "instruction": "push the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "front",
+      "seed": 120033,
+      "instruction": "move the block front",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "front",
+      "seed": 120035,
+      "instruction": "push the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "front",
+      "seed": 120036,
+      "instruction": "push the block to the front goal",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "front",
+      "seed": 120038,
+      "instruction": "slide the block toward the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "back",
+      "seed": 130000,
+      "instruction": "move the block back",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back",
+      "seed": 130002,
+      "instruction": "move the block back",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "back",
+      "seed": 130003,
+      "instruction": "push the block to the back goal",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "back",
+      "seed": 130004,
+      "instruction": "push the block to the back goal",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "back",
+      "seed": 130005,
+      "instruction": "move the block back",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "back",
+      "seed": 130006,
+      "instruction": "push the block to the back goal",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "back",
+      "seed": 130007,
+      "instruction": "slide the block toward the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back",
+      "seed": 130008,
+      "instruction": "slide the block toward the back target",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 130009,
+      "instruction": "move the block back",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "back",
+      "seed": 130011,
+      "instruction": "slide the block toward the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back",
+      "seed": 130012,
+      "instruction": "push the block to the back goal",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back",
+      "seed": 130013,
+      "instruction": "push the block to the back goal",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "back",
+      "seed": 130016,
+      "instruction": "slide the block toward the back target",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 130017,
+      "instruction": "slide the block toward the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "back",
+      "seed": 130018,
+      "instruction": "push the block to the back goal",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 130019,
+      "instruction": "push the block to the back goal",
+      "predicted_relation": "back",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back",
+      "seed": 130020,
+      "instruction": "slide the block toward the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back",
+      "seed": 130021,
+      "instruction": "push the block to the back goal",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "back",
+      "seed": 130022,
+      "instruction": "push the block to the back goal",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "back",
+      "seed": 130025,
+      "instruction": "slide the block toward the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "back",
+      "seed": 130026,
+      "instruction": "push the block to the back goal",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back",
+      "seed": 130029,
+      "instruction": "push the block to the back goal",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "back",
+      "seed": 130030,
+      "instruction": "move the block back",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "back",
+      "seed": 130031,
+      "instruction": "push the block to the back goal",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back",
+      "seed": 130032,
+      "instruction": "push the block to the back goal",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "back",
+      "seed": 130033,
+      "instruction": "push the block to the back goal",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back",
+      "seed": 130034,
+      "instruction": "move the block back",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "back",
+      "seed": 130035,
+      "instruction": "move the block back",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "back",
+      "seed": 130036,
+      "instruction": "slide the block toward the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "back",
+      "seed": 130037,
+      "instruction": "slide the block toward the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "front-left",
+      "seed": 140000,
+      "instruction": "move the block front-left",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "front-left",
+      "seed": 140001,
+      "instruction": "move the block front-left",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-left",
+      "seed": 140003,
+      "instruction": "move the block front-left",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "front-left",
+      "seed": 140004,
+      "instruction": "push the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-left",
+      "seed": 140005,
+      "instruction": "push the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-left",
+      "seed": 140006,
+      "instruction": "push the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "front-left",
+      "seed": 140007,
+      "instruction": "move the block front-left",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-left",
+      "seed": 140008,
+      "instruction": "move the block front-left",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-left",
+      "seed": 140009,
+      "instruction": "push the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "front-left",
+      "seed": 140010,
+      "instruction": "move the block front-left",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-left",
+      "seed": 140011,
+      "instruction": "push the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-left",
+      "seed": 140013,
+      "instruction": "move the block front-left",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "front-left",
+      "seed": 140014,
+      "instruction": "slide the block toward the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "front-left",
+      "seed": 140015,
+      "instruction": "slide the block toward the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "front-left",
+      "seed": 140016,
+      "instruction": "move the block front-left",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-left",
+      "seed": 140017,
+      "instruction": "push the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "front-left",
+      "seed": 140018,
+      "instruction": "move the block front-left",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "front-left",
+      "seed": 140019,
+      "instruction": "slide the block toward the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "front-left",
+      "seed": 140020,
+      "instruction": "push the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-left",
+      "seed": 140021,
+      "instruction": "push the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "front-left",
+      "seed": 140022,
+      "instruction": "move the block front-left",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-left",
+      "seed": 140023,
+      "instruction": "push the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "front-left",
+      "seed": 140025,
+      "instruction": "slide the block toward the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "front-left",
+      "seed": 140027,
+      "instruction": "push the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "front-left",
+      "seed": 140028,
+      "instruction": "slide the block toward the front-left target",
+      "predicted_relation": "front-left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-left",
+      "seed": 140029,
+      "instruction": "push the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-left",
+      "seed": 140030,
+      "instruction": "push the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "front-left",
+      "seed": 140031,
+      "instruction": "slide the block toward the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "front-left",
+      "seed": 140033,
+      "instruction": "push the block to the front-left goal",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "front-left",
+      "seed": 140034,
+      "instruction": "slide the block toward the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "front-right",
+      "seed": 150000,
+      "instruction": "slide the block toward the front-right target",
+      "predicted_relation": "front-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-right",
+      "seed": 150001,
+      "instruction": "slide the block toward the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "front-right",
+      "seed": 150003,
+      "instruction": "push the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-right",
+      "seed": 150004,
+      "instruction": "move the block front-right",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "front-right",
+      "seed": 150005,
+      "instruction": "push the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "front-right",
+      "seed": 150006,
+      "instruction": "move the block front-right",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "front-right",
+      "seed": 150007,
+      "instruction": "move the block front-right",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-right",
+      "seed": 150008,
+      "instruction": "push the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "front-right",
+      "seed": 150010,
+      "instruction": "push the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "front-right",
+      "seed": 150011,
+      "instruction": "push the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "front-right",
+      "seed": 150012,
+      "instruction": "slide the block toward the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "front-right",
+      "seed": 150013,
+      "instruction": "push the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "front-right",
+      "seed": 150014,
+      "instruction": "push the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "front-right",
+      "seed": 150015,
+      "instruction": "push the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "front-right",
+      "seed": 150018,
+      "instruction": "push the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-right",
+      "seed": 150020,
+      "instruction": "slide the block toward the front-right target",
+      "predicted_relation": "front-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-right",
+      "seed": 150021,
+      "instruction": "push the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-right",
+      "seed": 150022,
+      "instruction": "slide the block toward the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "front-right",
+      "seed": 150023,
+      "instruction": "slide the block toward the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-right",
+      "seed": 150024,
+      "instruction": "push the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "front-right",
+      "seed": 150025,
+      "instruction": "push the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "front-right",
+      "seed": 150026,
+      "instruction": "slide the block toward the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "front-right",
+      "seed": 150027,
+      "instruction": "move the block front-right",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "front-right",
+      "seed": 150028,
+      "instruction": "move the block front-right",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "front-right",
+      "seed": 150029,
+      "instruction": "slide the block toward the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "front-right",
+      "seed": 150031,
+      "instruction": "slide the block toward the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "front-right",
+      "seed": 150032,
+      "instruction": "move the block front-right",
+      "predicted_relation": "front-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "front-right",
+      "seed": 150033,
+      "instruction": "push the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "front-right",
+      "seed": 150034,
+      "instruction": "move the block front-right",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "front-right",
+      "seed": 150035,
+      "instruction": "push the block to the front-right goal",
+      "predicted_relation": "front-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back-left",
+      "seed": 160000,
+      "instruction": "push the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back-left",
+      "seed": 160001,
+      "instruction": "slide the block toward the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "back-left",
+      "seed": 160002,
+      "instruction": "push the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "back-left",
+      "seed": 160004,
+      "instruction": "move the block back-left",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "back-left",
+      "seed": 160005,
+      "instruction": "push the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back-left",
+      "seed": 160006,
+      "instruction": "push the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "back-left",
+      "seed": 160007,
+      "instruction": "push the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "back-left",
+      "seed": 160008,
+      "instruction": "move the block back-left",
+      "predicted_relation": "back-left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back-left",
+      "seed": 160009,
+      "instruction": "move the block back-left",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "back-left",
+      "seed": 160011,
+      "instruction": "slide the block toward the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "back-left",
+      "seed": 160012,
+      "instruction": "push the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "back-left",
+      "seed": 160013,
+      "instruction": "slide the block toward the back-left target",
+      "predicted_relation": "back-left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back-left",
+      "seed": 160014,
+      "instruction": "push the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "back-left",
+      "seed": 160015,
+      "instruction": "slide the block toward the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back-left",
+      "seed": 160016,
+      "instruction": "slide the block toward the back-left target",
+      "predicted_relation": "back-left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back-left",
+      "seed": 160017,
+      "instruction": "push the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "back-left",
+      "seed": 160018,
+      "instruction": "move the block back-left",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "back-left",
+      "seed": 160019,
+      "instruction": "move the block back-left",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "back-left",
+      "seed": 160020,
+      "instruction": "move the block back-left",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "back-left",
+      "seed": 160021,
+      "instruction": "slide the block toward the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "back-left",
+      "seed": 160023,
+      "instruction": "push the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back-left",
+      "seed": 160024,
+      "instruction": "slide the block toward the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "back-left",
+      "seed": 160025,
+      "instruction": "slide the block toward the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "back-left",
+      "seed": 160028,
+      "instruction": "push the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "back-left",
+      "seed": 160029,
+      "instruction": "slide the block toward the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "back-left",
+      "seed": 160030,
+      "instruction": "push the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back-left",
+      "seed": 160031,
+      "instruction": "push the block to the back-left goal",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 15
+    },
+    {
+      "relation": "back-left",
+      "seed": 160032,
+      "instruction": "slide the block toward the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back-left",
+      "seed": 160034,
+      "instruction": "slide the block toward the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "back-left",
+      "seed": 160035,
+      "instruction": "move the block back-left",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "back-right",
+      "seed": 170000,
+      "instruction": "push the block to the back-right goal",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "back-right",
+      "seed": 170001,
+      "instruction": "slide the block toward the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "back-right",
+      "seed": 170003,
+      "instruction": "move the block back-right",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back-right",
+      "seed": 170004,
+      "instruction": "push the block to the back-right goal",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 13
+    },
+    {
+      "relation": "back-right",
+      "seed": 170005,
+      "instruction": "push the block to the back-right goal",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "back-right",
+      "seed": 170007,
+      "instruction": "push the block to the back-right goal",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "back-right",
+      "seed": 170008,
+      "instruction": "move the block back-right",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "back-right",
+      "seed": 170009,
+      "instruction": "push the block to the back-right goal",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "back-right",
+      "seed": 170010,
+      "instruction": "push the block to the back-right goal",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "back-right",
+      "seed": 170011,
+      "instruction": "push the block to the back-right goal",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back-right",
+      "seed": 170012,
+      "instruction": "push the block to the back-right goal",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 13
+    },
+    {
+      "relation": "back-right",
+      "seed": 170013,
+      "instruction": "slide the block toward the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 16
+    },
+    {
+      "relation": "back-right",
+      "seed": 170014,
+      "instruction": "slide the block toward the back-right target",
+      "predicted_relation": "back-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back-right",
+      "seed": 170015,
+      "instruction": "slide the block toward the back-right target",
+      "predicted_relation": "back-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back-right",
+      "seed": 170017,
+      "instruction": "slide the block toward the back-right target",
+      "predicted_relation": "back-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back-right",
+      "seed": 170020,
+      "instruction": "push the block to the back-right goal",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "back-right",
+      "seed": 170021,
+      "instruction": "slide the block toward the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 24
+    },
+    {
+      "relation": "back-right",
+      "seed": 170022,
+      "instruction": "move the block back-right",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 19
+    },
+    {
+      "relation": "back-right",
+      "seed": 170023,
+      "instruction": "slide the block toward the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 25
+    },
+    {
+      "relation": "back-right",
+      "seed": 170024,
+      "instruction": "move the block back-right",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "back-right",
+      "seed": 170025,
+      "instruction": "slide the block toward the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 24
+    },
+    {
+      "relation": "back-right",
+      "seed": 170027,
+      "instruction": "slide the block toward the back-right target",
+      "predicted_relation": "back-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back-right",
+      "seed": 170028,
+      "instruction": "move the block back-right",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "relation": "back-right",
+      "seed": 170029,
+      "instruction": "slide the block toward the back-right target",
+      "predicted_relation": "back-right",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "relation": "back-right",
+      "seed": 170030,
+      "instruction": "move the block back-right",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "back-right",
+      "seed": 170031,
+      "instruction": "slide the block toward the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 17
+    },
+    {
+      "relation": "back-right",
+      "seed": 170032,
+      "instruction": "push the block to the back-right goal",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "back-right",
+      "seed": 170034,
+      "instruction": "push the block to the back-right goal",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 14
+    },
+    {
+      "relation": "back-right",
+      "seed": 170037,
+      "instruction": "move the block back-right",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 20
+    },
+    {
+      "relation": "back-right",
+      "seed": 170038,
+      "instruction": "push the block to the back-right goal",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 19
+    }
+  ]
+}

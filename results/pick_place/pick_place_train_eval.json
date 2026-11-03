@@ -1,0 +1,150 @@
+{
+  "summary": {
+    "episodes": 20,
+    "successes": 18,
+    "success_rate": 0.9,
+    "mean_steps": 37.2
+  },
+  "results": [
+    {
+      "seed": 0,
+      "instruction": "carry the block to the left goal",
+      "relation": "left",
+      "success": true,
+      "steps": 36
+    },
+    {
+      "seed": 1,
+      "instruction": "put the block on the left target",
+      "relation": "left",
+      "success": true,
+      "steps": 32
+    },
+    {
+      "seed": 2,
+      "instruction": "carry the block to the left goal",
+      "relation": "left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "seed": 3,
+      "instruction": "carry the block to the left goal",
+      "relation": "left",
+      "success": true,
+      "steps": 18
+    },
+    {
+      "seed": 4,
+      "instruction": "carry the block to the left goal",
+      "relation": "left",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "seed": 5,
+      "instruction": "carry the block to the left goal",
+      "relation": "left",
+      "success": true,
+      "steps": 31
+    },
+    {
+      "seed": 6,
+      "instruction": "put the block on the left target",
+      "relation": "left",
+      "success": true,
+      "steps": 37
+    },
+    {
+      "seed": 7,
+      "instruction": "carry the block to the left goal",
+      "relation": "left",
+      "success": true,
+      "steps": 30
+    },
+    {
+      "seed": 8,
+      "instruction": "carry the block to the left goal",
+      "relation": "left",
+      "success": true,
+      "steps": 31
+    },
+    {
+      "seed": 9,
+      "instruction": "put the block on the left target",
+      "relation": "left",
+      "success": true,
+      "steps": 33
+    },
+    {
+      "seed": 10,
+      "instruction": "carry the block to the left goal",
+      "relation": "left",
+      "success": false,
+      "steps": 120
+    },
+    {
+      "seed": 11,
+      "instruction": "pick up the block and place it at the left target",
+      "relation": "left",
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 12,
+      "instruction": "put the block on the left target",
+      "relation": "left",
+      "success": true,
+      "steps": 31
+    },
+    {
+      "seed": 13,
+      "instruction": "carry the block to the left goal",
+      "relation": "left",
+      "success": true,
+      "steps": 34
+    },
+    {
+      "seed": 14,
+      "instruction": "pick up the block and place it at the left target",
+      "relation": "left",
+      "success": true,
+      "steps": 32
+    },
+    {
+      "seed": 15,
+      "instruction": "carry the block to the left goal",
+      "relation": "left",
+      "success": true,
+      "steps": 29
+    },
+    {
+      "seed": 16,
+      "instruction": "put the block on the left target",
+      "relation": "left",
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 17,
+      "instruction": "carry the block to the left goal",
+      "relation": "left",
+      "success": true,
+      "steps": 33
+    },
+    {
+      "seed": 18,
+      "instruction": "carry the block to the left goal",
+      "relation": "left",
+      "success": true,
+      "steps": 29
+    },
+    {
+      "seed": 19,
+      "instruction": "put the block on the left target",
+      "relation": "left",
+      "success": true,
+      "steps": 31
+    }
+  ]
+}

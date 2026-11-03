@@ -1,0 +1,44 @@
+{
+  "reach": {
+    "task": "reach",
+    "fp32_onnx": "checkpoints\\onnx\\reach_policy.onnx",
+    "int8_onnx": "checkpoints\\onnx\\reach_policy_int8.onnx",
+    "fp32_size_mb": 0.343,
+    "int8_size_mb": 0.099,
+    "fp32_p50_ms": 0.0236,
+    "fp32_p95_ms": 0.0427,
+    "int8_p50_ms": 0.0241,
+    "int8_p95_ms": 0.0434,
+    "max_abs_diff": 0.0033826977014541626,
+    "runs": 500,
+    "ort_threads": 1
+  },
+  "push": {
+    "task": "push",
+    "fp32_onnx": "checkpoints\\onnx\\push_policy.onnx",
+    "int8_onnx": "checkpoints\\onnx\\push_policy_int8.onnx",
+    "fp32_size_mb": 1.209,
+    "int8_size_mb": 0.319,
+    "fp32_p50_ms": 0.0389,
+    "fp32_p95_ms": 0.1087,
+    "int8_p50_ms": 0.0303,
+    "int8_p95_ms": 0.0948,
+    "max_abs_diff": 0.006852075457572937,
+    "runs": 500,
+    "ort_threads": 1
+  },
+  "pick_place": {
+    "task": "pick_place",
+    "fp32_onnx": "checkpoints\\onnx\\pick_place_policy.onnx",
+    "int8_onnx": "checkpoints\\onnx\\pick_place_policy_int8.onnx",
+    "fp32_size_mb": 0.358,
+    "int8_size_mb": 0.103,
+    "fp32_p50_ms": 0.0259,
+    "fp32_p95_ms": 0.0611,
+    "int8_p50_ms": 0.0289,
+    "int8_p95_ms": 0.076,
+    "max_abs_diff": 0.007279641926288605,
+    "runs": 500,
+    "ort_threads": 1
+  }
+}

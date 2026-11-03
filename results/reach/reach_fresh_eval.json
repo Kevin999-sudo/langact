@@ -1,0 +1,1965 @@
+{
+  "summary": {
+    "episodes": 240,
+    "successes": 240,
+    "success_rate": 1.0,
+    "parser_accuracy": 1.0,
+    "no_goal_ablation": false,
+    "by_relation": {
+      "left": {
+        "episodes": 30,
+        "successes": 30
+      },
+      "right": {
+        "episodes": 30,
+        "successes": 30
+      },
+      "front": {
+        "episodes": 30,
+        "successes": 30
+      },
+      "back": {
+        "episodes": 30,
+        "successes": 30
+      },
+      "front-left": {
+        "episodes": 30,
+        "successes": 30
+      },
+      "front-right": {
+        "episodes": 30,
+        "successes": 30
+      },
+      "back-left": {
+        "episodes": 30,
+        "successes": 30
+      },
+      "back-right": {
+        "episodes": 30,
+        "successes": 30
+      }
+    }
+  },
+  "results": [
+    {
+      "relation": "left",
+      "seed": 100000,
+      "instruction": "move the gripper to the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100001,
+      "instruction": "reach the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100002,
+      "instruction": "reach the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100003,
+      "instruction": "reach the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100004,
+      "instruction": "move the gripper to the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100005,
+      "instruction": "go to the target on the left side",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100006,
+      "instruction": "go to the target on the left side",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100007,
+      "instruction": "move the gripper to the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100008,
+      "instruction": "go to the target on the left side",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100009,
+      "instruction": "go to the target on the left side",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100010,
+      "instruction": "go to the target on the left side",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100011,
+      "instruction": "reach the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100012,
+      "instruction": "move the gripper to the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100013,
+      "instruction": "move the gripper to the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100014,
+      "instruction": "move the gripper to the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100015,
+      "instruction": "reach the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100016,
+      "instruction": "go to the target on the left side",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100017,
+      "instruction": "move the gripper to the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100018,
+      "instruction": "go to the target on the left side",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100019,
+      "instruction": "move the gripper to the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100020,
+      "instruction": "move the gripper to the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100021,
+      "instruction": "move the gripper to the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100022,
+      "instruction": "go to the target on the left side",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100023,
+      "instruction": "move the gripper to the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100024,
+      "instruction": "go to the target on the left side",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100025,
+      "instruction": "reach the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100026,
+      "instruction": "go to the target on the left side",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100027,
+      "instruction": "go to the target on the left side",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100028,
+      "instruction": "reach the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "left",
+      "seed": 100029,
+      "instruction": "move the gripper to the left target",
+      "predicted_relation": "left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110000,
+      "instruction": "go to the target on the right side",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110001,
+      "instruction": "reach the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110002,
+      "instruction": "go to the target on the right side",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110003,
+      "instruction": "move the gripper to the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110004,
+      "instruction": "reach the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110005,
+      "instruction": "go to the target on the right side",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110006,
+      "instruction": "reach the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110007,
+      "instruction": "go to the target on the right side",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110008,
+      "instruction": "go to the target on the right side",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110009,
+      "instruction": "move the gripper to the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110010,
+      "instruction": "reach the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110011,
+      "instruction": "move the gripper to the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110012,
+      "instruction": "go to the target on the right side",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110013,
+      "instruction": "go to the target on the right side",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110014,
+      "instruction": "reach the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110015,
+      "instruction": "reach the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110016,
+      "instruction": "move the gripper to the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110017,
+      "instruction": "go to the target on the right side",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110018,
+      "instruction": "go to the target on the right side",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110019,
+      "instruction": "reach the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110020,
+      "instruction": "reach the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110021,
+      "instruction": "move the gripper to the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110022,
+      "instruction": "move the gripper to the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110023,
+      "instruction": "go to the target on the right side",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110024,
+      "instruction": "go to the target on the right side",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110025,
+      "instruction": "reach the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110026,
+      "instruction": "reach the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110027,
+      "instruction": "move the gripper to the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110028,
+      "instruction": "move the gripper to the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "right",
+      "seed": 110029,
+      "instruction": "move the gripper to the right target",
+      "predicted_relation": "right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120000,
+      "instruction": "move the gripper to the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120001,
+      "instruction": "move the gripper to the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120002,
+      "instruction": "move the gripper to the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120003,
+      "instruction": "reach the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120004,
+      "instruction": "go to the target on the front side",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120005,
+      "instruction": "move the gripper to the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120006,
+      "instruction": "go to the target on the front side",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120007,
+      "instruction": "go to the target on the front side",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120008,
+      "instruction": "go to the target on the front side",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120009,
+      "instruction": "move the gripper to the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120010,
+      "instruction": "go to the target on the front side",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120011,
+      "instruction": "reach the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120012,
+      "instruction": "go to the target on the front side",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120013,
+      "instruction": "move the gripper to the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120014,
+      "instruction": "move the gripper to the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120015,
+      "instruction": "go to the target on the front side",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120016,
+      "instruction": "go to the target on the front side",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120017,
+      "instruction": "go to the target on the front side",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120018,
+      "instruction": "move the gripper to the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120019,
+      "instruction": "reach the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120020,
+      "instruction": "go to the target on the front side",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120021,
+      "instruction": "go to the target on the front side",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120022,
+      "instruction": "move the gripper to the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120023,
+      "instruction": "reach the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120024,
+      "instruction": "move the gripper to the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120025,
+      "instruction": "reach the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120026,
+      "instruction": "go to the target on the front side",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120027,
+      "instruction": "reach the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120028,
+      "instruction": "reach the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front",
+      "seed": 120029,
+      "instruction": "reach the front target",
+      "predicted_relation": "front",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130000,
+      "instruction": "reach the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130001,
+      "instruction": "move the gripper to the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130002,
+      "instruction": "reach the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130003,
+      "instruction": "move the gripper to the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130004,
+      "instruction": "move the gripper to the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130005,
+      "instruction": "reach the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130006,
+      "instruction": "move the gripper to the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130007,
+      "instruction": "go to the target on the back side",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130008,
+      "instruction": "go to the target on the back side",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130009,
+      "instruction": "reach the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130010,
+      "instruction": "reach the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130011,
+      "instruction": "go to the target on the back side",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130012,
+      "instruction": "move the gripper to the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130013,
+      "instruction": "move the gripper to the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130014,
+      "instruction": "go to the target on the back side",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130015,
+      "instruction": "go to the target on the back side",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130016,
+      "instruction": "go to the target on the back side",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130017,
+      "instruction": "go to the target on the back side",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130018,
+      "instruction": "move the gripper to the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130019,
+      "instruction": "move the gripper to the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130020,
+      "instruction": "go to the target on the back side",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130021,
+      "instruction": "move the gripper to the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130022,
+      "instruction": "move the gripper to the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130023,
+      "instruction": "go to the target on the back side",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130024,
+      "instruction": "reach the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130025,
+      "instruction": "go to the target on the back side",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130026,
+      "instruction": "move the gripper to the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130027,
+      "instruction": "move the gripper to the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130028,
+      "instruction": "move the gripper to the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back",
+      "seed": 130029,
+      "instruction": "move the gripper to the back target",
+      "predicted_relation": "back",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140000,
+      "instruction": "reach the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140001,
+      "instruction": "reach the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140002,
+      "instruction": "go to the target on the front-left side",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140003,
+      "instruction": "reach the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140004,
+      "instruction": "move the gripper to the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140005,
+      "instruction": "move the gripper to the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140006,
+      "instruction": "move the gripper to the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140007,
+      "instruction": "reach the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140008,
+      "instruction": "reach the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140009,
+      "instruction": "move the gripper to the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140010,
+      "instruction": "reach the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140011,
+      "instruction": "move the gripper to the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140012,
+      "instruction": "move the gripper to the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140013,
+      "instruction": "reach the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140014,
+      "instruction": "go to the target on the front-left side",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140015,
+      "instruction": "go to the target on the front-left side",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140016,
+      "instruction": "reach the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140017,
+      "instruction": "move the gripper to the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140018,
+      "instruction": "reach the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140019,
+      "instruction": "go to the target on the front-left side",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140020,
+      "instruction": "move the gripper to the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140021,
+      "instruction": "move the gripper to the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140022,
+      "instruction": "reach the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140023,
+      "instruction": "move the gripper to the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140024,
+      "instruction": "go to the target on the front-left side",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140025,
+      "instruction": "go to the target on the front-left side",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140026,
+      "instruction": "go to the target on the front-left side",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140027,
+      "instruction": "move the gripper to the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140028,
+      "instruction": "go to the target on the front-left side",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-left",
+      "seed": 140029,
+      "instruction": "move the gripper to the front-left target",
+      "predicted_relation": "front-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150000,
+      "instruction": "go to the target on the front-right side",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150001,
+      "instruction": "go to the target on the front-right side",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150002,
+      "instruction": "move the gripper to the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150003,
+      "instruction": "move the gripper to the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150004,
+      "instruction": "reach the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150005,
+      "instruction": "move the gripper to the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150006,
+      "instruction": "reach the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150007,
+      "instruction": "reach the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150008,
+      "instruction": "move the gripper to the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150009,
+      "instruction": "reach the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150010,
+      "instruction": "move the gripper to the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150011,
+      "instruction": "move the gripper to the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150012,
+      "instruction": "go to the target on the front-right side",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150013,
+      "instruction": "move the gripper to the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150014,
+      "instruction": "move the gripper to the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150015,
+      "instruction": "move the gripper to the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150016,
+      "instruction": "reach the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150017,
+      "instruction": "reach the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150018,
+      "instruction": "move the gripper to the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150019,
+      "instruction": "go to the target on the front-right side",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150020,
+      "instruction": "go to the target on the front-right side",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150021,
+      "instruction": "move the gripper to the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150022,
+      "instruction": "go to the target on the front-right side",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150023,
+      "instruction": "go to the target on the front-right side",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150024,
+      "instruction": "move the gripper to the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150025,
+      "instruction": "move the gripper to the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150026,
+      "instruction": "go to the target on the front-right side",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150027,
+      "instruction": "reach the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150028,
+      "instruction": "reach the front-right target",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "front-right",
+      "seed": 150029,
+      "instruction": "go to the target on the front-right side",
+      "predicted_relation": "front-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160000,
+      "instruction": "move the gripper to the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160001,
+      "instruction": "go to the target on the back-left side",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160002,
+      "instruction": "move the gripper to the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160003,
+      "instruction": "move the gripper to the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160004,
+      "instruction": "reach the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160005,
+      "instruction": "move the gripper to the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160006,
+      "instruction": "move the gripper to the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160007,
+      "instruction": "move the gripper to the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160008,
+      "instruction": "reach the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160009,
+      "instruction": "reach the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160010,
+      "instruction": "go to the target on the back-left side",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160011,
+      "instruction": "go to the target on the back-left side",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160012,
+      "instruction": "move the gripper to the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160013,
+      "instruction": "go to the target on the back-left side",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160014,
+      "instruction": "move the gripper to the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160015,
+      "instruction": "go to the target on the back-left side",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160016,
+      "instruction": "go to the target on the back-left side",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160017,
+      "instruction": "move the gripper to the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160018,
+      "instruction": "reach the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160019,
+      "instruction": "reach the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160020,
+      "instruction": "reach the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160021,
+      "instruction": "go to the target on the back-left side",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160022,
+      "instruction": "move the gripper to the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160023,
+      "instruction": "move the gripper to the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160024,
+      "instruction": "go to the target on the back-left side",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160025,
+      "instruction": "go to the target on the back-left side",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160026,
+      "instruction": "reach the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160027,
+      "instruction": "move the gripper to the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160028,
+      "instruction": "move the gripper to the back-left target",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-left",
+      "seed": 160029,
+      "instruction": "go to the target on the back-left side",
+      "predicted_relation": "back-left",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170000,
+      "instruction": "move the gripper to the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170001,
+      "instruction": "go to the target on the back-right side",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170002,
+      "instruction": "go to the target on the back-right side",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170003,
+      "instruction": "reach the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 24
+    },
+    {
+      "relation": "back-right",
+      "seed": 170004,
+      "instruction": "move the gripper to the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170005,
+      "instruction": "move the gripper to the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170006,
+      "instruction": "reach the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 24
+    },
+    {
+      "relation": "back-right",
+      "seed": 170007,
+      "instruction": "move the gripper to the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170008,
+      "instruction": "reach the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 24
+    },
+    {
+      "relation": "back-right",
+      "seed": 170009,
+      "instruction": "move the gripper to the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170010,
+      "instruction": "move the gripper to the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170011,
+      "instruction": "move the gripper to the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170012,
+      "instruction": "move the gripper to the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170013,
+      "instruction": "go to the target on the back-right side",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170014,
+      "instruction": "go to the target on the back-right side",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170015,
+      "instruction": "go to the target on the back-right side",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170016,
+      "instruction": "go to the target on the back-right side",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170017,
+      "instruction": "go to the target on the back-right side",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170018,
+      "instruction": "reach the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 24
+    },
+    {
+      "relation": "back-right",
+      "seed": 170019,
+      "instruction": "move the gripper to the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170020,
+      "instruction": "move the gripper to the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170021,
+      "instruction": "go to the target on the back-right side",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170022,
+      "instruction": "reach the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 24
+    },
+    {
+      "relation": "back-right",
+      "seed": 170023,
+      "instruction": "go to the target on the back-right side",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170024,
+      "instruction": "reach the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 24
+    },
+    {
+      "relation": "back-right",
+      "seed": 170025,
+      "instruction": "go to the target on the back-right side",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170026,
+      "instruction": "go to the target on the back-right side",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170027,
+      "instruction": "go to the target on the back-right side",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    },
+    {
+      "relation": "back-right",
+      "seed": 170028,
+      "instruction": "reach the back-right target",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 24
+    },
+    {
+      "relation": "back-right",
+      "seed": 170029,
+      "instruction": "go to the target on the back-right side",
+      "predicted_relation": "back-right",
+      "success": true,
+      "steps": 3
+    }
+  ]
+}

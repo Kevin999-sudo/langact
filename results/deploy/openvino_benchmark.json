@@ -1,0 +1,122 @@
+{
+  "reach": {
+    "task": "reach",
+    "onnx_size_mb": 0.343,
+    "ir_size_mb": 0.211,
+    "input_shapes": {
+      "obs": [
+        1,
+        10
+      ],
+      "text": [
+        1,
+        13
+      ],
+      "goal": [
+        1,
+        3
+      ],
+      "prev_action": [
+        1,
+        4
+      ]
+    },
+    "devices": {
+      "CPU": {
+        "p50_ms": 0.0524,
+        "p95_ms": 0.0744,
+        "max_abs_diff_vs_ort_fp32": 3.725290298461914e-08
+      },
+      "GPU": {
+        "p50_ms": 0.2475,
+        "p95_ms": 0.4644,
+        "max_abs_diff_vs_ort_fp32": 3.739527892321348e-05
+      },
+      "NPU": {
+        "p50_ms": 0.2505,
+        "p95_ms": 0.3726,
+        "max_abs_diff_vs_ort_fp32": 0.00013273954391479492
+      }
+    }
+  },
+  "push": {
+    "task": "push",
+    "onnx_size_mb": 1.209,
+    "ir_size_mb": 0.644,
+    "input_shapes": {
+      "obs": [
+        1,
+        25
+      ],
+      "text": [
+        1,
+        13
+      ],
+      "goal": [
+        1,
+        3
+      ],
+      "prev_action": [
+        1,
+        4
+      ]
+    },
+    "devices": {
+      "CPU": {
+        "p50_ms": 0.0876,
+        "p95_ms": 0.2213,
+        "max_abs_diff_vs_ort_fp32": 5.960464477539063e-08
+      },
+      "GPU": {
+        "p50_ms": 0.2619,
+        "p95_ms": 0.4332,
+        "max_abs_diff_vs_ort_fp32": 8.547306060791016e-05
+      },
+      "NPU": {
+        "p50_ms": 0.2803,
+        "p95_ms": 0.4074,
+        "max_abs_diff_vs_ort_fp32": 0.00018050521612167358
+      }
+    }
+  },
+  "pick_place": {
+    "task": "pick_place",
+    "onnx_size_mb": 0.358,
+    "ir_size_mb": 0.218,
+    "input_shapes": {
+      "obs": [
+        1,
+        25
+      ],
+      "text": [
+        1,
+        18
+      ],
+      "goal": [
+        1,
+        3
+      ],
+      "prev_action": [
+        1,
+        4
+      ]
+    },
+    "devices": {
+      "CPU": {
+        "p50_ms": 0.0539,
+        "p95_ms": 0.1313,
+        "max_abs_diff_vs_ort_fp32": 5.960464477539063e-08
+      },
+      "GPU": {
+        "p50_ms": 0.2626,
+        "p95_ms": 0.5164,
+        "max_abs_diff_vs_ort_fp32": 0.0001360774040222168
+      },
+      "NPU": {
+        "p50_ms": 0.2998,
+        "p95_ms": 0.4301,
+        "max_abs_diff_vs_ort_fp32": 0.0001360774040222168
+      }
+    }
+  }
+}
