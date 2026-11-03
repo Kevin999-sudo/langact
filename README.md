@@ -32,10 +32,33 @@ Fetch **v4** is the MuJoCo backend used here (`FetchReach-v4`, etc.); the legacy
 ## Quickstart
 
 ```bash
-cd D:/projects/langact-local
-.venv/Scripts/python.exe -m pip install -r requirements.txt
-.venv/Scripts/python.exe scripts/smoke_test.py
-.venv/Scripts/python.exe -m pytest
+git clone https://gitee.com/KevinZhou333/langact.git
+cd langact
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -U pip
+
+# This project runs on CPU only, so install torch from the CPU wheel index
+# (torch==2.14.1+cpu is what the pinned version resolves to there).
+.venv/Scripts/python.exe -m pip install \
+  --index-url https://download.pytorch.org/whl/cpu \
+  --extra-index-url https://pypi.org/simple \
+  -r requirements.txt
+
+.venv/Scripts/python.exe -m pip install -e .   # needed for `python -m langact.data.collect_demos`
+.venv/Scripts/python.exe scripts/smoke_test.py # MuJoCo + Fetch v4 + goal mask sanity
+.venv/Scripts/python.exe -m pytest             # 14 tests, including the invariant guards
+```
+
+Python 3.12 and the exact versions used for the published results are recorded in
+`results/manifest.json` (`environment` block); MuJoCo rendering is not required —
+everything runs headless, and `scripts/render_demo.py` is the only thing that needs
+offscreen rendering.
+
+Two commands re-derive the claims rather than trusting them:
+
+```bash
+.venv/Scripts/python.exe scripts/build_manifest.py   # recomputes every published number + CI
+.venv/Scripts/python.exe scripts/dump_configs.py --check  # configs must match the checkpoints
 ```
 
 ## Repository layout
