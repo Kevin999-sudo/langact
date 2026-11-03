@@ -1,27 +1,21 @@
 # LangAct Local
 
-Local-first language-conditioned manipulation policies with post-training.
+State-only language-conditioned manipulation on MuJoCo Fetch, trained and measured entirely on a laptop CPU, with every published number recomputable from the committed result files.
 
-## What this is
+## What the evidence says
 
-Train a lightweight language-conditioned policy on three MuJoCo Fetch tasks, then improve it with post-training. The policy never sees `desired_goal`; the goal is provided only through the instruction text.
+Three tasks (`FetchReach`, `FetchPush`, `FetchPickAndPlace`), eight discrete spatial relations, 200-400 scripted demonstrations per task, 90k-320k-parameter Gaussian policies, CPU-only training. Method comparisons are **paired** — same evaluation seeds, bootstrap 95% intervals over shared episodes — because comparing marginal intervals would hide effects this study can actually resolve. `report/REPORT.md` carries the full treatment.
 
-Post-training status: **DAgger and rejection-sampling fine-tuning (RFT) are both implemented and measured on FetchPickAndPlace** (seed 0, results below). Current findings are mixed and reported as they are: RFT is neutral on nominal dynamics but significantly improves robustness; the DAgger recipe as configured *degrades* PickAndPlace and is being retuned.
+- **The instruction is the only source of the goal, and the policy really uses it.** `desired_goal`/`achieved_goal` are masked out of the observation and the goal reaches the policy only through a compositional parser. Zeroing that language-derived goal on the *held-out* relation collapses PickAndPlace from 98.0% (49/50) to 14.0% (7/50) while the parser stays correct on all 50 episodes — disjoint intervals.
+- **Unseen spatial composition works.** `back-right` is never trained as a pair although both of its component words appear in training: 98.0% success on PickAndPlace and 100% parser accuracy across the 75 held-out episodes over the three tasks.
+- **Post-training is not a free win, and the negative results stay in the repo.** RFT does not move nominal accuracy (−1.0 pp, interval covers zero) yet adds **+10.0 pp [+4.0, +16.3] under perturbation**. DAgger has **no detectable effect on Push** (+1.3 pp [−3.3, +5.8]) and, before its fine-tuning strength was retuned using training-relation validation only, cost PickAndPlace 49 points; the complete recipe sweep that established this is published rather than summarised.
+- **Deployment figures are measurements, not adjectives.** ONNX Runtime CPU p50 is 0.022-0.034 ms; dynamic INT8 is ~3.5× smaller but measurably worse on one Reach direction (−5.0 pp [−7.9, −2.5]); OpenVINO on iGPU and NPU is **slower** than CPU at this model size.
 
-Stage 1 (local, 3-4 weeks):
+## What this is not
 
-- FetchReach (sanity), FetchPush (sanity), FetchPickAndPlace (main task)
-- 100+ scripted demonstrations per task
-- Language-conditioned BC with a Gaussian policy head
-- DAgger and RFT post-training (both implemented; PickAndPlace results below)
-- Seen / unseen paraphrase / unseen composition instruction splits
-- ONNX export + CPU latency benchmark
+No real robot and no sim-to-real claim. State observations only — no pixels, so no image-based ACT or Diffusion Policy. No VLA and no language model trained from scratch: the language side is a bag-of-words compositional parser over eight spatial relations, not an open-vocabulary system. One held-out relation rather than a broad language benchmark. Deployment numbers are laptop inference, not edge hardware, and there is no ROS2 integration yet.
 
-Stage 1.5 (after v1, optional): ACT-style action chunking, diffusion-style policy, ROS2 wrapper, Chinese-instruction ablation.
-
-Stage 2 (cloud, later): image-based ACT/DP, SmolVLA teacher, reliability-gated distillation.
-
-Internal planning notes are kept local and intentionally not published.
+**Roadmap.** A 3-seed replication of the post-training grid is running now and will either promote or retire the single-seed claims above. After that: ACT-style action chunking, learned goal regression to replace the relation→goal lookup, a diffusion-style policy, a Chinese-instruction ablation, and a ROS2 + ONNX closed loop in WSL2. Pixel-based policies and cloud VLA work stay outside the local core.
 
 ## Goal-mask invariant
 
@@ -219,14 +213,12 @@ The trained policies (`checkpoints/*.pt`, `checkpoints/onnx/*.onnx`), the parser
 
 ## Next
 
-1. **Fix the DAgger fine-tuning protocol** — corrections come from 35 demo-seed rollouts, and 50 epochs at lr 1e-4 erases composition generalisation. Retune epochs/learning rate on **training-relation validation only**, then re-measure `back-right` once. A single control run (5 epochs) already recovers 92% → 79%.
-2. **Main grid** — BC / DAgger / RFT / DAgger+RFT × 3 training seeds × nominal/moderate, 100 episodes per relation, paired intervals for every cell.
-3. **Robustness** — re-run the perturbation decomposition at full sample size and add actuation delay as an explicit axis, since it dominates.
-4. **ACT-style action chunking** ablation and **learned goal grounding** (instruction → continuous goal regression).
-5. **ROS2 + ONNX closed loop** in WSL2 for the robot-software story.
+The DAgger protocol step is done: epochs/lr were swept on training-relation validation only, no recipe beat BC by more than noise, and the grid carries 5 epochs × 3e-5. What remains:
+
+1. **Main grid (running now)** — BC / DAgger / RFT / DAgger→RFT / RFT×4 control × 3 training seeds × nominal/moderate, 100 episodes per relation, paired intervals per cell. This is what either promotes the single-seed claims above or retires them.
+2. **Robustness** — re-run the perturbation decomposition at full sample size, treat actuation delay as its own axis since it dominates, and add one domain-randomised training row rather than a full cross.
+3. **ACT-style action chunking** — Transformer encoder-decoder, chunk prediction with temporal ensemble, chunk-length ablation against the same BC baseline, and ONNX latency for the larger model.
+4. **Learned goal grounding** — replace the relation→goal lookup with instruction→3D-goal regression and add genuinely unseen paraphrases.
+5. **ROS2 + ONNX closed loop** in WSL2, reported as simulation integration.
 
 ONNX FP32/INT8 and OpenVINO CPU/iGPU/NPU benchmarks are done. For tiny MLPs, ONNX Runtime CPU wins; INT8 is a size win but not uniformly faster, and on Reach it measurably costs 5 points (paired −5.0 pp [−7.9, −2.5]).
-
-## Boundaries
-
-No real robot, no sim2real claims, no from-scratch VLA training. Stage 2 modules require a cloud GPU and are not part of the local core.
