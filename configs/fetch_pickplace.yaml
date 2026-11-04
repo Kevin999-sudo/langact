@@ -31,7 +31,19 @@ policy_architecture:
   prev_action_dim: 4
   vocab_size: 18
 training:
-  recorded: false
-  note: not recorded (this checkpoint predates run_config persistence)
-  source_checkpoint: checkpoints/pick_place_bc.pt
-  documented_command: scripts/train_language_policy.py --task pick_place --epochs 100 --chunk-size 1 --eval-test
+  recorded: true
+  source_checkpoint: checkpoints/seed2/pick_place_bc.pt
+  split:
+    train_episodes: 157
+    val_episodes: 18
+    test_episodes: 25
+    held_out_relations:
+    - back-right
+  best_val_loss: -1.620676080385844
+  epochs: 100
+  lr: 0.0003
+  batch_size: 256
+  val_fraction: 0.1
+  seed: 2
+  data: data\demos
+  recorded_from: argparse at run time

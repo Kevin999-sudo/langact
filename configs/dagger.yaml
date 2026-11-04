@@ -7,16 +7,24 @@ expert: reactive scripted experts, read from the live simulation state
 post_training:
   available: true
   method: dagger
-  source_checkpoint: checkpoints/pick_place_dagger.pt
+  source_checkpoint: checkpoints/seed2/pick_place_dagger.pt
   base_checkpoint: null
   run_config:
-    recorded: false
-    note: not recorded (this checkpoint predates run_config persistence)
+    epochs: 5
+    lr: 3.0e-05
+    batch_size: 256
+    expert: reactive
+    rollouts_per_relation: 5
+    max_steps: 150
+    distance_threshold: 10.0
+    seed: 0
+    data: data\demos
+    base_checkpoint: checkpoints\seed2\pick_place_bc.pt
   stats:
     expert: reactive
     task: pick_place
     rollouts: 35
-    student_successes: 33
-    student_success_rate: 0.9428571428571428
-    corrections: 1225
-    mean_goal_distance_m: 0.21417075942821648
+    student_successes: 34
+    student_success_rate: 0.9714285714285714
+    corrections: 1181
+    mean_goal_distance_m: 0.2071837346092384
