@@ -45,6 +45,7 @@ def main() -> int:
     parser.add_argument("--num-decoder-layers", type=int, default=2)
     parser.add_argument("--dim-feedforward", type=int, default=256)
     parser.add_argument("--dropout", type=float, default=0.1)
+    parser.add_argument("--loss", choices=("nll", "l1"), default="nll")
     args = parser.parse_args()
 
     set_seed(args.seed)
@@ -110,6 +111,7 @@ def main() -> int:
         )
     )
     optimizer = torch.optim.Adam(policy.parameters(), lr=args.lr)
+    loss_fn = policy.l1_loss if args.loss == "l1" else policy.nll_loss
 
     args.out.mkdir(parents=True, exist_ok=True)
     best_val = float("inf")
@@ -120,7 +122,7 @@ def main() -> int:
         train_losses = []
         for batch in train_loader:
             optimizer.zero_grad(set_to_none=True)
-            loss = policy.nll_loss(
+            loss = loss_fn(
                 batch["obs"],
                 batch["text"],
                 batch["action"],
@@ -138,7 +140,7 @@ def main() -> int:
             for batch in val_loader:
                 val_losses.append(
                     float(
-                        policy.nll_loss(
+                        loss_fn(
                             batch["obs"],
                             batch["text"],
                             batch["action"],
@@ -179,6 +181,7 @@ def main() -> int:
             "seed": args.seed,
             "data": str(args.data),
             "chunk_size": args.chunk_size,
+            "loss": args.loss,
             "recorded_from": "argparse at run time",
         },
     }

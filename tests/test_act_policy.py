@@ -56,6 +56,19 @@ def test_act_policy_nll_is_finite():
     assert torch.isfinite(loss)
 
 
+def test_act_policy_l1_is_finite():
+    policy = _tiny_act(chunk_size=3)
+    obs = torch.randn((2, 25))
+    text = torch.zeros((2, 8))
+    text[:, 1] = 1.0
+    goal = torch.randn((2, 3))
+    prev_action = torch.randn((2, 4))
+    action = torch.randn((2, 3, 4))
+
+    loss = policy.l1_loss(obs, text, action, goal, prev_action)
+    assert torch.isfinite(loss)
+
+
 def test_temporal_ensemble_returns_one_action_per_step():
     policy = _tiny_act(chunk_size=4)
     ensemble = TemporalEnsemblePolicy(policy)

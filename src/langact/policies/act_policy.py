@@ -137,6 +137,18 @@ class ACTPolicy(nn.Module):
             + 0.5 * math.log(2.0 * math.pi)
         ).mean()
 
+    def l1_loss(
+        self,
+        obs: torch.Tensor,
+        text: torch.Tensor,
+        action: torch.Tensor,
+        goal: torch.Tensor | None = None,
+        prev_action: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        mean, _ = self.forward(obs, text, goal, prev_action)
+        action = action.reshape(action.shape[0], -1)
+        return nn.functional.l1_loss(mean, action)
+
     @torch.no_grad()
     def act(
         self,
