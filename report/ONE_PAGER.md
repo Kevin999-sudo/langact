@@ -53,4 +53,4 @@ INT8 quantization: ~3.5× smaller, mixed latency, and a significant Reach regres
 
 **Boundaries:** simulation only, scripted demos, task-specific policies, one held-out relation, post-training measured on seed 0. No real robot, sim2real or VLA claims.
 
-**Links:** [README](../README.md) · [Full report](REPORT.md) · [Demo](demo.gif) · [Evidence index](../results/manifest.json)
+**Links:** [README](../README.md) · [Full report](REPORT.md) · [Demo](demo.gif) · [Interactive demo](demo_interactive.gif) · [Evidence index](../results/manifest.json)

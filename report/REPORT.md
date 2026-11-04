@@ -276,7 +276,7 @@ All commands were run from the repository root with the virtualenv interpreter. 
 
 Environment actually used (recorded in `results/manifest.json`): Python 3.12.10, `numpy==2.5.3`, `torch==2.14.1+cpu`, `gymnasium==1.4.0`, `gymnasium-robotics==1.4.2`, `mujoco==3.16.0`, `onnxruntime==1.31.0`, `openvino==2026.4.1`. Fetch **v4** is used; the legacy v1 environments require `mujoco_py` and are not used.
 
-Demo: [demo.gif](demo.gif).
+Demo: [demo.gif](demo.gif). Interactive language-control demo: [demo_interactive.gif](demo_interactive.gif), reproducible with `scripts/demo_interactive.py`.
 
 ## References
 
