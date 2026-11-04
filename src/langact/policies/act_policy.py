@@ -25,6 +25,7 @@ class ACTConfig:
     chunk_size: int = 8
     goal_dim: int = 3
     prev_action_dim: int = 4
+    history_length: int = 1
     d_model: int = 128
     nhead: int = 4
     num_encoder_layers: int = 2
@@ -60,6 +61,10 @@ class ACTPolicy(nn.Module):
             nn.Linear(config.text_dim, config.d_model),
         )
         self.condition_position = nn.Parameter(torch.zeros(1, 2, config.d_model))
+        if config.history_length > 1:
+            self.history_position = nn.Parameter(torch.zeros(1, config.history_length, config.d_model))
+        else:
+            self.history_position = None
         encoder_layer = nn.TransformerEncoderLayer(
             d_model=config.d_model,
             nhead=config.nhead,
@@ -88,6 +93,8 @@ class ACTPolicy(nn.Module):
         nn.init.normal_(self.action_queries, std=0.02)
         nn.init.normal_(self.action_position, std=0.02)
         nn.init.normal_(self.condition_position, std=0.02)
+        if self.history_position is not None:
+            nn.init.normal_(self.history_position, std=0.02)
 
     def forward(
         self,
@@ -106,9 +113,22 @@ class ACTPolicy(nn.Module):
                 device=obs.device,
             )
 
-        state = self.state_encoder(torch.cat([obs, goal, prev_action], dim=-1))
         text_token = self.text_encoder(text)
-        memory = torch.stack([state, text_token], dim=1) + self.condition_position
+        if obs.dim() == 3:
+            if self.history_position is None:
+                raise ValueError("3D obs requires history_length > 1")
+            history_length = obs.shape[1]
+            goal_expanded = goal.unsqueeze(1).expand(-1, history_length, -1)
+            prev_expanded = prev_action.unsqueeze(1).expand(-1, history_length, -1)
+            state_tokens = self.state_encoder(
+                torch.cat([obs, goal_expanded, prev_expanded], dim=-1)
+            )
+            state_tokens = state_tokens + self.history_position[:, :history_length]
+            memory = torch.cat([state_tokens, text_token.unsqueeze(1)], dim=1)
+        else:
+            state = self.state_encoder(torch.cat([obs, goal, prev_action], dim=-1))
+            memory = torch.stack([state, text_token], dim=1) + self.condition_position
+
         memory = self.encoder(memory)
 
         queries = self.action_queries.expand(batch_size, -1, -1) + self.action_position
@@ -190,6 +210,8 @@ class TemporalEnsemblePolicy:
 
     def reset(self) -> None:
         self._queue: deque[torch.Tensor] = deque(maxlen=self.horizon)
+        if hasattr(self.policy, "reset"):
+            self.policy.reset()
 
     @torch.no_grad()
     def act(
@@ -223,3 +245,49 @@ class TemporalEnsemblePolicy:
 
         action = weighted_action / max(weight_sum, 1e-8)
         return action.clamp(-1.0, 1.0).unsqueeze(0).unsqueeze(0)
+
+
+class HistoryPolicyWrapper:
+    """Maintain an observation history for ACT-style closed-loop evaluation."""
+
+    def __init__(self, policy: ACTPolicy, history_length: int):
+        if history_length < 1:
+            raise ValueError("history_length must be >= 1")
+        self.policy = policy
+        self.history_length = history_length
+        self.action_dim = policy.action_dim
+        self.chunk_size = policy.chunk_size
+        self.goal_dim = policy.goal_dim
+        self.prev_action_dim = policy.prev_action_dim
+        self.reset()
+
+    def reset(self) -> None:
+        self._obs_history: deque[torch.Tensor] = deque(maxlen=self.history_length)
+
+    @torch.no_grad()
+    def act(
+        self,
+        obs: torch.Tensor,
+        text: torch.Tensor,
+        goal: torch.Tensor | None = None,
+        prev_action: torch.Tensor | None = None,
+        *,
+        deterministic: bool = True,
+        temperature: float = 1.0,
+    ) -> torch.Tensor:
+        current = obs.reshape(obs.shape[0], -1)[0]
+        self._obs_history.append(current)
+
+        padded = list(self._obs_history)
+        while len(padded) < self.history_length:
+            padded.insert(0, current)
+
+        obs_history = torch.stack(padded, dim=0).unsqueeze(0)
+        return self.policy.act(
+            obs_history,
+            text,
+            goal,
+            prev_action,
+            deterministic=deterministic,
+            temperature=temperature,
+        )

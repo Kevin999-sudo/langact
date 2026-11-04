@@ -19,7 +19,7 @@ from langact.deploy.onnx_policy import OnnxPolicy
 from langact.envs.language_templates import ALL_RELATIONS, SPECS
 from langact.envs.state_perturbations import get_spec
 from langact.eval.policy_eval import load_policy
-from langact.policies.act_policy import ACTPolicy, TemporalEnsemblePolicy
+from langact.policies.act_policy import ACTPolicy, HistoryPolicyWrapper, TemporalEnsemblePolicy
 from langact.policies.relation_parser import RelationGoalGrid, RelationParser, compose_relation
 from langact.policies.text_encoder import TextVocabulary
 
@@ -58,10 +58,14 @@ def main() -> int:
         obs_std = np.asarray(policy_ckpt["obs_std"], dtype=np.float32)
         policy = OnnxPolicy(args.onnx_model, policy_ckpt["config"])
     else:
-        policy, policy_vocab, obs_mean, obs_std, _ = load_policy(args.policy_checkpoint)
+        policy, policy_vocab, obs_mean, obs_std, policy_ckpt = load_policy(args.policy_checkpoint)
+    if isinstance(policy, ACTPolicy):
+        history_length = int(policy_ckpt.get("config", {}).get("history_length", 1))
+        if history_length > 1:
+            policy = HistoryPolicyWrapper(policy, history_length=history_length)
     if args.temporal_ensemble:
-        if not isinstance(policy, ACTPolicy):
-            raise ValueError("--temporal-ensemble requires an ACTPolicy checkpoint")
+        if not hasattr(policy, "chunk_size") or policy.chunk_size <= 1:
+            raise ValueError("--temporal-ensemble requires a chunked policy")
         policy = TemporalEnsemblePolicy(policy)
     parser_ckpt = torch.load(args.parser_checkpoint, map_location="cpu", weights_only=False)
     parser_vocab = TextVocabulary.from_dict(parser_ckpt["vocab"])

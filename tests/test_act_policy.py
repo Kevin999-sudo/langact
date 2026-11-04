@@ -2,7 +2,7 @@ import numpy as np
 import torch
 
 from langact.eval.policy_eval import load_policy
-from langact.policies.act_policy import ACTConfig, ACTPolicy, TemporalEnsemblePolicy
+from langact.policies.act_policy import ACTConfig, ACTPolicy, HistoryPolicyWrapper, TemporalEnsemblePolicy
 from langact.policies.text_encoder import TextVocabulary
 
 
@@ -109,6 +109,7 @@ def test_load_policy_reconstructs_act_checkpoint(tmp_path):
                 "chunk_size": 3,
                 "goal_dim": 3,
                 "prev_action_dim": 4,
+                "history_length": 1,
                 "d_model": 32,
                 "nhead": 4,
                 "num_encoder_layers": 1,
@@ -126,3 +127,61 @@ def test_load_policy_reconstructs_act_checkpoint(tmp_path):
     assert loaded_vocab.size == 8
     assert obs_mean.shape == (25,)
     assert obs_std.shape == (25,)
+
+
+def test_act_policy_accepts_observation_history():
+    torch.manual_seed(0)
+    policy = ACTPolicy(
+        ACTConfig(
+            obs_dim=25,
+            vocab_size=8,
+            action_dim=4,
+            text_dim=16,
+            chunk_size=4,
+            history_length=3,
+            d_model=32,
+            nhead=4,
+            num_encoder_layers=1,
+            num_decoder_layers=1,
+            dim_feedforward=64,
+        )
+    )
+    obs = torch.randn((2, 3, 25))
+    text = torch.zeros((2, 8))
+    text[:, 0] = 1.0
+    goal = torch.randn((2, 3))
+    prev_action = torch.randn((2, 4))
+
+    chunk = policy.act(obs, text, goal, prev_action, deterministic=True)
+    assert chunk.shape == (2, 4, 4)
+
+
+def test_history_wrapper_pads_and_returns_chunk():
+    torch.manual_seed(0)
+    policy = ACTPolicy(
+        ACTConfig(
+            obs_dim=25,
+            vocab_size=8,
+            action_dim=4,
+            text_dim=16,
+            chunk_size=4,
+            history_length=3,
+            d_model=32,
+            nhead=4,
+            num_encoder_layers=1,
+            num_decoder_layers=1,
+            dim_feedforward=64,
+        )
+    )
+    wrapper = HistoryPolicyWrapper(policy, history_length=3)
+    obs = torch.zeros((1, 25))
+    text = torch.zeros((1, 8))
+    text[0, 1] = 1.0
+    goal = torch.zeros((1, 3))
+    prev_action = torch.zeros((1, 4))
+
+    chunk = wrapper.act(obs, text, goal, prev_action, deterministic=True)
+    assert chunk.shape == (1, 4, 4)
+    assert len(wrapper._obs_history) == 1
+    wrapper.reset()
+    assert len(wrapper._obs_history) == 0

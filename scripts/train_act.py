@@ -15,7 +15,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from langact.data.dataset import DemoIndex, TransitionDataset, split_by_relation
+from langact.data.dataset import DemoIndex, HistoryTransitionDataset, TransitionDataset, split_by_relation
 from langact.envs.language_templates import COMPOSITION_SPLIT
 from langact.policies.act_policy import ACTConfig, ACTPolicy
 
@@ -37,6 +37,7 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--val-fraction", type=float, default=0.1)
     parser.add_argument("--chunk-size", type=int, default=8)
+    parser.add_argument("--history-length", type=int, default=1)
     parser.add_argument("--text-dim", type=int, default=32)
     parser.add_argument("--min-std", type=float, default=0.05)
     parser.add_argument("--d-model", type=int, default=128)
@@ -61,13 +62,18 @@ def main() -> int:
     train_split = [e for i, e in enumerate(train_entries) if i not in val_indices]
     val_split = [e for i, e in enumerate(train_entries) if i in val_indices]
 
-    train_ds = TransitionDataset(train_split, chunk_size=args.chunk_size)
-    val_ds = TransitionDataset(
+    dataset_class = HistoryTransitionDataset if args.history_length > 1 else TransitionDataset
+    dataset_kwargs = {"chunk_size": args.chunk_size}
+    if args.history_length > 1:
+        dataset_kwargs["history_length"] = args.history_length
+
+    train_ds = dataset_class(train_split, **dataset_kwargs)
+    val_ds = dataset_class(
         val_split,
-        chunk_size=args.chunk_size,
         vocab=train_ds.vocab,
         obs_mean=train_ds.obs_mean,
         obs_std=train_ds.obs_std,
+        **dataset_kwargs,
     )
 
     train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, num_workers=0)
@@ -82,6 +88,7 @@ def main() -> int:
         "hidden_dim": args.d_model,
         "min_std": args.min_std,
         "chunk_size": args.chunk_size,
+        "history_length": args.history_length,
         "goal_dim": 3,
         "prev_action_dim": 4,
         "vocab_size": train_ds.vocab.size,
@@ -102,6 +109,7 @@ def main() -> int:
             chunk_size=config["chunk_size"],
             goal_dim=config["goal_dim"],
             prev_action_dim=config["prev_action_dim"],
+            history_length=config["history_length"],
             d_model=config["d_model"],
             nhead=config["nhead"],
             num_encoder_layers=config["num_encoder_layers"],
@@ -181,6 +189,7 @@ def main() -> int:
             "seed": args.seed,
             "data": str(args.data),
             "chunk_size": args.chunk_size,
+            "history_length": args.history_length,
             "loss": args.loss,
             "recorded_from": "argparse at run time",
         },

@@ -5,7 +5,7 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 .cache/
-data/
+/data/
 # checkpoints: publish trained policies, hide the attic and generated OpenVINO IR
 checkpoints/*
 !checkpoints/*/

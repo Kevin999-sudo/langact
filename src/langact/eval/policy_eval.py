@@ -32,6 +32,7 @@ def load_policy(
                 chunk_size=config.get("chunk_size", 1),
                 goal_dim=config.get("goal_dim", 0),
                 prev_action_dim=config.get("prev_action_dim", 0),
+                history_length=config.get("history_length", 1),
                 d_model=config.get("d_model", config.get("hidden_dim", 128)),
                 nhead=config.get("nhead", 4),
                 num_encoder_layers=config.get("num_encoder_layers", 2),
