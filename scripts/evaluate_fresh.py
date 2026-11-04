@@ -19,6 +19,7 @@ from langact.deploy.onnx_policy import OnnxPolicy
 from langact.envs.language_templates import ALL_RELATIONS, SPECS
 from langact.envs.state_perturbations import get_spec
 from langact.eval.policy_eval import load_policy
+from langact.policies.act_policy import ACTPolicy, TemporalEnsemblePolicy
 from langact.policies.relation_parser import RelationGoalGrid, RelationParser, compose_relation
 from langact.policies.text_encoder import TextVocabulary
 
@@ -35,6 +36,11 @@ def main() -> int:
     parser.add_argument("--trivial-threshold", type=float, default=0.08)
     parser.add_argument("--relations", nargs="+", default=list(ALL_RELATIONS))
     parser.add_argument("--no-goal", action="store_true", help="zero the language-derived goal vector")
+    parser.add_argument(
+        "--temporal-ensemble",
+        action="store_true",
+        help="wrap an ACTPolicy in temporal ensemble inference",
+    )
     parser.add_argument(
         "--perturbation",
         default="nominal",
@@ -53,6 +59,10 @@ def main() -> int:
         policy = OnnxPolicy(args.onnx_model, policy_ckpt["config"])
     else:
         policy, policy_vocab, obs_mean, obs_std, _ = load_policy(args.policy_checkpoint)
+    if args.temporal_ensemble:
+        if not isinstance(policy, ACTPolicy):
+            raise ValueError("--temporal-ensemble requires an ACTPolicy checkpoint")
+        policy = TemporalEnsemblePolicy(policy)
     parser_ckpt = torch.load(args.parser_checkpoint, map_location="cpu", weights_only=False)
     parser_vocab = TextVocabulary.from_dict(parser_ckpt["vocab"])
     relation_parser = RelationParser(vocab_size=parser_vocab.size, hidden_dim=parser_ckpt["config"]["hidden_dim"])
@@ -108,6 +118,8 @@ def main() -> int:
                     goal_vector = (policy_goal - obs_mean[:3]) / obs_std[:3]
                     goal_tensor = torch.from_numpy(goal_vector.astype(np.float32)).unsqueeze(0)
                 prev_action = torch.zeros((1, 4), dtype=torch.float32)
+                if hasattr(policy, "reset"):
+                    policy.reset()
 
                 success = False
                 step = 0
@@ -188,6 +200,7 @@ def main() -> int:
                     "trivial_threshold": args.trivial_threshold,
                     "relations": list(args.relations),
                     "no_goal": bool(args.no_goal),
+                    "temporal_ensemble": bool(args.temporal_ensemble),
                     "perturbation": perturbation_spec.to_dict(),
                 },
                 "results": all_results,
