@@ -143,7 +143,7 @@ Demo: [report/demo.gif](report/demo.gif) shows `left`, `front`, and held-out `ba
 
 Interactive demo: `.venv/Scripts/python.exe scripts/demo_interactive.py --task pick_place --render-window` lets you type English instructions and watch the parsed relation, inferred goal vector, and closed-loop MuJoCo rollout in a live window. Add `--save-gif demo.gif` to record a GIF, or `--no-goal` to reproduce the zero-goal ablation interactively. A recorded held-out example is [report/demo_interactive.gif](report/demo_interactive.gif).
 
-Project preview: [report/demo_video.mp4](report/demo_video.mp4) is a short MP4 summary of the pipeline, held-out result, post-training evidence and deployment boundaries. A GIF fallback is [report/demo_slideshow.gif](report/demo_slideshow.gif). Regenerate them with `.venv/Scripts/python.exe scripts/make_demo_slideshow.py --out report/demo_video.mp4 --fps 10 --slide-seconds 12 --max-demo-frames 240`.
+Project preview: [report/demo_video.mp4](report/demo_video.mp4) is a short MP4 summary of the pipeline, held-out result, post-training evidence and deployment boundaries. A GIF fallback is [report/demo_slideshow.gif](report/demo_slideshow.gif). Regenerate them with `.venv/Scripts/python.exe scripts/make_demo_slideshow.py --out report/demo_video.mp4 --fps 10 --slide-seconds 15 --max-demo-frames 240`.
 
 Report: [report/REPORT.md](report/REPORT.md) · [report/REPORT.pdf](report/REPORT.pdf) · [one-page summary](report/ONE_PAGER.pdf) (methods, results, ablations, failure analysis, limitations).
 
