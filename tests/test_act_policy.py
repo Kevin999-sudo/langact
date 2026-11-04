@@ -1,6 +1,9 @@
+import numpy as np
 import torch
 
+from langact.eval.policy_eval import load_policy
 from langact.policies.act_policy import ACTConfig, ACTPolicy, TemporalEnsemblePolicy
+from langact.policies.text_encoder import TextVocabulary
 
 
 def _tiny_act(chunk_size: int = 4) -> ACTPolicy:
@@ -71,3 +74,42 @@ def test_temporal_ensemble_returns_one_action_per_step():
 
     ensemble.reset()
     assert len(ensemble._queue) == 0
+
+
+def test_load_policy_reconstructs_act_checkpoint(tmp_path):
+    policy = _tiny_act(chunk_size=3)
+    vocab = TextVocabulary(tokens=["a", "b", "c", "d", "e", "f", "g", "h"])
+    checkpoint_path = tmp_path / "pick_place_act.pt"
+    torch.save(
+        {
+            "model_state": policy.state_dict(),
+            "vocab": vocab.to_dict(),
+            "obs_mean": np.zeros(25, dtype=np.float32),
+            "obs_std": np.ones(25, dtype=np.float32),
+            "config": {
+                "model_type": "act",
+                "obs_dim": 25,
+                "action_dim": 4,
+                "text_dim": 16,
+                "hidden_dim": 32,
+                "min_std": 0.05,
+                "chunk_size": 3,
+                "goal_dim": 3,
+                "prev_action_dim": 4,
+                "d_model": 32,
+                "nhead": 4,
+                "num_encoder_layers": 1,
+                "num_decoder_layers": 1,
+                "dim_feedforward": 64,
+                "dropout": 0.1,
+            },
+        },
+        checkpoint_path,
+    )
+
+    loaded, loaded_vocab, obs_mean, obs_std, _ = load_policy(checkpoint_path)
+    assert isinstance(loaded, ACTPolicy)
+    assert loaded.chunk_size == 3
+    assert loaded_vocab.size == 8
+    assert obs_mean.shape == (25,)
+    assert obs_std.shape == (25,)

@@ -9,25 +9,49 @@ import numpy as np
 import torch
 
 from langact.envs.fetch_tasks import make_env
+from langact.policies.act_policy import ACTConfig, ACTPolicy
 from langact.policies.language_policy import LanguagePolicy
 from langact.policies.text_encoder import TextVocabulary
 
 
-def load_policy(checkpoint_path: Path) -> tuple[LanguagePolicy, TextVocabulary, np.ndarray, np.ndarray, dict]:
+def load_policy(
+    checkpoint_path: Path,
+) -> tuple[LanguagePolicy | ACTPolicy, TextVocabulary, np.ndarray, np.ndarray, dict]:
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
     config = checkpoint["config"]
     vocab = TextVocabulary.from_dict(checkpoint["vocab"])
-    policy = LanguagePolicy(
-        obs_dim=config["obs_dim"],
-        vocab_size=vocab.size,
-        action_dim=config["action_dim"],
-        text_dim=config["text_dim"],
-        hidden_dim=config["hidden_dim"],
-        min_std=config["min_std"],
-        chunk_size=config.get("chunk_size", 1),
-        goal_dim=config.get("goal_dim", 0),
-        prev_action_dim=config.get("prev_action_dim", 0),
-    )
+    model_type = config.get("model_type", "mlp")
+    if model_type == "act":
+        policy = ACTPolicy(
+            ACTConfig(
+                obs_dim=config["obs_dim"],
+                vocab_size=vocab.size,
+                action_dim=config["action_dim"],
+                text_dim=config["text_dim"],
+                min_std=config["min_std"],
+                chunk_size=config.get("chunk_size", 1),
+                goal_dim=config.get("goal_dim", 0),
+                prev_action_dim=config.get("prev_action_dim", 0),
+                d_model=config.get("d_model", config.get("hidden_dim", 128)),
+                nhead=config.get("nhead", 4),
+                num_encoder_layers=config.get("num_encoder_layers", 2),
+                num_decoder_layers=config.get("num_decoder_layers", 2),
+                dim_feedforward=config.get("dim_feedforward", 256),
+                dropout=config.get("dropout", 0.1),
+            )
+        )
+    else:
+        policy = LanguagePolicy(
+            obs_dim=config["obs_dim"],
+            vocab_size=vocab.size,
+            action_dim=config["action_dim"],
+            text_dim=config["text_dim"],
+            hidden_dim=config["hidden_dim"],
+            min_std=config["min_std"],
+            chunk_size=config.get("chunk_size", 1),
+            goal_dim=config.get("goal_dim", 0),
+            prev_action_dim=config.get("prev_action_dim", 0),
+        )
     policy.load_state_dict(checkpoint["model_state"])
     policy.eval()
     return (
@@ -43,7 +67,7 @@ def load_policy(checkpoint_path: Path) -> tuple[LanguagePolicy, TextVocabulary, 
 def evaluate_entries(
     task: str,
     entries: list[dict],
-    policy: LanguagePolicy,
+    policy: LanguagePolicy | ACTPolicy,
     vocab: TextVocabulary,
     obs_mean: np.ndarray,
     obs_std: np.ndarray,
