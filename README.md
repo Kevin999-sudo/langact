@@ -12,12 +12,13 @@ Three tasks (`FetchReach`, `FetchPush`, `FetchPickAndPlace`), eight discrete spa
 - **Unseen spatial composition works.** `back-right` is never trained as a pair although both of its component words appear in training. In the 3-seed PickAndPlace grid, BC reaches 290/300 = 96.7% on the held-out relation and BC + DAgger + RFT reaches 296/300 = 98.7%, with 100% parser accuracy in both cases.
 - **Post-training is not a free win, and the negative results stay in the repo.** DAgger alone is mixed: paired deltas vs BC are +0.0 / −4.8 / +4.2 pp across seeds 0/1/2, and its moderate-perturbation deltas are all negative. The replicated positive result is the **DAgger→RFT ordering**: nominal paired deltas are +4.5 / +9.6 / +4.1 pp, all intervals excluding zero; moderate deltas are +28.5 / +38.1 / +8.2 pp, also excluding zero. RFT alone does **not** replicate as a robustness mechanism: +11.0 / +7.2 / −3.2 pp.
 - **Deployment figures are measurements, not adjectives.** ONNX Runtime CPU p50 is 0.022-0.034 ms; dynamic INT8 is ~3.5× smaller but measurably worse on one Reach direction (−5.0 pp [−7.9, −2.5]); OpenVINO on iGPU and NPU is **slower** than CPU at this model size.
+- **ACT-style action chunking is implemented and measured, but it does not beat BC here.** The chunk-length curve is clear: `chunk=1 + history=4` reaches 79.6% on the full 800-episode seed-0 protocol, while `chunk=2/4/8/16` drops to 60/22.5/10/0% in the 10-per-relation pilot. Paired against BC, the best ACT-style configuration is **−13.0 pp [−16.4, −9.6]**.
 
 ## What this is not
 
 No real robot and no sim-to-real claim. State observations only — no pixels, so no image-based ACT or Diffusion Policy. No VLA and no language model trained from scratch: the language side is a bag-of-words compositional parser over eight spatial relations, not an open-vocabulary system. One held-out relation rather than a broad language benchmark. Deployment numbers are laptop inference, not edge hardware, and there is no ROS2 integration yet.
 
-**Roadmap.** The 3-seed post-training grid is complete and the single-seed claims have been either promoted or retired. Next: ACT-style action chunking, learned goal regression to replace the relation→goal lookup, and optional ROS2 + ONNX closed loop in WSL2 for robotics-software roles. Pixel-based policies and cloud VLA work stay outside the local core.
+**Roadmap.** The 3-seed post-training grid and ACT-style action-chunking ablation are complete. The current honest conclusion is that DAgger→RFT is the replicated positive result, while ACT-style is implemented and measured but does not beat BC in this state-only small-data setting. Next: learned goal regression to replace the relation→goal lookup, optional ROS2 + ONNX closed loop in WSL2 for robotics-software roles, and final interview packaging. Pixel-based policies and cloud VLA work stay outside the local core.
 
 ## Goal-mask invariant
 
@@ -214,6 +215,9 @@ Reproduce:
 .venv/Scripts/python.exe scripts/train_language_policy.py --task push --epochs 200 --chunk-size 1 --hidden-dim 512 --eval-test
 .venv/Scripts/python.exe scripts/train_language_policy.py --task pick_place --epochs 100 --chunk-size 1 --eval-test
 .venv/Scripts/python.exe scripts/train_shared_relation_parser.py --epochs 300 --hidden-dim 128
+.venv/Scripts/python.exe scripts/train_act.py --task pick_place --epochs 100 --chunk-size 1 --history-length 4 --d-model 128 --nhead 4 --num-encoder-layers 2 --num-decoder-layers 2 --dim-feedforward 256 --lr 0.0003 --loss nll --out checkpoints/experimental/act_chunk1_hist4_nll --seed 0
+cp checkpoints/experimental/act_chunk1_hist4_nll/pick_place_act.pt checkpoints/pick_place_act_chunk1_hist4.pt
+.venv/Scripts/python.exe scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_act_chunk1_hist4.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 100 --out results/act_chunk1_hist4_nll
 .venv/Scripts/python.exe scripts/evaluate_fresh.py --task reach --policy-checkpoint checkpoints/reach_bc.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 30 --out results/reach
 .venv/Scripts/python.exe scripts/evaluate_fresh.py --task push --policy-checkpoint checkpoints/push_bc.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 30 --out results/push_bc
 .venv/Scripts/python.exe scripts/train_dagger.py --task push --expert reactive --checkpoint checkpoints/push_bc.pt --epochs 50 --rollouts-per-relation 5 --max-steps 120 --eval-test
@@ -238,10 +242,10 @@ The 3-seed post-training grid is complete. The v1.1 conclusion is now:
 
 What remains:
 
-1. **ACT-style action chunking** — Transformer encoder-decoder, chunk prediction with temporal ensemble, chunk-length ablation against the same BC baseline, and ONNX latency for the larger model.
+1. **Learned goal grounding** — replace the relation→goal lookup with instruction→3D-goal regression and add genuinely unseen paraphrases.
 2. **Robustness diagnostics** — re-run the perturbation decomposition at full sample size and treat actuation delay as its own axis if it remains dominant.
-3. **Learned goal grounding** — replace the relation→goal lookup with instruction→3D-goal regression and add genuinely unseen paraphrases.
-4. **ROS2 + ONNX closed loop** in WSL2, reported as simulation integration only if the environment setup does not block for more than two days.
+3. **ROS2 + ONNX closed loop** in WSL2, reported as simulation integration only if the environment setup does not block for more than two days.
+4. **Final interview packaging** — GitHub mirror, MP4 refresh, resume bullets and interview Q&A.
 
 ONNX FP32/INT8 and OpenVINO CPU/iGPU/NPU benchmarks are done. For tiny MLPs, ONNX Runtime CPU wins; INT8 is a size win but not uniformly faster, and on Reach it measurably costs 5 points (paired −5.0 pp [−7.9, −2.5]).
 

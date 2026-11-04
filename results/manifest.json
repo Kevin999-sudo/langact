@@ -1030,6 +1030,82 @@
     },
     {
       "cited_by": [
+        "report/REPORT.md"
+      ],
+      "claim": "ACT-style chunk1 history4 NLL, fresh-seed PickAndPlace success",
+      "command": "scripts/train_act.py --task pick_place --epochs 100 --chunk-size 1 --history-length 4 --d-model 128 --nhead 4 --num-encoder-layers 2 --num-decoder-layers 2 --dim-feedforward 256 --lr 0.0003 --loss nll --out checkpoints/experimental/act_chunk1_hist4_nll --seed 0; cp checkpoints/experimental/act_chunk1_hist4_nll/pick_place_act.pt checkpoints/pick_place_act_chunk1_hist4.pt; scripts/evaluate_fresh.py --task pick_place --policy-checkpoint checkpoints/pick_place_act_chunk1_hist4.pt --parser-checkpoint checkpoints/shared_relation_parser.pt --episodes-per-relation 100 --out results/act_chunk1_hist4_nll",
+      "file": "results/act_chunk1_hist4_nll/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.88,
+          0.98
+        ],
+        "held_out_success_rate": 0.93,
+        "held_out_successes": 93,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.7675,
+          0.8237
+        ],
+        "success_rate": 0.7963,
+        "successes": 637,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.1638,
+          -0.0963
+        ],
+        "delta_success_rate": -0.13,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s0_bc/pick_place_fresh_eval.json",
+        "reference_only_wins": 153,
+        "target_only_wins": 49
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\experimental\\act_chunk1_hist4_nll\\pick_place_act.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "temporal_ensemble": false,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [
         "README.md",
         "report/REPORT.md",
         "report/ONE_PAGER.md"
@@ -3869,7 +3945,7 @@
     "python": "3.12.10",
     "torch": "2.14.1+cpu"
   },
-  "generated_at": "2026-11-04T05:14:44.122285+00:00",
-  "git_commit": "83ff244cebbc3240a0191f28bf1458145742172f",
+  "generated_at": "2026-11-04T07:07:41.442036+00:00",
+  "git_commit": "002d5e56b2f15bf775cce048e1dfc3044377179c",
   "held_out_relation": "back-right"
 }

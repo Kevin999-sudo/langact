@@ -196,6 +196,21 @@ EVIDENCE: dict[str, dict] = {
         "cited_by": ["README.md"],
         "compare_to": "results/pick_place/pick_place_fresh_eval.json",
     },
+    "results/act_chunk1_hist4_nll/pick_place_fresh_eval.json": {
+        "claim": "ACT-style chunk1 history4 NLL, fresh-seed PickAndPlace success",
+        "command": (
+            "scripts/train_act.py --task pick_place --epochs 100 --chunk-size 1 --history-length 4 "
+            "--d-model 128 --nhead 4 --num-encoder-layers 2 --num-decoder-layers 2 "
+            "--dim-feedforward 256 --lr 0.0003 --loss nll --out checkpoints/experimental/act_chunk1_hist4_nll --seed 0; "
+            "cp checkpoints/experimental/act_chunk1_hist4_nll/pick_place_act.pt checkpoints/pick_place_act_chunk1_hist4.pt; "
+            "scripts/evaluate_fresh.py --task pick_place "
+            "--policy-checkpoint checkpoints/pick_place_act_chunk1_hist4.pt "
+            "--parser-checkpoint checkpoints/shared_relation_parser.pt "
+            "--episodes-per-relation 100 --out results/act_chunk1_hist4_nll"
+        ),
+        "cited_by": ["report/REPORT.md"],
+        "compare_to": "results/g_s0_bc/pick_place_fresh_eval.json",
+    },
     "results/deploy/benchmark.json": {
         "claim": "ONNX Runtime CPU FP32 latency and numerical parity",
         "command": "scripts/export_onnx.py --runs 500",

@@ -226,6 +226,29 @@ Because the first DAgger configuration was harmful, the fine-tuning strength was
 
 The pattern is monotone in optimizer exposure and the cliff is between 10 and 20 epochs: the earlier −49 pp seed-0 result was a protocol artefact of over-aggressive fine-tuning, not evidence that expert corrections are useless. No configuration beat the BC reference by more than noise on the training-relation validation set (92.1% vs 90.0% on 140 episodes), so the retuned grid carries 5 epochs × 3e-5 — the least-exposed point that still uses the corrections, kept away from the cliff. The full sweep is published under `results/tuning/`.
 
+### 4.7 ACT-style action chunking
+
+We implemented an ACT-style branch: Transformer encoder-decoder, future action chunks, observation history, and temporal ensemble inference. The goal was not to claim full ACT reproduction, but to test whether action chunking helps this state-only, small-data Fetch setting.
+
+Seed 0, PickAndPlace, `history_length=4`, Gaussian NLL loss, 10 episodes per relation:
+
+| Chunk length | First-action | Temporal ensemble |
+|---:|---:|---:|
+| 1 | 78.75% | n/a |
+| 2 | 60.0% | 52.5% |
+| 4 | 22.5% | 23.75% |
+| 8 | 10.0% | 6.25% |
+| 16 | 0% | 0% |
+
+The best configuration, `chunk_size=1 + history=4`, was then evaluated at full grid size: 800 fresh-seed episodes, same seeds as the BC seed-0 grid.
+
+| Policy | Success | Paired Δ vs BC | Discordant episodes |
+|---|---:|---:|---:|
+| BC seed 0 | 741/800 = 92.6% | base | — |
+| ACT-style chunk1 + history4 | 637/800 = 79.6% | **−13.0 pp [−16.4, −9.6]** | ACT wins 49, BC wins 153 |
+
+Conclusion: ACT-style is implemented and measured, but it does **not** beat BC in this setting. The interpretable result is the chunk-length curve: long chunks hurt closed-loop execution strongly, while history plus very short chunks recovers most of the performance. This is reported as a negative/ablation result, not as an ACT success claim.
+
 ## 5. Limitations
 
 - **Simulation only.** No real robot, no sim-to-real claim.
