@@ -21,6 +21,7 @@ rosbags/
 report/*.mp4
 !report/demo_video.mp4
 report/*.png
+!report/architecture.png
 report/*.html
 report/test_*
 report/demo_frames/

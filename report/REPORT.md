@@ -1,10 +1,10 @@
 # LangAct Local: Language-Conditioned Manipulation with a Masked Goal and Compositional Relation Parsing
 
-**Project report — 2026-10-22**
+**Project report — 2026-11-04**
 
 ## Abstract
 
-We study whether a lightweight, locally trainable policy can follow spatial language in simulated manipulation without receiving the goal coordinates. The policy sees robot/object state and an instruction such as “put the block on the back-right target”, but never sees `desired_goal`. A shared compositional parser maps the instruction to a depth term and a horizontal term, and a goal-conditioned behavior-cloning policy uses the resulting goal vector plus the previous action to act. On three MuJoCo Fetch tasks, fresh-seed success is 100% (Reach), 88.8% (Push with DAgger), and 92.0% (PickAndPlace); on the held-out combination `back-right`, PickAndPlace reaches 98% and Push improves from 60.0% (BC) to 76.7% (BC + DAgger). Zeroing the language-derived goal vector drops PickAndPlace `back-right` from 98% to 14% while the parser still reads the instruction. This is a controlled local-first study, not a claim of a new foundation model.
+We study whether a lightweight, locally trainable policy can follow spatial language in simulated manipulation without receiving the goal coordinates. The policy sees robot/object state and an instruction such as “put the block on the back-right target”, but never sees `desired_goal`. A shared compositional parser maps the instruction to a depth term and a horizontal term, and a goal-conditioned behavior-cloning policy uses the resulting goal vector plus the previous action to act. On three MuJoCo Fetch tasks, the original seed-0 baselines are 100% (Reach), 88.8% (Push with DAgger), and 92.0% (PickAndPlace). The 3-seed PickAndPlace post-training grid gives BC 91.4% nominal and 42.7% moderate, while DAgger→RFT reaches 97.5% nominal and 67.6% moderate; the DAgger→RFT paired gains vs BC are positive on all seeds and all intervals exclude zero. Zeroing the language-derived goal vector drops PickAndPlace `back-right` from 98% to 14% while the parser still reads the instruction. This is a controlled local-first study, not a claim of a new foundation model.
 
 ## 1. Introduction
 
@@ -20,6 +20,8 @@ This project isolates the problem on a small, reproducible benchmark:
 - The policy observation masks `desired_goal` and `achieved_goal`; the goal enters only through the instruction.
 - A compositional parser predicts depth and horizontal components separately.
 - The policy receives the parser-derived goal vector and the previous action.
+
+![LangAct architecture](architecture.png)
 
 The resulting system is intentionally modest: small MLPs, scripted demonstrations, no real robot, no VLA. The contribution is the **experimental control**: the goal is removed from the observation, the instruction-to-goal mapping is explicit, and the no-goal ablation tests whether the language-derived goal is doing the work.
 
@@ -236,6 +238,17 @@ The pattern is monotone in optimizer exposure and the cliff is between 10 and 20
 - **Robustness is measured, not trained.** All policies see nominal dynamics during training; the perturbation matrix is evaluation-only and the decomposition that identified actuation delay as the dominant stressor used 13 episodes per cell.
 - **No VLA.** Stage 2 (image ACT/DP, SmolVLA teacher, distillation) is future work and requires a cloud GPU.
 - **No edge/ROS2 deployment.** ONNX Runtime CPU, dynamic INT8, and OpenVINO CPU/iGPU/NPU are measured on a laptop; a dedicated edge board and ROS2 are not.
+
+## 5.1 Interview hooks
+
+This project is designed to support concrete follow-up questions rather than broad keywords:
+
+- **Why mask the goal?** Because otherwise the policy can read coordinates and ignore language. The no-goal ablation gives a direct answer.
+- **Why a discrete relation grid?** It makes the composition test interpretable: `back-right` is unseen as a pair while `back` and `right` are seen separately.
+- **Why paired intervals instead of marginal CIs?** Same evaluation seeds make method comparisons more powerful and expose effects that marginal intervals hide.
+- **Why publish negative results?** DAgger alone, Push DAgger, INT8 Reach and OpenVINO/NPU all give measurable negative or mixed results. They are part of the project, not hidden.
+- **Why not call this a VLA?** The language side is a bag-of-words compositional parser over eight spatial relations, with state observations only.
+- **What did ACT-style teach?** It gives a concrete architecture comparison: action chunking and temporal ensemble are implemented and measured, but current state-only small-data results do not justify claiming ACT superiority.
 
 ## 6. Next Steps
 
