@@ -19,6 +19,7 @@ checkpoints/openvino/
 results_*/
 rosbags/
 report/*.mp4
+!report/demo_video.mp4
 report/*.png
 report/*.html
 report/test_*

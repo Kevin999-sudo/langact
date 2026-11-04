@@ -13,3 +13,4 @@ markdown==3.11
 pymupdf==1.28.2
 pillow==12.3.0
 imageio==2.38.1
+imageio-ffmpeg==0.8.1

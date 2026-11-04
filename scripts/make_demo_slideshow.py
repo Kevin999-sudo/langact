@@ -123,7 +123,11 @@ def main() -> int:
         frames.extend([item] * slide_frames)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    imageio.mimsave(args.out, [frame.convert("RGB") for frame in frames], duration=1.0 / args.fps, loop=0)
+    rgb_frames = [frame.convert("RGB") for frame in frames]
+    if args.out.suffix.lower() == ".mp4":
+        imageio.mimsave(args.out, rgb_frames, fps=args.fps)
+    else:
+        imageio.mimsave(args.out, rgb_frames, duration=1.0 / args.fps, loop=0)
     print(f"wrote {args.out} ({len(frames)} frames)")
     return 0
 
