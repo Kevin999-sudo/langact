@@ -1,0 +1,37 @@
+{
+  "train": {
+    "depth_accuracy": 1.0,
+    "horizontal_accuracy": 1.0
+  },
+  "test": {
+    "depth_accuracy": 1.0,
+    "horizontal_accuracy": 1.0
+  },
+  "test_composed_predictions": [
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right",
+    "back-right"
+  ]
+}

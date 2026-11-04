@@ -1,0 +1,110 @@
+{
+  "checkpoint": "checkpoints\\seed1\\pick_place_rft4.pt",
+  "base_checkpoint": "checkpoints\\seed1\\pick_place_bc.pt",
+  "mix_demos": true,
+  "epochs_per_round": 20,
+  "lr": 0.0001,
+  "seed": 1,
+  "rounds": [
+    {
+      "method": "rft",
+      "round": 0,
+      "config": {
+        "rounds": 4,
+        "samples_per_instruction": 12,
+        "sample_temperature": 1.0,
+        "max_steps": 150,
+        "trivial_threshold": 0.08,
+        "max_attempts_per_sample": 4,
+        "seed": 1
+      },
+      "instructions": 175,
+      "episodes": 2100,
+      "successes": 1504,
+      "success_rate": 0.7161904761904762,
+      "trivial_starts_skipped": 231,
+      "kept_transitions": 60037,
+      "transitions_per_success": 39.91821808510638,
+      "paired_noise_spread_m": 0.18853058870194392,
+      "collapsed_pairs": 0,
+      "pairs_measured": 1050,
+      "entry_terminal_spread_m": 0.1035118488275579,
+      "policy_std_mean": 0.12252692666485826
+    },
+    {
+      "method": "rft",
+      "round": 1,
+      "config": {
+        "rounds": 4,
+        "samples_per_instruction": 12,
+        "sample_temperature": 1.0,
+        "max_steps": 150,
+        "trivial_threshold": 0.08,
+        "max_attempts_per_sample": 4,
+        "seed": 1
+      },
+      "instructions": 175,
+      "episodes": 2100,
+      "successes": 1578,
+      "success_rate": 0.7514285714285714,
+      "trivial_starts_skipped": 234,
+      "kept_transitions": 61025,
+      "transitions_per_success": 38.6723700887199,
+      "paired_noise_spread_m": 0.16956704708037987,
+      "collapsed_pairs": 0,
+      "pairs_measured": 1050,
+      "entry_terminal_spread_m": 0.08909298251782145,
+      "policy_std_mean": 0.11070073748223662
+    },
+    {
+      "method": "rft",
+      "round": 2,
+      "config": {
+        "rounds": 4,
+        "samples_per_instruction": 12,
+        "sample_temperature": 1.0,
+        "max_steps": 150,
+        "trivial_threshold": 0.08,
+        "max_attempts_per_sample": 4,
+        "seed": 1
+      },
+      "instructions": 175,
+      "episodes": 2100,
+      "successes": 1616,
+      "success_rate": 0.7695238095238095,
+      "trivial_starts_skipped": 213,
+      "kept_transitions": 61925,
+      "transitions_per_success": 38.319925742574256,
+      "paired_noise_spread_m": 0.1580391096474514,
+      "collapsed_pairs": 0,
+      "pairs_measured": 1050,
+      "entry_terminal_spread_m": 0.08524396469550473,
+      "policy_std_mean": 0.10137143333933872
+    },
+    {
+      "method": "rft",
+      "round": 3,
+      "config": {
+        "rounds": 4,
+        "samples_per_instruction": 12,
+        "sample_temperature": 1.0,
+        "max_steps": 150,
+        "trivial_threshold": 0.08,
+        "max_attempts_per_sample": 4,
+        "seed": 1
+      },
+      "instructions": 175,
+      "episodes": 2100,
+      "successes": 1619,
+      "success_rate": 0.770952380952381,
+      "trivial_starts_skipped": 232,
+      "kept_transitions": 61072,
+      "transitions_per_success": 37.72205064854849,
+      "paired_noise_spread_m": 0.16285369862092747,
+      "collapsed_pairs": 0,
+      "pairs_measured": 1050,
+      "entry_terminal_spread_m": 0.08781487055655036,
+      "policy_std_mean": 0.10800367054123591
+    }
+  ]
+}

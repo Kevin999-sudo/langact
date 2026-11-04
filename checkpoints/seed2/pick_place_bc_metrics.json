@@ -1,0 +1,4 @@
+{
+  "checkpoint": "checkpoints\\seed2\\pick_place_bc.pt",
+  "best_val_loss": -1.620676080385844
+}

@@ -1,0 +1,187 @@
+{
+  "checkpoint": "checkpoints\\pick_place_bc.pt",
+  "best_val_loss": -1.5822585423787434,
+  "test_summary": {
+    "episodes": 25,
+    "successes": 25,
+    "success_rate": 1.0,
+    "mean_steps": 28.08
+  },
+  "test_results": [
+    {
+      "seed": 70000,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "success": true,
+      "steps": 30
+    },
+    {
+      "seed": 70001,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "success": true,
+      "steps": 31
+    },
+    {
+      "seed": 70002,
+      "instruction": "put the block on the back-right target",
+      "relation": "back-right",
+      "success": true,
+      "steps": 36
+    },
+    {
+      "seed": 70003,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "success": true,
+      "steps": 38
+    },
+    {
+      "seed": 70004,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "success": true,
+      "steps": 29
+    },
+    {
+      "seed": 70005,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 70006,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "success": true,
+      "steps": 29
+    },
+    {
+      "seed": 70007,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "success": true,
+      "steps": 33
+    },
+    {
+      "seed": 70008,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "success": true,
+      "steps": 32
+    },
+    {
+      "seed": 70009,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "success": true,
+      "steps": 33
+    },
+    {
+      "seed": 70010,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "success": true,
+      "steps": 29
+    },
+    {
+      "seed": 70011,
+      "instruction": "put the block on the back-right target",
+      "relation": "back-right",
+      "success": true,
+      "steps": 29
+    },
+    {
+      "seed": 70012,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "success": true,
+      "steps": 33
+    },
+    {
+      "seed": 70013,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "success": true,
+      "steps": 32
+    },
+    {
+      "seed": 70014,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 70015,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 70016,
+      "instruction": "put the block on the back-right target",
+      "relation": "back-right",
+      "success": true,
+      "steps": 35
+    },
+    {
+      "seed": 70017,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "success": true,
+      "steps": 49
+    },
+    {
+      "seed": 70018,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "success": true,
+      "steps": 28
+    },
+    {
+      "seed": 70019,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "success": true,
+      "steps": 30
+    },
+    {
+      "seed": 70020,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 70021,
+      "instruction": "pick up the block and place it at the back-right target",
+      "relation": "back-right",
+      "success": true,
+      "steps": 28
+    },
+    {
+      "seed": 70022,
+      "instruction": "carry the block to the back-right goal",
+      "relation": "back-right",
+      "success": true,
+      "steps": 31
+    },
+    {
+      "seed": 70023,
+      "instruction": "put the block on the back-right target",
+      "relation": "back-right",
+      "success": true,
+      "steps": 42
+    },
+    {
+      "seed": 70024,
+      "instruction": "put the block on the back-right target",
+      "relation": "back-right",
+      "success": true,
+      "steps": 41
+    }
+  ]
+}

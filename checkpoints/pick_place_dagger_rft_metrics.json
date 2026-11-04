@@ -1,0 +1,60 @@
+{
+  "checkpoint": "checkpoints\\pick_place_dagger_rft.pt",
+  "base_checkpoint": "checkpoints\\pick_place_dagger.pt",
+  "mix_demos": true,
+  "epochs_per_round": 20,
+  "lr": 0.0001,
+  "seed": 0,
+  "rounds": [
+    {
+      "method": "rft",
+      "round": 0,
+      "config": {
+        "rounds": 2,
+        "samples_per_instruction": 12,
+        "sample_temperature": 1.0,
+        "max_steps": 150,
+        "trivial_threshold": 0.08,
+        "max_attempts_per_sample": 4,
+        "seed": 0
+      },
+      "instructions": 175,
+      "episodes": 2100,
+      "successes": 548,
+      "success_rate": 0.26095238095238094,
+      "trivial_starts_skipped": 239,
+      "kept_transitions": 27707,
+      "transitions_per_success": 50.56021897810219,
+      "paired_noise_spread_m": 0.3495166412191022,
+      "collapsed_pairs": 0,
+      "pairs_measured": 1050,
+      "entry_terminal_spread_m": 0.15221039516585214,
+      "policy_std_mean": 0.30718707769936204
+    },
+    {
+      "method": "rft",
+      "round": 1,
+      "config": {
+        "rounds": 2,
+        "samples_per_instruction": 12,
+        "sample_temperature": 1.0,
+        "max_steps": 150,
+        "trivial_threshold": 0.08,
+        "max_attempts_per_sample": 4,
+        "seed": 0
+      },
+      "instructions": 175,
+      "episodes": 2100,
+      "successes": 1116,
+      "success_rate": 0.5314285714285715,
+      "trivial_starts_skipped": 233,
+      "kept_transitions": 53444,
+      "transitions_per_success": 47.888888888888886,
+      "paired_noise_spread_m": 0.20459535122405562,
+      "collapsed_pairs": 0,
+      "pairs_measured": 1050,
+      "entry_terminal_spread_m": 0.09426803025816168,
+      "policy_std_mean": 0.21870954005494134
+    }
+  ]
+}

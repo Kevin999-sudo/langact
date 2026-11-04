@@ -1,0 +1,312 @@
+{
+  "checkpoint": "checkpoints\\reach_bc.pt",
+  "best_val_loss": -2.0523643493652344,
+  "test_summary": {
+    "episodes": 25,
+    "successes": 25,
+    "success_rate": 1.0,
+    "mean_steps": 7.2
+  },
+  "test_results": [
+    {
+      "seed": 70000,
+      "instruction": "move the gripper to the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70001,
+      "instruction": "go to the target on the back-right side",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70002,
+      "instruction": "reach the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 24
+    },
+    {
+      "seed": 70003,
+      "instruction": "move the gripper to the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70004,
+      "instruction": "move the gripper to the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70005,
+      "instruction": "go to the target on the back-right side",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70006,
+      "instruction": "go to the target on the back-right side",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70007,
+      "instruction": "move the gripper to the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70008,
+      "instruction": "go to the target on the back-right side",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70009,
+      "instruction": "go to the target on the back-right side",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70010,
+      "instruction": "go to the target on the back-right side",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70011,
+      "instruction": "reach the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 24
+    },
+    {
+      "seed": 70012,
+      "instruction": "move the gripper to the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70013,
+      "instruction": "move the gripper to the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70014,
+      "instruction": "go to the target on the back-right side",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70015,
+      "instruction": "go to the target on the back-right side",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70016,
+      "instruction": "reach the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 24
+    },
+    {
+      "seed": 70017,
+      "instruction": "go to the target on the back-right side",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70018,
+      "instruction": "move the gripper to the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70019,
+      "instruction": "move the gripper to the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70020,
+      "instruction": "move the gripper to the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70021,
+      "instruction": "move the gripper to the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70022,
+      "instruction": "go to the target on the back-right side",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 3
+    },
+    {
+      "seed": 70023,
+      "instruction": "reach the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 24
+    },
+    {
+      "seed": 70024,
+      "instruction": "reach the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.4418132305145264,
+        0.6491009593009949,
+        0.5347217917442322
+      ],
+      "success": true,
+      "steps": 24
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "checkpoint": "checkpoints\\seed1\\pick_place_dagger.pt",
+  "dagger_stats": {
+    "expert": "reactive",
+    "task": "pick_place",
+    "rollouts": 35,
+    "student_successes": 28,
+    "student_success_rate": 0.8,
+    "corrections": 1828,
+    "mean_goal_distance_m": 0.284911028556811
+  }
+}

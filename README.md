@@ -7,15 +7,15 @@ State-only language-conditioned manipulation on MuJoCo Fetch, trained and measur
 Three tasks (`FetchReach`, `FetchPush`, `FetchPickAndPlace`), eight discrete spatial relations, 200-400 scripted demonstrations per task, 90k-320k-parameter Gaussian policies, CPU-only training. Method comparisons are **paired** — same evaluation seeds, bootstrap 95% intervals over shared episodes — because comparing marginal intervals would hide effects this study can actually resolve. `report/REPORT.md` carries the full treatment.
 
 - **The instruction is the only source of the goal, and the policy really uses it.** `desired_goal`/`achieved_goal` are masked out of the observation and the goal reaches the policy only through a compositional parser. Zeroing that language-derived goal on the *held-out* relation collapses PickAndPlace from 98.0% (49/50) to 14.0% (7/50) while the parser stays correct on all 50 episodes — disjoint intervals.
-- **Unseen spatial composition works.** `back-right` is never trained as a pair although both of its component words appear in training: 98.0% success on PickAndPlace and 100% parser accuracy across the 75 held-out episodes over the three tasks.
-- **Post-training is not a free win, and the negative results stay in the repo.** RFT does not move nominal accuracy (−1.0 pp, interval covers zero) yet adds **+10.0 pp [+4.0, +16.3] under perturbation**. DAgger has **no detectable effect on Push** (+1.3 pp [−3.3, +5.8]) and, before its fine-tuning strength was retuned using training-relation validation only, cost PickAndPlace 49 points; the complete recipe sweep that established this is published rather than summarised.
+- **Unseen spatial composition works.** `back-right` is never trained as a pair although both of its component words appear in training. In the 3-seed PickAndPlace grid, BC reaches 290/300 = 96.7% on the held-out relation and BC + DAgger + RFT reaches 296/300 = 98.7%, with 100% parser accuracy in both cases.
+- **Post-training is not a free win, and the negative results stay in the repo.** DAgger alone is mixed: paired deltas vs BC are +0.0 / −4.8 / +4.2 pp across seeds 0/1/2, and its moderate-perturbation deltas are all negative. The replicated positive result is the **DAgger→RFT ordering**: nominal paired deltas are +4.5 / +9.6 / +4.1 pp, all intervals excluding zero; moderate deltas are +28.5 / +38.1 / +8.2 pp, also excluding zero. RFT alone does **not** replicate as a robustness mechanism: +11.0 / +7.2 / −3.2 pp.
 - **Deployment figures are measurements, not adjectives.** ONNX Runtime CPU p50 is 0.022-0.034 ms; dynamic INT8 is ~3.5× smaller but measurably worse on one Reach direction (−5.0 pp [−7.9, −2.5]); OpenVINO on iGPU and NPU is **slower** than CPU at this model size.
 
 ## What this is not
 
 No real robot and no sim-to-real claim. State observations only — no pixels, so no image-based ACT or Diffusion Policy. No VLA and no language model trained from scratch: the language side is a bag-of-words compositional parser over eight spatial relations, not an open-vocabulary system. One held-out relation rather than a broad language benchmark. Deployment numbers are laptop inference, not edge hardware, and there is no ROS2 integration yet.
 
-**Roadmap.** A 3-seed replication of the post-training grid is running now and will either promote or retire the single-seed claims above. After that: ACT-style action chunking, learned goal regression to replace the relation→goal lookup, a diffusion-style policy, a Chinese-instruction ablation, and a ROS2 + ONNX closed loop in WSL2. Pixel-based policies and cloud VLA work stay outside the local core.
+**Roadmap.** The 3-seed post-training grid is complete and the single-seed claims have been either promoted or retired. Next: ACT-style action chunking, learned goal regression to replace the relation→goal lookup, and optional ROS2 + ONNX closed loop in WSL2 for robotics-software roles. Pixel-based policies and cloud VLA work stay outside the local core.
 
 ## Goal-mask invariant
 
@@ -71,9 +71,9 @@ tests/                   unit tests
 
 Each run persists its resolved settings inside the checkpoint (`config`, `run_config`, `posttrain`) and `evaluate_fresh.py` writes its full invocation into every result file under `protocol`. `scripts/dump_configs.py` turns those records into `configs/*.yaml`, and `results/manifest.json` indexes every published number with its bootstrap and paired intervals — `dump_configs.py --check` fails if the config files drift from the checkpoints. Older checkpoints that predate `run_config` say so explicitly and carry the documented command instead of invented values.
 
-## Status (updated 2026-11-03)
+## Status (updated 2026-11-04)
 
-The first end-to-end local pipeline is working across all three Fetch v4 tasks:
+The first end-to-end local pipeline is working across all three Fetch v4 tasks, and the PickAndPlace post-training grid is now complete across 3 training seeds.
 
 - Reach/PickAndPlace: 200 scripted demonstrations per task (25 per relation); Push: 400 (50 per relation after refinement).
 - Discrete global goal grid; the policy is trained with a language-derived goal vector and the previous action.
@@ -82,14 +82,14 @@ The first end-to-end local pipeline is working across all three Fetch v4 tasks:
 - Held-out relation: `back-right` (both component words are seen, the combination is not).
 - Every number below is recomputable from the committed JSON in [results/](results), indexed by [results/manifest.json](results/manifest.json) (`scripts/build_manifest.py` regenerates it, including the bootstrap intervals).
 
-Fresh-seed evaluation (new seeds, trivial starts skipped). Intervals are episode-level bootstrap 95% CI (20,000 resamples, seed 0):
+Fresh-seed evaluation (new seeds, trivial starts skipped). These are the original seed-0 three-task baselines; the PickAndPlace post-training section below is the 3-seed grid. Intervals are episode-level bootstrap 95% CI (20,000 resamples, seed 0):
 
 | Task | Episodes | Success | 95% CI | Parser |
 |---|---:|---:|---:|---:|
 | FetchReach | 240 | **240/240 = 100%** | [1.000, 1.000] | 100% |
 | FetchPush (BC) | 240 | **210/240 = 87.5%** | [0.833, 0.917] | 100% |
 | FetchPush (BC + DAgger) | 240 | **213/240 = 88.8%** | [0.846, 0.925] | 100% |
-| FetchPickAndPlace | 400 | **368/400 = 92.0%** | [0.893, 0.945] | 100% |
+| FetchPickAndPlace (seed 0 BC) | 400 | **368/400 = 92.0%** | [0.893, 0.945] | 100% |
 
 Held-out `back-right` only (30 episodes for Push, 50 for PickAndPlace):
 
@@ -97,37 +97,47 @@ Held-out `back-right` only (30 episodes for Push, 50 for PickAndPlace):
 |---|---:|---:|---:|
 | Push BC | 30 | 18/30 = 60.0% | [0.433, 0.767] |
 | Push BC + DAgger | 30 | 23/30 = 76.7% | [0.600, 0.900] |
-| PickAndPlace BC | 50 | 49/50 = 98.0% | [0.940, 1.000] |
+| PickAndPlace BC (seed 0) | 50 | 49/50 = 98.0% | [0.940, 1.000] |
 | PickAndPlace, language goal zeroed | 50 | 7/50 = 14.0% | [0.060, 0.240] |
 
 **The Push DAgger row is not an improvement claim**; the paired test that establishes this is in the post-training section below.
 
 The no-goal ablation is the key control and it *is* decisive: removing the language-derived goal collapses PickAndPlace success from 98% to 14% (disjoint intervals), while the instruction is still parsed correctly on all 50 episodes. The policy is using the instruction-derived goal rather than memorizing a trajectory.
 
-### Post-training and robustness (seed 0, in progress)
+### Post-training and robustness (3 seeds)
 
-Same protocol and same evaluation seeds per cell, so differences are reported as **paired** comparisons (each policy is scored on identical initial states, which is more powerful than comparing marginal intervals). 400 episodes per cell (50 per relation); `results/manifest.json` stores every delta and interval.
+Same protocol and same evaluation seeds per cell, so differences are reported as **paired** comparisons. Each PickAndPlace cell is 800 episodes (100 per relation); `results/manifest.json` stores every delta, bootstrap interval and discordant-pair count. The generated table is also stored in [report/grid_table.md](report/grid_table.md).
 
-| PickAndPlace policy | Nominal success | Paired Δ vs BC | Moderate success | Paired Δ vs BC (moderate) |
-|---|---:|---:|---:|---:|
-| BC | 92.0% | — | 54.0% | — |
-| BC + RFT | 91.0% | −1.0 pp [−5.0, +3.0] | **64.0%** | **+10.0 pp [+4.0, +16.3]** |
-| BC + DAgger | 43.0% | **−49.0 pp [−54.3, −43.5]** | 12.8% | **−41.3 pp [−47.0, −35.5]** |
-| BC + DAgger + RFT | **98.5%** | **+6.5 pp [+3.8, +9.5]** | 24.0% | **−30.0 pp [−36.0, −23.8]** |
-| Scripted reactive expert | 100.0% (400/400) | — | 93.8% (375/400) | +39.8 pp [+34.3, +45.3] |
+#### Nominal dynamics
 
-Two results, both negative for the naive story and both honest:
+| Configuration | seed 0 | seed 1 | seed 2 | mean | paired Δ vs BC | held-out `back-right` |
+|---|---:|---:|---:|---:|---:|---:|
+| BC | 741/800 = 92.6% | 695/800 = 86.9% | 758/800 = 94.8% | 91.4% over 3 seeds | base / base / base pp | s0: 99/100, s1: 95/100, s2: 96/100 |
+| + DAgger | 741/800 = 92.6% | 657/800 = 82.1% | 792/800 = 99.0% | 91.3% over 3 seeds | +0.0 / -4.8 / +4.2 pp | s0: 97/100, s1: 81/100, s2: 95/100 |
+| + RFT | 736/800 = 92.0% | 757/800 = 94.6% | 772/800 = 96.5% | 94.4% over 3 seeds | -0.6 / +7.8 / +1.8 pp | s0: 93/100, s1: 100/100, s2: 97/100 |
+| + DAgger then RFT | 777/800 = 97.1% | 772/800 = 96.5% | 791/800 = 98.9% | 97.5% over 3 seeds | +4.5 / +9.6 / +4.1 pp | s0: 99/100, s1: 99/100, s2: 98/100 |
+| + RFT x4 (control) | 751/800 = 93.9% | 774/800 = 96.8% | 781/800 = 97.6% | 96.1% over 3 seeds | +1.2 / +9.9 / +2.9 pp | s0: 94/100, s1: 98/100, s2: 97/100 |
 
-- **RFT does nothing on nominal dynamics and clearly helps under perturbation.** Rejection sampling only reinforces what the policy already does, so it cannot raise a 92% ceiling; but it trains on *noisy* self-generated successes, and that buys +10 points of robustness with the interval excluding zero. RFT is reported here as a robustness mechanism, not an accuracy mechanism.
-- **DAgger destroyed the PickAndPlace policy, and the cause was our fine-tuning recipe rather than the teacher.** The damaging configuration (50 epochs, lr 1e-4) costs 49 points (BC wins 207 episodes, DAgger 11) and takes the held-out `back-right` from 98% to 0%. The reactive expert that supplies the labels scores 400/400 on the same protocol, so label quality is not the bottleneck. Sweeping the fine-tuning strength on **the seven training relations only** (validation seeds 700,000+, where BC scores 90.0%) gives: 5×3e-5 → 92.1%, 10×3e-5 → 92.1%, 5×1e-4 → 80.0%, 10×1e-4 → 59.3%, 20×3e-5 → 65.7%, 20×1e-4 → 47.9%, 50×3e-5 → 55.0%, 50×1e-4 → 45.0%. Damage is monotone in optimizer exposure with a cliff between 10 and 20 epochs, so the grid carries 5 epochs × 3e-5. The honest half of that sentence: **no configuration beats BC by more than noise** (92.1% vs 90.0% on 140 episodes), so the claim is "we could not find a DAgger recipe that helps this task", not "DAgger works once tuned". A separate diagnostic on the evaluation protocol (5 epochs at lr 1e-4, i.e. 79.0% nominal) is what first revealed the dose dependence; it was a post-hoc diagnosis, not the selection criterion. Full sweep: `results/tuning/`, indexed in the manifest.
+#### Moderate dynamics
 
-For Push, the paired test replaces the earlier directional claim: BC + DAgger vs BC is **+1.3 pp [−3.3, +5.8]** over 240 shared episodes (17 vs 14 discordant), i.e. **no detectable effect**, not an improvement.
+| Configuration | seed 0 | seed 1 | seed 2 | mean | paired Δ vs BC | held-out `back-right` |
+|---|---:|---:|---:|---:|---:|---:|
+| BC | 410/800 = 51.2% | 394/800 = 49.2% | 220/800 = 27.5% | 42.7% over 3 seeds | base / base / base pp | s0: 56/100, s1: 50/100, s2: 26/100 |
+| + DAgger | 403/800 = 50.4% | 364/800 = 45.5% | 202/800 = 25.2% | 40.4% over 3 seeds | -0.9 / -3.8 / -2.2 pp | s0: 50/100, s1: 32/100, s2: 22/100 |
+| + RFT | 498/800 = 62.3% | 452/800 = 56.5% | 194/800 = 24.2% | 47.7% over 3 seeds | +11.0 / +7.2 / -3.2 pp | s0: 61/100, s1: 49/100, s2: 17/100 |
+| + DAgger then RFT | 638/800 = 79.8% | 699/800 = 87.4% | 286/800 = 35.8% | 67.6% over 3 seeds | +28.5 / +38.1 / +8.2 pp | s0: 83/100, s1: 80/100, s2: 31/100 |
+| + RFT x4 (control) | 548/800 = 68.5% | 546/800 = 68.2% | 247/800 = 30.9% | 55.9% over 3 seeds | +17.2 / +19.0 / +3.4 pp | s0: 66/100, s1: 64/100, s2: 22/100 |
 
-The four PickAndPlace rows also show an **accuracy–robustness trade-off**: nominal accuracy is highest exactly where perturbation success is lowest (DAgger+RFT: 98.5% nominal but 24.0% moderate; RFT alone: 91.0% nominal, 64.0% moderate). The dose explanation is ruled out by a round-matched control: **BC + RFT for 4 rounds without DAgger reaches only 92.75% (paired +0.75 pp [−2.5, +4.0], indistinguishable from BC)**, so the +6.5 pp belongs to the DAgger→RFT ordering rather than to extra fine-tuning. The reading is that DAgger sharpens the policy onto the expert's precise nominal trajectory and RFT then re-anchors it on its own successes — accurate on nominal dynamics, brittle off them. Robustness ranking is training-length-independent anyway: RFT-alone and DAgger+RFT got the same number of RFT rounds and differ by 40 points under perturbation. All of this is **seed 0**; the 3-seed grid is what turns it from an interesting single run into a claim.
+Findings:
 
-The robustness gap also has a reference point: the closed-loop reactive expert keeps 93.8% of its nominal success under the same perturbation, while the learned BC policy loses 38 points (paired −38.4 pp [−44.2, −32.7]). The fragility belongs to the learned open-loop-ish policy, not to the task, which is what a properly tuned closed-loop post-training recipe should target.
-
-Perturbation decomposition on BC (13 episodes per cell, pilot): position noise 92%, mass ×1.5 100%, friction 92%, action noise 85%, **one control step of delay 38%**, all combined 62%. Actuation delay dominates; the full grid will re-measure this at 100 episodes per relation.
+- **DAgger alone is not reliable.** Across seeds 0/1/2, the nominal paired deltas vs BC are +0.0, −4.8 and +4.2 pp; under moderate perturbation the deltas are −0.9, −3.8 and −2.2 pp. The retuned recipe avoids the earlier catastrophic 50-epoch/lr 1e-4 failure, but DAgger by itself is not the main positive result.
+- **DAgger→RFT is the replicated positive result.** The nominal paired deltas vs BC are +4.5 pp [+2.4, +6.6], +9.6 pp [+7.1, +12.2] and +4.1 pp [+2.5, +5.9]. Under moderate perturbation the deltas are +28.5 pp [+24.2, +32.9], +38.1 pp [+34.2, +42.0] and +8.2 pp [+4.4, +12.1]. All six intervals exclude zero.
+- **RFT alone does not replicate the old robustness claim.** The earlier seed-0 result was +10.0 pp under moderate perturbation; the 3-seed grid gives +11.0, +7.2 and −3.2 pp. The old claim is therefore retired: RFT can help on some seeds, but it is not a stable robustness mechanism in this task.
+- **The ordering still matters.** DAgger→RFT beats the round-matched RFT×4 control by +3.2 / −0.2 / +1.2 pp nominally and +11.2 / +19.1 / +4.9 pp under moderate perturbation. The effect is not just “more fine-tuning”; it is mostly a robustness effect from doing DAgger before RFT.
+- **The old accuracy–robustness trade-off is retired.** In the 3-seed grid, DAgger→RFT is highest or statistically near-highest on both nominal and moderate dynamics. Seed 2 is still much harder under perturbation for every policy, but the direction no longer supports “nominal accuracy must cost robustness.”
+- **Push remains a negative control.** BC + DAgger vs BC is +1.3 pp [−3.3, +5.8] over 240 shared episodes (17 vs 14 discordant), i.e. no detectable effect.
+- **Reactive expert reference.** The closed-loop scripted expert still scores 400/400 nominal and 375/400 moderate in the seed-0 diagnostic, so the earlier DAgger failure was a fine-tuning protocol issue, not a bad teacher.
+- **Perturbation decomposition pilot.** A 13-episode-per-cell pilot suggested actuation delay dominates. The full grid did not re-run the single-factor decomposition, so this remains a diagnostic clue rather than a headline result.
 
 Demo: [report/demo.gif](report/demo.gif) shows `left`, `front`, and held-out `back-right` instructions in the same PickAndPlace scene.
 
@@ -208,6 +218,7 @@ Reproduce:
 .venv/Scripts/python.exe scripts/evaluate_fresh.py --task pick_place --relations back-right --episodes-per-relation 50 --no-goal --out results/pick_place_no_goal
 .venv/Scripts/python.exe scripts/render_demo.py --relations left front back-right --out report/demo.gif
 .venv/Scripts/python.exe scripts/build_manifest.py
+.venv/Scripts/python.exe scripts/render_grid_table.py --out report/grid_table.md
 .venv/Scripts/python.exe scripts/dump_configs.py
 ```
 
@@ -215,13 +226,18 @@ The trained policies (`checkpoints/*.pt`, `checkpoints/onnx/*.onnx`), the parser
 
 ## Next
 
-The DAgger protocol step is done: epochs/lr were swept on training-relation validation only, no recipe beat BC by more than noise, and the grid carries 5 epochs × 3e-5. What remains:
+The 3-seed post-training grid is complete. The v1.1 conclusion is now:
 
-1. **Main grid (running now)** — BC / DAgger / RFT / DAgger→RFT / RFT×4 control × 3 training seeds × nominal/moderate, 100 episodes per relation, paired intervals per cell. This is what either promotes the single-seed claims above or retires them.
-2. **Robustness** — re-run the perturbation decomposition at full sample size, treat actuation delay as its own axis since it dominates, and add one domain-randomised training row rather than a full cross.
-3. **ACT-style action chunking** — Transformer encoder-decoder, chunk prediction with temporal ensemble, chunk-length ablation against the same BC baseline, and ONNX latency for the larger model.
-4. **Learned goal grounding** — replace the relation→goal lookup with instruction→3D-goal regression and add genuinely unseen paraphrases.
-5. **ROS2 + ONNX closed loop** in WSL2, reported as simulation integration.
+- DAgger alone is mixed and not a reliable method on this task.
+- DAgger→RFT is the replicated positive result across seeds 0/1/2, both nominal and moderate.
+- RFT-alone robustness is seed-dependent and the old single-seed claim is retired.
+
+What remains:
+
+1. **ACT-style action chunking** — Transformer encoder-decoder, chunk prediction with temporal ensemble, chunk-length ablation against the same BC baseline, and ONNX latency for the larger model.
+2. **Robustness diagnostics** — re-run the perturbation decomposition at full sample size and treat actuation delay as its own axis if it remains dominant.
+3. **Learned goal grounding** — replace the relation→goal lookup with instruction→3D-goal regression and add genuinely unseen paraphrases.
+4. **ROS2 + ONNX closed loop** in WSL2, reported as simulation integration only if the environment setup does not block for more than two days.
 
 ONNX FP32/INT8 and OpenVINO CPU/iGPU/NPU benchmarks are done. For tiny MLPs, ONNX Runtime CPU wins; INT8 is a size win but not uniformly faster, and on Reach it measurably costs 5 points (paired −5.0 pp [−7.9, −2.5]).
 

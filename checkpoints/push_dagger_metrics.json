@@ -1,0 +1,618 @@
+{
+  "checkpoint": "checkpoints\\push_dagger.pt",
+  "dagger_stats": {
+    "expert": "reactive_push",
+    "rollouts": 35,
+    "student_successes": 32,
+    "student_success_rate": 0.9142857142857143,
+    "corrections": 821
+  },
+  "test_summary": {
+    "episodes": 50,
+    "successes": 47,
+    "success_rate": 0.94,
+    "mean_steps": 22.32
+  },
+  "test_results": [
+    {
+      "seed": 70000,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 16
+    },
+    {
+      "seed": 70001,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 12
+    },
+    {
+      "seed": 70002,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 20
+    },
+    {
+      "seed": 70003,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 22
+    },
+    {
+      "seed": 70004,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 17
+    },
+    {
+      "seed": 70005,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 70006,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 13
+    },
+    {
+      "seed": 70007,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 20
+    },
+    {
+      "seed": 70008,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": false,
+      "steps": 120
+    },
+    {
+      "seed": 70009,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 38
+    },
+    {
+      "seed": 70011,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 18
+    },
+    {
+      "seed": 70013,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 19
+    },
+    {
+      "seed": 70014,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 70015,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 70016,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 20
+    },
+    {
+      "seed": 70017,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": false,
+      "steps": 120
+    },
+    {
+      "seed": 70018,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 14
+    },
+    {
+      "seed": 70019,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 20
+    },
+    {
+      "seed": 70020,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 70021,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 18
+    },
+    {
+      "seed": 70022,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": false,
+      "steps": 120
+    },
+    {
+      "seed": 70023,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 21
+    },
+    {
+      "seed": 70024,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 21
+    },
+    {
+      "seed": 70025,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 29
+    },
+    {
+      "seed": 70026,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 70027,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 14
+    },
+    {
+      "seed": 70028,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 70029,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 20
+    },
+    {
+      "seed": 70030,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 20
+    },
+    {
+      "seed": 70031,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 70032,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 24
+    },
+    {
+      "seed": 70033,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 19
+    },
+    {
+      "seed": 70034,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 20
+    },
+    {
+      "seed": 70035,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 20
+    },
+    {
+      "seed": 70036,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 20
+    },
+    {
+      "seed": 70037,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 13
+    },
+    {
+      "seed": 70038,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 70039,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 22
+    },
+    {
+      "seed": 70040,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 31
+    },
+    {
+      "seed": 70041,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 70042,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 1
+    },
+    {
+      "seed": 70043,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 19
+    },
+    {
+      "seed": 70044,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 24
+    },
+    {
+      "seed": 70045,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 21
+    },
+    {
+      "seed": 70046,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 19
+    },
+    {
+      "seed": 70047,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 18
+    },
+    {
+      "seed": 70048,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 20
+    },
+    {
+      "seed": 70049,
+      "instruction": "slide the block toward the back-right target",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 23
+    },
+    {
+      "seed": 70050,
+      "instruction": "move the block back-right",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 21
+    },
+    {
+      "seed": 70051,
+      "instruction": "push the block to the back-right goal",
+      "relation": "back-right",
+      "policy_goal": [
+        1.462850570678711,
+        0.6491004228591919,
+        0.42489221692085266
+      ],
+      "success": true,
+      "steps": 20
+    }
+  ]
+}

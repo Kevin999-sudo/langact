@@ -1,0 +1,28 @@
+{
+  "test": {
+    "episodes": 75,
+    "depth_accuracy": 1.0,
+    "horizontal_accuracy": 1.0,
+    "composed_accuracy": 1.0
+  },
+  "per_task": {
+    "reach": {
+      "episodes": 25,
+      "depth_accuracy": 1.0,
+      "horizontal_accuracy": 1.0,
+      "composed_accuracy": 1.0
+    },
+    "push": {
+      "episodes": 25,
+      "depth_accuracy": 1.0,
+      "horizontal_accuracy": 1.0,
+      "composed_accuracy": 1.0
+    },
+    "pick_place": {
+      "episodes": 25,
+      "depth_accuracy": 1.0,
+      "horizontal_accuracy": 1.0,
+      "composed_accuracy": 1.0
+    }
+  }
+}

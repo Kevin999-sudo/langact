@@ -1229,6 +1229,2124 @@
     },
     {
       "cited_by": [],
+      "claim": "grid cell seed 0, configuration bc, nominal dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s0_bc/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.97,
+          1.0
+        ],
+        "held_out_success_rate": 0.99,
+        "held_out_successes": 99,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.9075,
+          0.9437
+        ],
+        "success_rate": 0.9263,
+        "successes": 741,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\pick_place_bc.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 0, configuration bc, moderate dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s0_bc_mod/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.46,
+          0.66
+        ],
+        "held_out_success_rate": 0.56,
+        "held_out_successes": 56,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.4775,
+          0.5475
+        ],
+        "success_rate": 0.5125,
+        "successes": 410,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\pick_place_bc.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 0, configuration dagger, nominal dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s0_dagger/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.93,
+          1.0
+        ],
+        "held_out_success_rate": 0.97,
+        "held_out_successes": 97,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.9075,
+          0.9437
+        ],
+        "success_rate": 0.9263,
+        "successes": 741,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.0262,
+          0.0262
+        ],
+        "delta_success_rate": 0.0,
+        "interval_excludes_zero": false,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s0_bc/pick_place_fresh_eval.json",
+        "reference_only_wins": 56,
+        "target_only_wins": 56
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 0, configuration dagger, moderate dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s0_dagger_mod/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.4,
+          0.6
+        ],
+        "held_out_success_rate": 0.5,
+        "held_out_successes": 50,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.47,
+          0.5375
+        ],
+        "success_rate": 0.5038,
+        "successes": 403,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.0537,
+          0.0375
+        ],
+        "delta_success_rate": -0.0088,
+        "interval_excludes_zero": false,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s0_bc_mod/pick_place_fresh_eval.json",
+        "reference_only_wins": 178,
+        "target_only_wins": 171
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 0, configuration dagger_rft, nominal dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s0_dagger_rft/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.97,
+          1.0
+        ],
+        "held_out_success_rate": 0.99,
+        "held_out_successes": 99,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.9587,
+          0.9825
+        ],
+        "success_rate": 0.9712,
+        "successes": 777,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.0238,
+          0.0663
+        ],
+        "delta_success_rate": 0.045,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s0_bc/pick_place_fresh_eval.json",
+        "reference_only_wins": 22,
+        "target_only_wins": 58
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\pick_place_dagger_rft.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 0, configuration dagger_rft, moderate dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s0_dagger_rft_mod/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.75,
+          0.9
+        ],
+        "held_out_success_rate": 0.83,
+        "held_out_successes": 83,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.7688,
+          0.825
+        ],
+        "success_rate": 0.7975,
+        "successes": 638,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.2425,
+          0.3287
+        ],
+        "delta_success_rate": 0.285,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s0_bc_mod/pick_place_fresh_eval.json",
+        "reference_only_wins": 68,
+        "target_only_wins": 296
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\pick_place_dagger_rft.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 0, configuration rft, nominal dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s0_rft/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.88,
+          0.98
+        ],
+        "held_out_success_rate": 0.93,
+        "held_out_successes": 93,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.9012,
+          0.9375
+        ],
+        "success_rate": 0.92,
+        "successes": 736,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.0325,
+          0.02
+        ],
+        "delta_success_rate": -0.0063,
+        "interval_excludes_zero": false,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s0_bc/pick_place_fresh_eval.json",
+        "reference_only_wins": 59,
+        "target_only_wins": 54
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\pick_place_rft.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 0, configuration rft4, nominal dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s0_rft4/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.89,
+          0.98
+        ],
+        "held_out_success_rate": 0.94,
+        "held_out_successes": 94,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.9213,
+          0.955
+        ],
+        "success_rate": 0.9387,
+        "successes": 751,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.01,
+          0.035
+        ],
+        "delta_success_rate": 0.0125,
+        "interval_excludes_zero": false,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s0_bc/pick_place_fresh_eval.json",
+        "reference_only_wins": 38,
+        "target_only_wins": 48
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\pick_place_rft4.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 0, configuration rft4, moderate dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s0_rft4_mod/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.57,
+          0.75
+        ],
+        "held_out_success_rate": 0.66,
+        "held_out_successes": 66,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.6525,
+          0.7175
+        ],
+        "success_rate": 0.685,
+        "successes": 548,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.1275,
+          0.2175
+        ],
+        "delta_success_rate": 0.1725,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s0_bc_mod/pick_place_fresh_eval.json",
+        "reference_only_wins": 108,
+        "target_only_wins": 246
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\pick_place_rft4.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 0, configuration rft, moderate dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s0_rft_mod/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.51,
+          0.7
+        ],
+        "held_out_success_rate": 0.61,
+        "held_out_successes": 61,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.5887,
+          0.6562
+        ],
+        "success_rate": 0.6225,
+        "successes": 498,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.0663,
+          0.1525
+        ],
+        "delta_success_rate": 0.11,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s0_bc_mod/pick_place_fresh_eval.json",
+        "reference_only_wins": 115,
+        "target_only_wins": 203
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\pick_place_rft.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 1, configuration bc, nominal dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s1_bc/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.9,
+          0.99
+        ],
+        "held_out_success_rate": 0.95,
+        "held_out_successes": 95,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.845,
+          0.8912
+        ],
+        "success_rate": 0.8688,
+        "successes": 695,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\seed1\\pick_place_bc.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 1, configuration bc, moderate dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s1_bc_mod/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.4,
+          0.6
+        ],
+        "held_out_success_rate": 0.5,
+        "held_out_successes": 50,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.4575,
+          0.5275
+        ],
+        "success_rate": 0.4925,
+        "successes": 394,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\seed1\\pick_place_bc.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 1, configuration dagger, nominal dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s1_dagger/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.73,
+          0.88
+        ],
+        "held_out_success_rate": 0.81,
+        "held_out_successes": 81,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.7937,
+          0.8462
+        ],
+        "success_rate": 0.8213,
+        "successes": 657,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.0825,
+          -0.0112
+        ],
+        "delta_success_rate": -0.0475,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s1_bc/pick_place_fresh_eval.json",
+        "reference_only_wins": 128,
+        "target_only_wins": 90
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\seed1\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 1, configuration dagger, moderate dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s1_dagger_mod/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.23,
+          0.41
+        ],
+        "held_out_success_rate": 0.32,
+        "held_out_successes": 32,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.42,
+          0.49
+        ],
+        "success_rate": 0.455,
+        "successes": 364,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.0825,
+          0.0088
+        ],
+        "delta_success_rate": -0.0375,
+        "interval_excludes_zero": false,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s1_bc_mod/pick_place_fresh_eval.json",
+        "reference_only_wins": 188,
+        "target_only_wins": 158
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\seed1\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 1, configuration dagger_rft, nominal dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s1_dagger_rft/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.97,
+          1.0
+        ],
+        "held_out_success_rate": 0.99,
+        "held_out_successes": 99,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.9525,
+          0.9775
+        ],
+        "success_rate": 0.965,
+        "successes": 772,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.0712,
+          0.1225
+        ],
+        "delta_success_rate": 0.0963,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s1_bc/pick_place_fresh_eval.json",
+        "reference_only_wins": 23,
+        "target_only_wins": 100
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\seed1\\pick_place_dagger_rft.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 1, configuration dagger_rft, moderate dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s1_dagger_rft_mod/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.72,
+          0.88
+        ],
+        "held_out_success_rate": 0.8,
+        "held_out_successes": 80,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.85,
+          0.8962
+        ],
+        "success_rate": 0.8738,
+        "successes": 699,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.3425,
+          0.42
+        ],
+        "delta_success_rate": 0.3812,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s1_bc_mod/pick_place_fresh_eval.json",
+        "reference_only_wins": 32,
+        "target_only_wins": 337
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\seed1\\pick_place_dagger_rft.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 1, configuration rft, nominal dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s1_rft/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          1.0,
+          1.0
+        ],
+        "held_out_success_rate": 1.0,
+        "held_out_successes": 100,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.93,
+          0.9613
+        ],
+        "success_rate": 0.9463,
+        "successes": 757,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.0525,
+          0.1025
+        ],
+        "delta_success_rate": 0.0775,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s1_bc/pick_place_fresh_eval.json",
+        "reference_only_wins": 25,
+        "target_only_wins": 87
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\seed1\\pick_place_rft.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 1, configuration rft4, nominal dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s1_rft4/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.95,
+          1.0
+        ],
+        "held_out_success_rate": 0.98,
+        "held_out_successes": 98,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.955,
+          0.9788
+        ],
+        "success_rate": 0.9675,
+        "successes": 774,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.075,
+          0.1225
+        ],
+        "delta_success_rate": 0.0988,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s1_bc/pick_place_fresh_eval.json",
+        "reference_only_wins": 13,
+        "target_only_wins": 92
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\seed1\\pick_place_rft4.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 1, configuration rft4, moderate dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s1_rft4_mod/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.55,
+          0.73
+        ],
+        "held_out_success_rate": 0.64,
+        "held_out_successes": 64,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.65,
+          0.715
+        ],
+        "success_rate": 0.6825,
+        "successes": 546,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.1462,
+          0.2338
+        ],
+        "delta_success_rate": 0.19,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s1_bc_mod/pick_place_fresh_eval.json",
+        "reference_only_wins": 99,
+        "target_only_wins": 251
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\seed1\\pick_place_rft4.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 1, configuration rft, moderate dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s1_rft_mod/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.39,
+          0.59
+        ],
+        "held_out_success_rate": 0.49,
+        "held_out_successes": 49,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.53,
+          0.6
+        ],
+        "success_rate": 0.565,
+        "successes": 452,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.0325,
+          0.1125
+        ],
+        "delta_success_rate": 0.0725,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s1_bc_mod/pick_place_fresh_eval.json",
+        "reference_only_wins": 112,
+        "target_only_wins": 170
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\seed1\\pick_place_rft.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 2, configuration bc, nominal dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s2_bc/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.92,
+          0.99
+        ],
+        "held_out_success_rate": 0.96,
+        "held_out_successes": 96,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.9313,
+          0.9625
+        ],
+        "success_rate": 0.9475,
+        "successes": 758,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\seed2\\pick_place_bc.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 2, configuration bc, moderate dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s2_bc_mod/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.18,
+          0.35
+        ],
+        "held_out_success_rate": 0.26,
+        "held_out_successes": 26,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.2437,
+          0.3063
+        ],
+        "success_rate": 0.275,
+        "successes": 220,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\seed2\\pick_place_bc.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 2, configuration dagger, nominal dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s2_dagger/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.9,
+          0.99
+        ],
+        "held_out_success_rate": 0.95,
+        "held_out_successes": 95,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.9825,
+          0.9962
+        ],
+        "success_rate": 0.99,
+        "successes": 792,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.0262,
+          0.06
+        ],
+        "delta_success_rate": 0.0425,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s2_bc/pick_place_fresh_eval.json",
+        "reference_only_wins": 7,
+        "target_only_wins": 41
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\seed2\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 2, configuration dagger, moderate dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s2_dagger_mod/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.14,
+          0.3
+        ],
+        "held_out_success_rate": 0.22,
+        "held_out_successes": 22,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.2225,
+          0.2825
+        ],
+        "success_rate": 0.2525,
+        "successes": 202,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.06,
+          0.015
+        ],
+        "delta_success_rate": -0.0225,
+        "interval_excludes_zero": false,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s2_bc_mod/pick_place_fresh_eval.json",
+        "reference_only_wins": 127,
+        "target_only_wins": 109
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\seed2\\pick_place_dagger.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 2, configuration dagger_rft, nominal dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s2_dagger_rft/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.95,
+          1.0
+        ],
+        "held_out_success_rate": 0.98,
+        "held_out_successes": 98,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.9812,
+          0.995
+        ],
+        "success_rate": 0.9888,
+        "successes": 791,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.025,
+          0.0587
+        ],
+        "delta_success_rate": 0.0413,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s2_bc/pick_place_fresh_eval.json",
+        "reference_only_wins": 8,
+        "target_only_wins": 41
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\seed2\\pick_place_dagger_rft.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 2, configuration dagger_rft, moderate dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s2_dagger_rft_mod/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.22,
+          0.4
+        ],
+        "held_out_success_rate": 0.31,
+        "held_out_successes": 31,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.3237,
+          0.3912
+        ],
+        "success_rate": 0.3575,
+        "successes": 286,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.0437,
+          0.1212
+        ],
+        "delta_success_rate": 0.0825,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s2_bc_mod/pick_place_fresh_eval.json",
+        "reference_only_wins": 94,
+        "target_only_wins": 160
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\seed2\\pick_place_dagger_rft.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 2, configuration rft, nominal dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s2_rft/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.93,
+          1.0
+        ],
+        "held_out_success_rate": 0.97,
+        "held_out_successes": 97,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.9513,
+          0.9775
+        ],
+        "success_rate": 0.965,
+        "successes": 772,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.0013,
+          0.0338
+        ],
+        "delta_success_rate": 0.0175,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s2_bc/pick_place_fresh_eval.json",
+        "reference_only_wins": 16,
+        "target_only_wins": 30
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\seed2\\pick_place_rft.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 2, configuration rft4, nominal dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s2_rft4/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.93,
+          1.0
+        ],
+        "held_out_success_rate": 0.97,
+        "held_out_successes": 97,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.965,
+          0.9862
+        ],
+        "success_rate": 0.9762,
+        "successes": 781,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          0.0125,
+          0.0462
+        ],
+        "delta_success_rate": 0.0288,
+        "interval_excludes_zero": true,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s2_bc/pick_place_fresh_eval.json",
+        "reference_only_wins": 13,
+        "target_only_wins": 36
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 0,
+          "action_noise": 0.0,
+          "name": "nominal",
+          "object_frictionloss": 0.0,
+          "object_mass_scale": 1.0,
+          "object_position_noise": 0.0
+        },
+        "policy_checkpoint": "checkpoints\\seed2\\pick_place_rft4.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 2, configuration rft4, moderate dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s2_rft4_mod/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.14,
+          0.3
+        ],
+        "held_out_success_rate": 0.22,
+        "held_out_successes": 22,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.2775,
+          0.3412
+        ],
+        "success_rate": 0.3088,
+        "successes": 247,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.0037,
+          0.0712
+        ],
+        "delta_success_rate": 0.0338,
+        "interval_excludes_zero": false,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s2_bc_mod/pick_place_fresh_eval.json",
+        "reference_only_wins": 102,
+        "target_only_wins": 129
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\seed2\\pick_place_rft4.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
+      "claim": "grid cell seed 2, configuration rft, moderate dynamics",
+      "command": "see recorded_invocation",
+      "file": "results/g_s2_rft_mod/pick_place_fresh_eval.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 800,
+        "held_out_episodes": 100,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.1,
+          0.25
+        ],
+        "held_out_success_rate": 0.17,
+        "held_out_successes": 17,
+        "no_goal_ablation": false,
+        "parser_accuracy": 1.0,
+        "parser_accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "parser_accuracy_reported": 1.0,
+        "perturbation": "moderate",
+        "success_ci95": [
+          0.2125,
+          0.2725
+        ],
+        "success_rate": 0.2425,
+        "successes": 194,
+        "trivial_starts": 0
+      },
+      "paired_vs_reference": {
+        "delta_ci95": [
+          -0.0663,
+          0.0025
+        ],
+        "delta_success_rate": -0.0325,
+        "interval_excludes_zero": false,
+        "paired_episodes": 800,
+        "reference_file": "results/g_s2_bc_mod/pick_place_fresh_eval.json",
+        "reference_only_wins": 112,
+        "target_only_wins": 86
+      },
+      "recorded_invocation": {
+        "episodes_per_relation": 100,
+        "max_steps": 120,
+        "no_goal": false,
+        "onnx_model": null,
+        "parser_checkpoint": "checkpoints\\shared_relation_parser.pt",
+        "perturbation": {
+          "action_delay": 1,
+          "action_noise": 0.05,
+          "name": "moderate",
+          "object_frictionloss": 0.02,
+          "object_mass_scale": 1.5,
+          "object_position_noise": 0.02
+        },
+        "policy_checkpoint": "checkpoints\\seed2\\pick_place_rft.pt",
+        "relations": [
+          "left",
+          "right",
+          "front",
+          "back",
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+        ],
+        "seed_base": 100000,
+        "trivial_threshold": 0.08
+      }
+    },
+    {
+      "cited_by": [],
       "claim": "hyper-parameter selection run bc_reference, train-relation validation only",
       "command": "see recorded_invocation",
       "file": "results/tuning/bc_reference/pick_place_fresh_eval.json",
@@ -1751,7 +3869,7 @@
     "python": "3.12.10",
     "torch": "2.14.1+cpu"
   },
-  "generated_at": "2026-11-03T11:41:14.471675+00:00",
-  "git_commit": "dfa763859fe2d186a7a26e527efe8450c6e3f5d0",
+  "generated_at": "2026-11-04T05:14:44.122285+00:00",
+  "git_commit": "83ff244cebbc3240a0191f28bf1458145742172f",
   "held_out_relation": "back-right"
 }
