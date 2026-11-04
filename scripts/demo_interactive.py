@@ -119,8 +119,9 @@ def run_episode(
     no_goal: bool,
     report_every: int,
     save_gif: Path | None,
+    render_window: bool,
 ) -> tuple[bool, int, int, list[np.ndarray]]:
-    render_mode = "rgb_array" if save_gif else None
+    render_mode = "human" if render_window else "rgb_array" if save_gif else None
     last_error: Exception | None = None
 
     for offset in range(20):
@@ -159,7 +160,9 @@ def run_episode(
             steps = 0
             frames: list[np.ndarray] = []
             parsed = f"parsed: {relation} ({depth}/{horizontal})"
-            if render_mode:
+            if render_mode == "human":
+                env.render()
+            if save_gif:
                 frames.append(label_frame(env.render(), [instruction, parsed, "step 0"]))
 
             print(f"  step   0 dist={initial_distance:.3f}")
@@ -183,7 +186,9 @@ def run_episode(
                     distance = float(np.linalg.norm(achieved - goal))
                     if report_every and steps % report_every == 0:
                         print(f"  step {steps:3d} dist={distance:.3f}", flush=True)
-                    if render_mode:
+                    if render_mode == "human":
+                        env.render()
+                    if save_gif:
                         frames.append(label_frame(env.render(), [instruction, parsed, f"step {steps}"]))
 
                     if bool(info.get("is_success", env.is_success)):
@@ -194,7 +199,7 @@ def run_episode(
                 if success or terminated or truncated:
                     break
 
-            if render_mode:
+            if save_gif:
                 final_frame = frames[-1] if frames else env.render()
                 result = "SUCCESS" if success else "FAIL"
                 frames.append(label_frame(final_frame, [instruction, parsed, f"RESULT: {result} ({steps} steps)"]))
@@ -232,9 +237,15 @@ def main() -> int:
     parser.add_argument("--no-goal", action="store_true", help="zero the language-derived goal vector")
     parser.add_argument("--min-confidence", type=float, default=0.35)
     parser.add_argument("--report-every", type=int, default=10, help="print rollout progress every N steps")
+    parser.add_argument("--render-window", action="store_true", help="open a live MuJoCo window while running")
     parser.add_argument("--save-gif", type=Path, default=None)
     parser.add_argument("--fps", type=int, default=10)
     args = parser.parse_args()
+    gif_path = None
+    if args.render_window and args.save_gif:
+        print("--render-window and --save-gif cannot both be used; opening the live MuJoCo window")
+    elif args.save_gif:
+        gif_path = args.save_gif
 
     get_spec(args.perturbation)
     policy_path = args.policy_checkpoint or DEFAULT_POLICIES[args.task]
@@ -306,12 +317,13 @@ def main() -> int:
             trivial_threshold=args.trivial_threshold,
             no_goal=args.no_goal,
             report_every=args.report_every,
-            save_gif=args.save_gif,
+            save_gif=gif_path,
+            render_window=args.render_window,
         )
         result = "SUCCESS" if success else "FAIL"
         print(f"result: {result} in {steps} steps (seed {used_seed})")
-        if args.save_gif:
-            save_gif(args.save_gif, frames, args.fps)
+        if gif_path:
+            save_gif(gif_path, frames, args.fps)
 
     return 0
 

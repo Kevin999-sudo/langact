@@ -131,7 +131,7 @@ Perturbation decomposition on BC (13 episodes per cell, pilot): position noise 9
 
 Demo: [report/demo.gif](report/demo.gif) shows `left`, `front`, and held-out `back-right` instructions in the same PickAndPlace scene.
 
-Interactive demo: `.venv/Scripts/python.exe scripts/demo_interactive.py --task pick_place` lets you type English instructions and see the parsed relation, the inferred goal vector, and the closed-loop MuJoCo rollout. Add `--save-gif demo.gif` to record a GIF, or `--no-goal` to reproduce the zero-goal ablation interactively. A recorded held-out example is [report/demo_interactive.gif](report/demo_interactive.gif).
+Interactive demo: `.venv/Scripts/python.exe scripts/demo_interactive.py --task pick_place --render-window` lets you type English instructions and watch the parsed relation, inferred goal vector, and closed-loop MuJoCo rollout in a live window. Add `--save-gif demo.gif` to record a GIF, or `--no-goal` to reproduce the zero-goal ablation interactively. A recorded held-out example is [report/demo_interactive.gif](report/demo_interactive.gif).
 
 Report: [report/REPORT.md](report/REPORT.md) · [report/REPORT.pdf](report/REPORT.pdf) · [one-page summary](report/ONE_PAGER.pdf) (methods, results, ablations, failure analysis, limitations).
 
