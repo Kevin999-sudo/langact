@@ -143,6 +143,8 @@ Demo: [report/demo.gif](report/demo.gif) shows `left`, `front`, and held-out `ba
 
 Interactive demo: `.venv/Scripts/python.exe scripts/demo_interactive.py --task pick_place --render-window` lets you type English instructions and watch the parsed relation, inferred goal vector, and closed-loop MuJoCo rollout in a live window. Add `--save-gif demo.gif` to record a GIF, or `--no-goal` to reproduce the zero-goal ablation interactively. A recorded held-out example is [report/demo_interactive.gif](report/demo_interactive.gif).
 
+Project preview: [report/demo_slideshow.gif](report/demo_slideshow.gif) is a short GIF summary of the pipeline, held-out result, post-training evidence and deployment boundaries. Regenerate it with `.venv/Scripts/python.exe scripts/make_demo_slideshow.py`.
+
 Report: [report/REPORT.md](report/REPORT.md) · [report/REPORT.pdf](report/REPORT.pdf) · [one-page summary](report/ONE_PAGER.pdf) (methods, results, ablations, failure analysis, limitations).
 
 ### ONNX deployment benchmark
