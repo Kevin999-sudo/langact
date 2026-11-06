@@ -249,6 +249,21 @@ The best configuration, `chunk_size=1 + history=4`, was then evaluated at full g
 
 Conclusion: ACT-style is implemented and measured, but it does **not** beat BC in this setting. The interpretable result is the chunk-length curve: long chunks hurt closed-loop execution strongly, while history plus very short chunks recovers most of the performance. This is reported as a negative/ablation result, not as an ACT success claim.
 
+### 4.8 ROS2 + ONNX closed loop
+
+The ROS2 integration is intentionally minimal and runs entirely inside WSL2 Ubuntu-24.04 with ROS2 Jazzy. The env node creates the MuJoCo FetchPickAndPlace environment, publishes a JSON request containing the instruction and goal-masked observation, subscribes to the action topic, applies the action, and records success. The policy node loads `relation_parser.onnx` and `pick_place_policy.onnx`, predicts the relation from the instruction, converts it to the task-specific goal vector, and publishes the next action.
+
+Measured on `back-right`, 50 fresh episodes:
+
+| Metric | Result |
+|---|---:|
+| ROS2 closed-loop success | 47/50 = 94.0% |
+| mean steps | 32.5 |
+| observation→action latency p50 | 10.74 ms |
+| observation→action latency p95 | 10.95 ms |
+
+Direct ONNX inference is sub-0.05 ms, so the ROS2 path adds roughly two orders of magnitude of transport and message overhead. That is expected for a Python/ROS2 JSON demo loop. The claim is **simulation integration**, not real-robot deployment or production-grade control.
+
 ## 5. Limitations
 
 - **Simulation only.** No real robot, no sim-to-real claim.
@@ -260,7 +275,8 @@ Conclusion: ACT-style is implemented and measured, but it does **not** beat BC i
 - **DAgger alone is not a reliable win.** The retuned recipe avoids the earlier catastrophic failure, but DAgger alone is mixed across seeds and negative under moderate perturbation. The replicated positive result is the DAgger→RFT ordering, not DAgger by itself.
 - **Robustness is measured, not trained.** All policies see nominal dynamics during training; the perturbation matrix is evaluation-only and the decomposition that identified actuation delay as the dominant stressor used 13 episodes per cell.
 - **No VLA.** Stage 2 (image ACT/DP, SmolVLA teacher, distillation) is future work and requires a cloud GPU.
-- **No edge/ROS2 deployment.** ONNX Runtime CPU, dynamic INT8, and OpenVINO CPU/iGPU/NPU are measured on a laptop; a dedicated edge board and ROS2 are not.
+- **No edge deployment.** ONNX Runtime CPU, dynamic INT8, and OpenVINO CPU/iGPU/NPU are measured on a laptop; a dedicated edge board is not.
+- **ROS2 is a minimal simulation loop.** The WSL2 ROS2 integration proves topic-based closed-loop execution, not production robot software, real hardware, or low-latency DDS transport.
 
 ## 5.1 Interview hooks
 
@@ -272,14 +288,15 @@ This project is designed to support concrete follow-up questions rather than bro
 - **Why publish negative results?** DAgger alone, Push DAgger, INT8 Reach and OpenVINO/NPU all give measurable negative or mixed results. They are part of the project, not hidden.
 - **Why not call this a VLA?** The language side is a bag-of-words compositional parser over eight spatial relations, with state observations only.
 - **What did ACT-style teach?** It gives a concrete architecture comparison: action chunking and temporal ensemble are implemented and measured, but current state-only small-data results do not justify claiming ACT superiority.
+- **What does ROS2 prove?** It proves the policy can be wrapped into a topic-based simulation stack: env node, request/action topics, ONNX inference node and launch file. It does not prove real-robot deployment.
 
 ## 6. Next Steps
 
-1. Add an ACT-style action-chunking policy (Transformer + chunk prediction + temporal ensemble) and ablate chunk length against the same BC baseline.
-2. Re-run the perturbation decomposition at full sample size and treat actuation delay as a first-class robustness axis.
-3. Add more held-out relations and unseen paraphrases; replace the fixed relation→goal lookup with a learned goal regression branch and compare the two.
-4. Close the loop in ROS2 (WSL2) with the ONNX policy node and report end-to-end latency; keep it labelled as simulation integration.
-5. Only after the local ACT-style and grounding results are complete, consider image observations and a cloud VLA teacher.
+1. Re-run the perturbation decomposition at full sample size and treat actuation delay as a first-class robustness axis.
+2. Add more held-out relations and unseen paraphrases; replace the fixed relation→goal lookup with a learned goal regression branch and compare the two.
+3. Refresh the MP4 preview to include the ROS2 closed loop and ACT chunk-length ablation.
+4. Create a GitHub mirror for recruiter visibility.
+5. Only after the local grounding and packaging work is complete, consider image observations and a cloud VLA teacher.
 
 ## 7. Reproducibility
 

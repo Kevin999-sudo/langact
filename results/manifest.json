@@ -1107,6 +1107,40 @@
     {
       "cited_by": [
         "README.md",
+        "report/REPORT.md"
+      ],
+      "claim": "ROS2 + ONNX closed loop on FetchPickAndPlace back-right, 50 episodes",
+      "command": "ros2_ws/setup_wsl.sh; cd ~/langact_ros_ws; source /opt/ros/jazzy/setup.bash; source install/setup.bash; ros2 run langact_onnx_policy policy_node & ros2 run langact_onnx_policy env_node --ros-args --params-file /tmp/ros_50_params.yaml",
+      "file": "results/ros2/closed_loop_result.json",
+      "kind": "eval",
+      "metrics": {
+        "episodes": 50,
+        "held_out_episodes": 50,
+        "held_out_relation": "back-right",
+        "held_out_success_ci95": [
+          0.86,
+          1.0
+        ],
+        "held_out_success_rate": 0.94,
+        "held_out_successes": 47,
+        "no_goal_ablation": false,
+        "parser_accuracy": null,
+        "parser_accuracy_ci95": null,
+        "parser_accuracy_reported": null,
+        "perturbation": "nominal",
+        "success_ci95": [
+          0.86,
+          1.0
+        ],
+        "success_rate": 0.94,
+        "successes": 47,
+        "trivial_starts": 0
+      },
+      "recorded_invocation": null
+    },
+    {
+      "cited_by": [
+        "README.md",
         "report/REPORT.md",
         "report/ONE_PAGER.md"
       ],
@@ -3945,7 +3979,7 @@
     "python": "3.12.10",
     "torch": "2.14.1+cpu"
   },
-  "generated_at": "2026-11-04T07:07:41.442036+00:00",
-  "git_commit": "002d5e56b2f15bf775cce048e1dfc3044377179c",
+  "generated_at": "2026-11-06T04:58:44.592700+00:00",
+  "git_commit": "01bf1150aa487dc039053ceed8531571ca9a464f",
   "held_out_relation": "back-right"
 }

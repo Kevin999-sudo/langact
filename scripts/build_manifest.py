@@ -211,6 +211,15 @@ EVIDENCE: dict[str, dict] = {
         "cited_by": ["report/REPORT.md"],
         "compare_to": "results/g_s0_bc/pick_place_fresh_eval.json",
     },
+    "results/ros2/closed_loop_result.json": {
+        "claim": "ROS2 + ONNX closed loop on FetchPickAndPlace back-right, 50 episodes",
+        "command": (
+            "ros2_ws/setup_wsl.sh; cd ~/langact_ros_ws; source /opt/ros/jazzy/setup.bash; "
+            "source install/setup.bash; ros2 run langact_onnx_policy policy_node & "
+            "ros2 run langact_onnx_policy env_node --ros-args --params-file /tmp/ros_50_params.yaml"
+        ),
+        "cited_by": ["README.md", "report/REPORT.md"],
+    },
     "results/deploy/benchmark.json": {
         "claim": "ONNX Runtime CPU FP32 latency and numerical parity",
         "command": "scripts/export_onnx.py --runs 500",
